@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-03",
+  "aggiornato": "2026-12-04",
   "eventi": [
     {
       "id": "room-26", "locale": "Room 26", "zona": "EUR", "titolo": "Trilogy NYE 2027: un biglietto, tre sale",
@@ -179,6 +179,30 @@
           {"nome": "Dessert", "piatti": ["Bignè ripieno di ricotta, vaniglia e scorza di arancio caramellato"]},
           {"nome": "A mezzanotte", "piatti": ["Brindisi di mezzanotte", "Cotechino e lenticchie"]},
           {"nome": "Dalla cantina", "piatti": ["Vino Conubium 2025 e Capo Severi 2024, cantina Le Macchie", "Spumante cantina Le Manzane DOCG Valdobbiadene", "Acqua minerale e bibite analcoliche"]}
+        ]}
+      ]
+    },
+    {
+      "id": "blanco-garden", "locale": "Blanco Garden", "zona": "Castel Gandolfo", "titolo": "Cenone di pesce sul lago, dinner show e DJ set",
+      "eta": "18+", "orari": "Cena dalle 20:30, dopocena dalle 23:30",
+      "musica": "Live dinner show e cabaret, poi DJ set vintage 70/80/90/2000 e commerciale",
+      "particolarita": ["Sulle rive del Lago Albano, con terrazza panoramica sul lago", "Giardino con palme e salottini lounge", "Brindisi di mezzanotte con vista sul lago"],
+      "stato": "disponibile",
+      "foto": [{"src": "media/foto/blanco-garden-1.jpg", "alt": "La sala con i tavoli apparecchiati"}],
+      "formule": [
+        {"tipo": "cena", "nome": "Cena di pesce", "include": "Dalle 20:30. Cenone di pesce servito al tavolo, acqua, vino, caffè e brindisi di mezzanotte", "prezzo": 139, "prezzoNota": "a persona"},
+        {"tipo": "serata", "nome": "Ingresso dalle 23:30", "include": "Buffet di dolci e brindisi di mezzanotte", "prezzo": 40, "prezzoNota": "a persona"},
+        {"tipo": "serata", "nome": "Ingresso dalle 00:30", "include": "Buffet di dolci", "prezzo": 30, "prezzoNota": "a persona"}
+      ],
+      "menu": [
+        {"titolo": "Menu di pesce", "portate": [
+          {"nome": "Antipasti", "piatti": ["Polpo con patate", "Insalata di mare", "Tartare di salmone", "Pesce spada glassato"]},
+          {"nome": "Primi", "piatti": ["Raviolo di pesce bianco con pomodorini Pachino e pesce spada", "Pacchero al ragù di polpo"]},
+          {"nome": "Secondi", "piatti": ["Orata in crosta di patate", "Frittura di calamari e gamberi"]},
+          {"nome": "Contorni", "piatti": ["Patate al forno", "Insalata"]},
+          {"nome": "Dolci", "piatti": ["Pandoro", "Panettone", "Torrone"]},
+          {"nome": "Bevande", "piatti": ["Acqua, vino e caffè"]},
+          {"nome": "A mezzanotte", "piatti": ["Brindisi con spumante", "Cotechino e lenticchie"]}
         ]}
       ]
     }
