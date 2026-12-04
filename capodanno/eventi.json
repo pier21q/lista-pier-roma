@@ -125,7 +125,6 @@
           {"nome": "Antipasto", "piatti": ["Catalana di mare, mango e agrumi: gamberi, seppia e salmone marinato profumati agli agrumi, cipolla rossa in carpione, patate e gel al mango"]},
           {"nome": "Primo piatto", "piatti": ["Pacchero al ragù di rana pescatrice, emulsione al rosmarino e polvere di olive nere"]},
           {"nome": "Sorbetto", "piatti": []},
-          {"nome": "Secondo piatto", "piatti": ["Manzo di razza marchigiana brasato lentamente al Cesanese"]},
           {"nome": "Contorno", "piatti": ["Patate novelle al burro nocciola e cardoncelli, salvia e rosmarino"]},
           {"nome": "Dessert", "piatti": ["Gran panettone e pandoro artigianale con crema homemade"]},
           {"nome": "A mezzanotte", "piatti": ["Spumante per il brindisi", "Lenticchie di Castelluccio e cotechino modenese"]},
