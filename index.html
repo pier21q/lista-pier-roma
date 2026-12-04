@@ -731,6 +731,38 @@ html.evento .ev-hide{display:none!important}
   .ev-card .btn,.ev-eve .btn{min-height:44px;width:100%}
 }
 
+/* ---------- PULSANTE CAPODANNO ----------
+   Oro che scorre, un lampo che attraversa il pulsante, un alone che pulsa e cinque scintille attorno.
+   Resta oro anche con il tema di Natale o di un evento; con "riduci movimento" è fermo, con le scintille accese. */
+.btn-capo{
+  position:relative;color:#1A1204;border-color:rgba(255,246,220,.75);
+  background:linear-gradient(100deg,#C9952F 0%,#F0C56B 25%,#FFF6DC 50%,#F0C56B 75%,#C9952F 100%);
+  background-size:200% 100%;
+  animation:capo-oro 4.5s linear infinite,capo-alone 2.6s ease-in-out infinite;
+}
+.btn-capo:hover{transform:translateY(-2px) scale(1.04)}
+.capo-luce{position:absolute;inset:-1px;border-radius:inherit;overflow:hidden;pointer-events:none}
+.capo-luce::before{
+  content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:36%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);
+  transform:translateX(-150%) skewX(-18deg);animation:capo-lampo 3.2s ease-in-out infinite;
+}
+.capo-txt{position:relative}
+.btn-capo i{
+  position:absolute;width:15px;height:15px;pointer-events:none;background:#FFF6DC;opacity:0;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  animation:capo-stella 2.4s ease-in-out infinite;
+}
+.btn-capo i:nth-of-type(1){top:-9px;left:12%}
+.btn-capo i:nth-of-type(2){bottom:-8px;left:36%;width:10px;height:10px;animation-delay:.8s}
+.btn-capo i:nth-of-type(3){top:-7px;right:20%;width:11px;height:11px;animation-delay:1.5s}
+.btn-capo i:nth-of-type(4){bottom:-9px;right:7%;animation-delay:.4s}
+.btn-capo i:nth-of-type(5){top:30%;left:-8px;width:12px;height:12px;animation-delay:1.9s}
+@keyframes capo-oro{to{background-position:200% 0}}
+@keyframes capo-alone{0%,100%{box-shadow:0 0 0 0 rgba(240,197,107,.5),0 6px 24px rgba(240,197,107,.3)}50%{box-shadow:0 0 0 7px rgba(240,197,107,0),0 8px 38px rgba(240,197,107,.6)}}
+@keyframes capo-lampo{0%{transform:translateX(-150%) skewX(-18deg)}55%,100%{transform:translateX(440%) skewX(-18deg)}}
+@keyframes capo-stella{0%,100%{opacity:0;transform:scale(.2) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
 /* ---------- ANIMAZIONI D'INGRESSO ----------
    L'hero sale in scena al caricamento; le sezioni sotto compaiono quando entrano nello schermo
    (lo script mette .rv solo a ciò che è fuori vista e la toglie all'arrivo: senza script si vede tutto). */
@@ -746,6 +778,8 @@ html.evento .ev-hide{display:none!important}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
+  .btn-capo i{opacity:.9}
+  .capo-luce::before{display:none}
 }
 </style>
 <script>
@@ -785,6 +819,8 @@ html.evento .ev-hide{display:none!important}
         <a class="btn btn-primary ev-hide" href="#weekend">Questo weekend</a>
         <a class="btn btn-ghost ev-only" href="#weekend">Questo weekend</a>
         <a class="btn btn-ghost" href="#prenota">Prenota</a>
+        <!-- Capodanno: resta nascosto finché capodanno/ non è online con almeno una festa, e dopo le 06:00 del 1° gennaio (vedi lo script). -->
+        <a class="btn btn-capo" id="capobtn" href="capodanno/" data-notte="2026-12-31" hidden><span class="capo-luce" aria-hidden="true"></span><span class="capo-txt">Capodanno</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></a>
       </div>
     </div>
     <div class="phone">
@@ -843,6 +879,7 @@ html.evento .ev-hide{display:none!important}
       </div>
     </div>
     <div class="days" id="days" hidden></div>
+    <p class="empty" id="weekenderr" hidden>Non riesco a caricare il programma. Ricarica la pagina tra poco, oppure scrivimi su WhatsApp: ti dico io chi è aperto e dove c'è posto.</p>
     <p class="empty" id="weekendempty" hidden>Il programma del prossimo weekend esce il mercoledì sera. Intanto scrivimi su WhatsApp: ti dico chi è aperto e dove c'è posto.</p>
     <div id="coming"></div>
   </div>
@@ -1196,7 +1233,10 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
   if(GC_CODE && !/^(localhost|127\.|\[::1\])/.test(location.hostname) && !/[?&]v=/.test(location.search)){
     var gc = document.createElement("script");
     gc.async = true;
-    gc.src = "https://gc.zgo.at/count.js";
+    // versione numerata con controllo di integrità: se il file sul loro server cambia, il browser non lo esegue
+    // (per aggiornarla: nuovo numero e nuovo hash, openssl dgst -sha384 -binary count.vN.js | openssl base64 -A)
+    gc.src = "https://gc.zgo.at/count.v5.js";
+    gc.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"; gc.crossOrigin = "anonymous";
     gc.setAttribute("data-goatcounter", "https://" + GC_CODE + ".goatcounter.com/count");
     document.head.appendChild(gc);
   }
@@ -1459,10 +1499,29 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
   setShare(null, null);
 
   applyStatus(null);
+  /* ---- pulsante Capodanno nell'hero: compare solo se capodanno/ è online e ha almeno una festa, e sparisce alle 06:00 del 1° gennaio.
+          Così la home può andare online anche prima della pagina di Capodanno senza un link rotto. ---- */
+  (function(){
+    var b = document.getElementById("capobtn");
+    if(!b || !/^\d{4}-12-31$/.test(b.dataset.notte || "")) return;
+    var anno = +b.dataset.notte.slice(0,4) + 1;
+    if(romeNow() >= anno + "-01-01T06:00") return;
+    b.querySelector(".capo-txt").textContent = "Capodanno " + anno;
+    b.addEventListener("click", function(){ track("home-capodanno"); });
+    fetch("capodanno/eventi.json?v=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(p){ if(p && p.eventi && p.eventi.length) b.hidden = false; })
+      .catch(function(){});
+  })();
+
   fetch("programma.json?v=" + Date.now(), {cache:"no-store"})
     .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function(p){ applyStatus(p.locali); renderWeekend(p); reveal("#days .day, #coming .coming"); })
-    .catch(function(){ $("days").hidden = true; $("weekendempty").hidden = false; });
+    .catch(function(err){
+      // rete giù, JSON rotto o errore nel disegnare: un messaggio diverso da "il programma esce il mercoledì"
+      if(window.console) console.error("Programma non caricato", err);
+      $("days").hidden = true; $("weekendempty").hidden = true; $("weekenderr").hidden = false;
+    });
 
   /* ---- selezione del locale ---- */
   function pickVenue(name){

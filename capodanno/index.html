@@ -1,0 +1,951 @@
+<!doctype html>
+<!-- CAPODANNO. Pagina a sé: i dati stanno in eventi.json (vedi lo schema in fondo a questo file).
+     data-notte è la notte del 31: da lì escono l'anno, il conto alla rovescia e lo spegnimento alle 06:00 del 1° gennaio.
+     data-notte c'è anche sul pulsante #capobtn della home: le due date devono coincidere (lo controlla .claude/controlla-capodanno.py).
+     ?esempio carica ../.claude/capodanno-esempio.json (dati inventati, solo per vedere la pagina piena in anteprima locale:
+     sta fuori da capodanno/ apposta, così non può finire online; online ?esempio mostra solo il messaggio d'errore). -->
+<html lang="it" data-notte="2026-12-31">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Capodanno a Roma con Pier: feste in club, hotel e ville, con età, formule e prezzi. Scegli e prenota su WhatsApp.">
+<meta name="theme-color" content="#080808">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Capodanno 2027 a Roma · Lista Pier">
+<meta property="og:description" content="Le feste di Capodanno a Roma, in club, hotel e ville: età, formule e prezzi. Prenota su WhatsApp.">
+<meta property="og:url" content="https://pier21q.github.io/lista-pier-roma/capodanno/">
+<meta property="og:image" content="https://pier21q.github.io/lista-pier-roma/capodanno/media/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una bottiglia di champagne sopra il secchiello del ghiaccio, al tavolo di un club">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pier21q.github.io/lista-pier-roma/capodanno/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080808'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23F0C56B'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Capodanno 2027 a Roma · Lista Pier</title>
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/bodoni-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 800;font-display:swap;src:url(../fonts/bodoni-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 800;font-display:swap;src:url(../fonts/bodoni-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/bodoni-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/bodoni-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+:root{
+  color-scheme:dark;
+  /* Nero e oro. L'avorio è il testo; verde smeraldo e corallo servono solo a dire quanti posti restano. */
+  --ground:#080808;
+  --ground-2:#0F0E0C;
+  --surface:#171613;
+  --line:#2B2823;
+  --line-strong:#4A4438;
+  --cream:#F4EFE4;
+  --body:#CBC4B5;
+  --muted:#958E80;
+  --gold:#F0C56B;
+  --gold-deep:#B98A2E;
+  --ok:#3FD99A;
+  --warn:#FF7A66;
+  --serif:'Bodoni Moda','Didot','Times New Roman',serif;
+  --sans:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --maxw:1040px;
+  --gutter:24px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--cream);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* Tutto ciò che si legge (titoli, nomi, formule, prezzi) è in Archivo, pieno e chiaro. Il Bodoni resta solo sulle cifre grandi dell'anno. */
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--sans);font-weight:700;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;
+  padding:15px 26px;border-radius:100px;border:1px solid transparent;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;
+}
+.btn-primary{background:linear-gradient(180deg,#F6D488,var(--gold) 55%,#DDAE4C);color:#161003}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(240,197,107,.35)}
+.btn-ghost{border-color:var(--line-strong);color:var(--cream);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--gold)}
+.btn-small{padding:10px 18px;font-size:14px}
+
+/* ---------- ESEMPIO ---------- */
+.esempio{background:var(--warn);color:#1C0500;font-weight:600;font-size:14px;text-align:center;padding:8px var(--gutter)}
+
+/* ---------- HERO: l'anno in grande, le bollicine che salgono ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:34px 0 40px}
+.hero::before{
+  content:"";position:absolute;inset:auto -10% -55% -10%;height:120%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 100%, rgba(240,197,107,.22), transparent 70%);
+}
+#bolle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+/* titolo e conto alla rovescia a sinistra, testo e pulsanti a destra: l'elenco delle feste deve vedersi subito sotto */
+.hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px 56px;align-items:end}
+.quando{margin:0;font-size:16px;color:var(--gold)}
+h1{margin-top:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .2em;font-size:clamp(34px,4.6vw,54px);line-height:1;letter-spacing:-.03em}
+h1 .anno{
+  font-family:var(--serif);font-weight:400;font-style:italic;font-size:1.65em;line-height:.9;letter-spacing:-.02em;
+  padding-right:.1em;color:var(--gold);
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  h1 .anno{
+    background:linear-gradient(100deg,#B98A2E 0%,#F0C56B 28%,#FFF4D6 47%,#F0C56B 63%,#A87A24 100%);
+    background-size:240% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;animation:foglia 8s ease-in-out infinite;
+  }
+}
+@keyframes foglia{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.conto{margin-top:14px;font-size:clamp(16px,1.7vw,19px);font-weight:500;line-height:1.4;min-height:1.4em}
+.conto b{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.lede{margin:0;max-width:48ch;font-size:16.5px;color:var(--body)}
+/* l'avviso che vale per tutte le feste: in evidenza, prima dell'elenco */
+.prepagato{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0 0;padding:12px 16px;border:1px solid var(--gold);border-radius:4px;background:rgba(240,197,107,.1);font-size:15.5px;line-height:1.45;color:var(--cream)}
+.prepagato strong{flex:0 0 auto;padding:6px 11px;border-radius:3px;background:var(--gold);color:#161003;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.prepagato span{flex:1 1 260px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.actions .btn{padding:13px 18px;font-size:14.5px}
+
+/* ---------- BARRA DEI FILTRI ---------- */
+.bar{position:sticky;top:0;z-index:15;background:rgba(8,8,8,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-block:12px}
+.tipi{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:4px}
+.tipi::-webkit-scrollbar{display:none}
+.tipi button{
+  flex:0 0 auto;font:600 14px/1 var(--sans);color:var(--body);cursor:pointer;
+  padding:10px 13px;border-radius:100px;border:1px solid var(--line);background:transparent;
+}
+.tipi button:hover{border-color:var(--line-strong);color:var(--cream)}
+.tipi button[aria-pressed="true"]{background:var(--cream);border-color:var(--cream);color:#12100B}
+.sel{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.sel select{
+  font:500 14px/1.2 var(--sans);color:var(--cream);background:var(--surface);
+  border:1px solid var(--line);border-radius:100px;padding:9px 34px 9px 14px;appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--body);cursor:pointer}
+.chk input{width:17px;height:17px;accent-color:var(--gold);margin:0}
+
+/* ---------- LE FESTE ---------- */
+.feste{padding:56px 0 64px}
+.feste-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px}
+.feste-top h2{font-size:clamp(28px,4vw,40px);line-height:1.1}
+.quante{font-size:15px;color:var(--muted)}
+.quante a{color:var(--cream);margin-left:14px;text-underline-offset:3px}
+
+/* colpo d'occhio: una riga per festa, per confrontare e saltare alla scheda */
+.indice{margin-top:28px;border:1px solid var(--line);border-radius:4px;background:var(--ground-2);overflow:hidden}
+.riga{
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr) 96px 132px;gap:16px;align-items:center;
+  padding:13px 18px;text-decoration:none;border-top:1px solid var(--line);font-size:15px;
+}
+.riga:first-child{border-top:0}
+a.riga:hover{background:rgba(240,197,107,.07)}
+.riga.testa{font-size:13px;color:var(--muted);padding-block:10px;background:rgba(255,255,255,.02)}
+.riga .r-nome{font-size:17px;font-weight:600;line-height:1.25}
+.riga .r-nome small{display:block;margin-top:3px;font-size:13px;font-weight:400;color:var(--muted)}
+.riga .r-zona,.riga .r-eta{color:var(--body)}
+.riga .r-da{font-size:17px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.riga .r-da small{font-size:13px;font-weight:400;color:var(--muted)}
+.riga .r-da .unita{display:block;margin-top:1px;font-size:12.5px;font-weight:400;color:var(--muted)}
+.riga.testa .r-da{font-size:13px;font-weight:400;color:var(--muted)}
+.riga.is-out .r-nome,.riga.is-out .r-da{color:var(--muted)}
+
+.stato{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--ok)}
+.stato::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.stato[data-s="ultimi"]{color:var(--warn)}
+.stato[data-s="soldout"]{color:var(--muted)}
+.stato[data-s="soldout"]::before{background:transparent;border:1px solid currentColor;box-shadow:none}
+
+/* la scheda: a sinistra chi e per chi, a destra il listino delle formule */
+.lista{margin-top:36px}
+.festa{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 56px;
+  padding:40px 0;border-top:1px solid var(--line);scroll-margin-top:84px;
+}
+.festa.flash{animation:flash 1.8s ease}
+@keyframes flash{0%,40%{background:rgba(240,197,107,.10)}100%{background:transparent}}
+.f-head{display:flex;gap:16px;align-items:flex-start}
+.f-poster{flex:0 0 76px;width:76px;aspect-ratio:4/5;padding:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#000;cursor:zoom-in}
+.f-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.f-nome{min-width:0}
+.festa h3{font-size:clamp(26px,3vw,32px);line-height:1.08}
+.f-tit{margin-top:8px;font-size:16px;color:var(--body)}
+.f-stato{margin-top:14px}
+.f-info{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px 14px;margin:22px 0 0}
+.f-info div{display:contents}
+.f-info dt{font-size:14px;color:var(--muted);padding-top:1px}
+.f-info dd{margin:0;font-size:15.5px;color:var(--cream)}
+.f-info dd.ask{color:var(--muted);font-style:italic}
+.f-nota{margin-top:16px;font-size:14.5px;color:var(--body);max-width:44ch}
+.f-azioni{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:20px}
+.f-azioni a{font-size:14px;color:var(--muted);text-underline-offset:3px}
+.f-azioni a:hover{color:var(--cream)}
+
+/* le formule divise in cena, ingresso in pista, tavoli e camere */
+.fo-gruppo{transition:opacity .2s ease}
+.fo-gruppo + .fo-gruppo{margin-top:26px}
+.fo-gruppo.dim{opacity:.38}
+.fo-gruppo h4,.f-foto h4{display:flex;align-items:center;gap:14px;margin:0;font:700 12.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.fo-gruppo h4::after,.f-foto h4::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+/* le foto della location: griglia a due colonne da computer, striscia che scorre di lato sul telefono */
+.f-foto{margin-top:26px}
+.foto-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.foto-g button{display:block;padding:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#000;aspect-ratio:4/3;cursor:zoom-in}
+.foto-g button:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:16/9}
+.foto-g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.foto-g button:hover img{transform:scale(1.04)}
+/* le particolarità della location, in evidenza sotto il nome */
+.f-plus{list-style:none;margin:20px 0 0;padding:12px 16px;border:1px solid rgba(240,197,107,.3);border-radius:4px;background:rgba(240,197,107,.07)}
+.f-plus li{position:relative;padding:4px 0 4px 24px;font-size:15px;font-weight:500;line-height:1.4;color:var(--cream)}
+.f-plus li::before{content:"✦";position:absolute;left:0;top:4px;color:var(--gold)}
+.formule{list-style:none;margin:0;padding:0}
+.formula{padding:16px 0;border-top:1px solid var(--line);transition:opacity .2s ease}
+.formula:first-child{border-top:0}
+.fo-riga{display:flex;align-items:baseline;gap:12px}
+.fo-nome{font-size:18px;font-weight:600;line-height:1.25}
+.fo-punti{flex:1;min-width:16px;border-bottom:1px dotted var(--line-strong);transform:translateY(-5px)}
+.fo-prezzo{font-size:21px;font-weight:700;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fo-prezzo.ask{font-size:15px;font-weight:400;font-style:italic;color:var(--muted)}
+.fo-sotto{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:8px}
+.fo-inc{font-size:14.5px;color:var(--body);max-width:46ch}
+.fo-inc small{display:block;font-size:13.5px;color:var(--muted)}
+.fo-tag{font-size:13.5px;font-weight:600;color:var(--warn);white-space:nowrap}
+.fo-tag.out{color:var(--muted)}
+.formula.is-out .fo-nome,.formula.is-out .fo-prezzo{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.festa[data-stato="soldout"] h3{color:var(--muted)}
+
+/* i menu del cenone: chiusi sotto le formule, si aprono con un tocco */
+.f-menus{margin-top:10px;border-bottom:1px solid var(--line)}
+.f-menu{border-top:1px solid var(--line)}
+.f-menu summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:10px 0;font-size:15.5px;font-weight:600;color:var(--cream)}
+.f-menu summary::-webkit-details-marker{display:none}
+.f-menu summary::after{content:"+";font-size:20px;line-height:1;color:var(--gold);transition:transform .2s ease}
+.f-menu[open] summary::after{transform:rotate(45deg)}
+.f-menu .m-in{padding:0 0 18px;max-width:56ch}
+.f-menu p{font-size:14px;color:var(--muted);margin-bottom:6px}
+.f-menu h5{margin:14px 0 4px;font:600 13px/1.4 var(--sans);color:var(--gold)}
+.f-menu ul{list-style:none;margin:0;padding:0}
+.f-menu li{font-size:14.5px;line-height:1.45;color:var(--body);padding:3px 0}
+
+.vuoto{margin-top:28px;border:1px dashed var(--line-strong);border-radius:4px;padding:34px 28px;max-width:640px}
+.vuoto h3{font-size:24px;line-height:1.15}
+.vuoto p{margin-top:10px;color:var(--body)}
+.vuoto .btn{margin-top:20px}
+
+/* ---------- PRENOTA ---------- */
+.book{border-top:1px solid var(--line);background:var(--ground-2);padding:64px 0;scroll-margin-top:60px}
+.book h2,.faq h2{font-size:clamp(28px,4vw,40px);line-height:1.1}
+.book .sotto{margin-top:10px;color:var(--body);max-width:52ch}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:14px;color:var(--muted)}
+.field input,.field select,.field textarea{
+  font:400 16px/1.4 var(--sans);color:var(--cream);background:var(--surface);
+  border:1px solid var(--line);border-radius:3px;padding:13px 14px;width:100%;min-width:0;
+}
+.field select{appearance:none;padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.field textarea{resize:vertical;min-height:84px}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--line-strong)}
+.preview{margin-top:22px;border:1px dashed var(--line);border-radius:3px;padding:18px 20px;background:rgba(255,255,255,.02)}
+.preview span{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
+.preview p{font-size:15px;color:var(--body);white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}
+.send-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.send-note{font-size:14px;color:var(--muted)}
+.send-note strong{color:var(--cream);user-select:all}
+
+/* ---------- DOMANDE ---------- */
+.faq{padding:64px 0 24px}
+.faq-list{margin-top:26px;max-width:720px;border-bottom:1px solid var(--line)}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:18px;font-weight:600;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-size:22px;line-height:1;color:var(--gold);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--body);max-width:62ch}
+
+footer{margin-top:48px;border-top:1px solid var(--line);padding:40px 0 56px;font-size:14px;color:var(--muted)}
+footer .frow{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{border-color:var(--gold)}
+.brand{font-size:19px;font-weight:700;color:var(--cream)}
+.disclaimer{margin-top:20px;font-size:13.5px;max-width:74ch}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(8,8,8,.94);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+.sticky .btn{width:100%}
+
+.lb{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(4,4,4,.94);backdrop-filter:blur(8px);padding:24px}
+.lb.open{display:flex}
+.lb img{max-width:min(94vw,560px);max-height:88vh;border-radius:4px;border:1px solid var(--line)}
+.lb.foto img{max-width:min(94vw,1000px);max-height:80vh}
+.lb .lb-nav{top:50%;right:auto;left:14px;transform:translateY(-50%);width:46px;height:46px;font-size:24px;background:rgba(8,8,8,.7)}
+.lb #lbnext{left:auto;right:14px}
+.lb-cap{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0;padding:0 20px;text-align:center;font-size:14.5px;color:var(--body)}
+.lb-cap b{color:var(--muted);font-weight:400;margin-left:8px;font-variant-numeric:tabular-nums}
+.lb button{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:18px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--cream);font-size:18px;line-height:1;cursor:pointer}
+body.lb-open{overflow:hidden}
+
+@media (max-width:860px){
+  .hero-in{grid-template-columns:1fr;gap:16px}
+  .foto-g{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}
+  .foto-g::-webkit-scrollbar{display:none}
+  .foto-g button,.foto-g button:first-child:nth-last-child(odd){flex:0 0 min(74%,320px);aspect-ratio:4/3;scroll-snap-align:start}
+  .foto-g button:first-child:nth-last-child(odd):only-child{flex-basis:100%;aspect-ratio:16/9}
+  .festa{grid-template-columns:1fr;gap:22px;padding:32px 0}
+  .riga{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:13px 16px}
+  .riga.testa,.riga .r-zona{display:none}
+  .riga .r-eta{grid-column:1;grid-row:2;font-size:13.5px;color:var(--muted)}
+  .riga .r-da{grid-column:2;grid-row:1}
+  .riga .stato{grid-column:2;grid-row:2;justify-self:end;font-size:13px}
+}
+@media (max-width:760px){
+  :root{--gutter:18px}
+  .hero{padding:22px 0 30px}
+  .conto{min-height:2.8em}
+  .actions .btn{flex:1 1 auto}
+  /* sul telefono i filtri stanno su una riga sola che scorre di lato */
+  .bar-in{flex-wrap:nowrap;gap:10px;padding-block:8px;overflow-x:auto;scrollbar-width:none}
+  .bar-in::-webkit-scrollbar{display:none}
+  .bar .tipi{flex:0 0 auto;overflow:visible;margin:0;padding:2px 0}
+  .bar .sel,.bar .chk{flex:0 0 auto;white-space:nowrap}
+  .sel span{display:none}
+  .feste{padding-top:40px}
+  .fo-nome{font-size:17px}
+  .fo-prezzo{font-size:20px}
+  .fo-sotto .btn{min-height:44px}
+  .form-grid{grid-template-columns:1fr}
+  .book,.faq{padding-top:48px}
+  .sticky{display:block}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  /* dopo le 06:00 del 1° gennaio il pulsante fisso (con il messaggio di Capodanno) sparisce */
+  .passato .sticky{display:none}
+  .passato body{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="esempio" id="esempio" hidden>Dati di esempio: locali veri, ma feste, età e prezzi sono inventati per provare la pagina.</div>
+
+<header class="hero">
+  <canvas id="bolle" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div>
+      <p class="quando" id="quando">Giovedì 31 dicembre, Roma</p>
+      <h1>Capodanno <span class="anno" id="anno">2027</span></h1>
+      <p class="conto" id="conto"></p>
+    </div>
+    <div>
+      <p class="lede">Le feste che seguo, ognuna con età minima, particolarità e prezzi di cena, pista, tavoli e camere. Scegli la tua e ti confermo su WhatsApp.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#feste">Vedi le feste</a>
+        <a class="btn btn-ghost" href="#prenota" id="consiglia">Consigliami tu</a>
+        <a class="btn btn-ghost" href="../" id="vaiweekend">Lista del weekend</a>
+      </div>
+    </div>
+    <p class="prepagato"><strong>Tutto prepagato</strong><span>Ogni festa si paga prima, con un bonifico: all'ingresso non si paga. A chi farlo te lo scrivo in chat quando ti confermo il posto, insieme alle condizioni di disdetta e rimborso.</span></p>
+  </div>
+</header>
+
+<main id="pagina">
+  <!-- barra e feste stanno nello stesso contenitore: così la barra resta attaccata in alto solo mentre si scorre l'elenco -->
+  <div>
+  <div class="bar" id="bar" hidden>
+    <div class="wrap bar-in">
+      <div class="tipi" id="tipi" role="group" aria-label="Filtra per formula">
+        <button type="button" data-tipo="" aria-pressed="true">Tutte</button>
+        <button type="button" data-tipo="cena" aria-pressed="false">Cena</button>
+        <button type="button" data-tipo="serata" aria-pressed="false">Ingresso in pista</button>
+        <button type="button" data-tipo="tavolo" aria-pressed="false">Tavoli</button>
+        <button type="button" data-tipo="camera" aria-pressed="false">Camere</button>
+      </div>
+      <label class="sel"><select id="fzona" aria-label="Zona"><option value="">Tutte le zone</option></select></label>
+      <label class="sel"><span>Ordina</span><select id="ford" aria-label="Ordina"><option value="">Consigliate</option><option value="prezzo">Prezzo più basso</option><option value="nome">Nome A–Z</option></select></label>
+      <label class="chk"><input type="checkbox" id="fposti"> Solo con posti</label>
+    </div>
+  </div>
+
+  <section class="feste" id="feste">
+    <div class="wrap">
+      <div class="feste-top">
+        <h2>Le feste del 31</h2>
+        <p class="quante" id="quante"></p>
+      </div>
+
+      <div class="indice" id="indice" hidden></div>
+      <div class="lista" id="lista"></div>
+
+      <div class="vuoto" id="nessuna" hidden>
+        <h3>Nessuna festa con questi filtri</h3>
+        <p>Prova a toglierne uno, oppure scrivimi cosa cerchi: ti dico io dove c'è posto.</p>
+        <button type="button" class="btn btn-ghost btn-small" id="azzera">Togli i filtri</button>
+      </div>
+
+      <div class="vuoto" id="inarrivo" hidden>
+        <h3>La lista è in arrivo</h3>
+        <p>Le feste compaiono qui appena i locali le confermano, con età, formule e prezzi. Scrivimi CAPODANNO e te la mando appena è pronta.</p>
+        <a class="btn btn-primary" id="avvisami" href="https://wa.me/393204226887" target="_blank" rel="noopener">Avvisami su WhatsApp</a>
+      </div>
+
+      <div class="vuoto" id="errore" hidden>
+        <h3>Non riesco a caricare le feste</h3>
+        <p>Ricarica la pagina tra poco. Se ancora non si vedono, scrivimi su WhatsApp: ti mando io la lista con età, formule e prezzi.</p>
+        <a class="btn btn-primary" id="errwa" href="https://wa.me/393204226887" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="book" id="prenota">
+    <div class="wrap">
+      <h2>Prenota il tuo Capodanno</h2>
+      <p class="sotto">Compila e apri la chat: il messaggio è già scritto, devi solo inviarlo. Ti rispondo con disponibilità e come confermare.</p>
+      <form id="form" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="nome">Nome e cognome</label><input id="nome" type="text" placeholder="Marco Rossi" autocomplete="name"></div>
+          <div class="field"><label for="persone">Quante persone</label><input id="persone" type="number" inputmode="numeric" min="1" max="80" value="4"></div>
+          <div class="field"><label for="locale">Locale</label><select id="locale"><option value="">Non ho deciso, consigliami tu</option></select></div>
+          <div class="field"><label for="formula">Formula</label><select id="formula"><option value="">Da decidere</option></select></div>
+          <div class="field full"><label for="note">Note (facoltativo)</label><textarea id="note" placeholder="Siamo 6 ragazzi e 4 ragazze, vorremmo un tavolo vicino alla pista…"></textarea></div>
+        </div>
+        <div class="preview"><span>Anteprima del messaggio</span><p id="preview"></p></div>
+        <div class="send-row">
+          <a class="btn btn-primary" id="send" href="https://wa.me/393204226887" target="_blank" rel="noopener">Apri WhatsApp</a>
+          <button class="btn btn-ghost" id="copy" type="button">Copia il testo</button>
+          <span class="send-note" id="status" aria-live="polite">Scrivo a <strong>+39 320 422 6887</strong></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="faq" id="domande" hidden>
+    <div class="wrap">
+      <h2>Prima di scrivermi</h2>
+      <div class="faq-list" id="faqlist"></div>
+    </div>
+  </section>
+</main>
+
+<section class="feste" id="passato" hidden>
+  <div class="wrap">
+    <div class="vuoto">
+      <h3>Capodanno è passato</h3>
+      <p>Grazie a chi c'era. Le prossime serate sono nel programma del weekend.</p>
+      <a class="btn btn-primary" href="../">Vai al programma</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <div><strong class="brand">Pier — PR Roma</strong></div>
+      <div><a id="footerwa" href="https://wa.me/393204226887" target="_blank" rel="noopener">WhatsApp +39 320 422 6887</a></div>
+    </div>
+    <p class="disclaimer">Prezzi, formule ed età minima sono quelli comunicati dai locali e possono cambiare: la conferma definitiva arriva sempre in chat. Tutte le feste sono prepagate con bonifico: i posti si considerano prenotati solo dopo la mia conferma e il pagamento anticipato. Le condizioni di disdetta e rimborso sono quelle che ti scrivo in chat alla conferma. L'ingresso è riservato ai maggiorenni e serve il documento originale; la selezione all'ingresso spetta alla direzione. Bevi responsabilmente. Il sito conta le visite in forma anonima con GoatCounter, senza cookie e senza dati personali.</p>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn btn-primary" id="stickysend" href="https://wa.me/393204226887" target="_blank" rel="noopener">Scrivimi su WhatsApp</a></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Locandina">
+  <button id="lbclose" type="button" aria-label="Chiudi la locandina">✕</button>
+  <button id="lbprev" class="lb-nav" type="button" aria-label="Foto precedente" hidden>‹</button>
+  <img id="lbimg" alt="">
+  <button id="lbnext" class="lb-nav" type="button" aria-label="Foto successiva" hidden>›</button>
+  <p class="lb-cap" id="lbcap" hidden></p>
+</div>
+
+<script>
+/* SCHEMA DI eventi.json
+   { "aggiornato": "AAAA-MM-GG",
+     "eventi": [ {
+        "id": "opus-club",              unico, minuscolo con trattini: è anche il link diretto (…/capodanno/#opus-club)
+        "locale": "Opus Club",          obbligatorio
+        "zona": "Flaminio",             obbligatorio
+        "titolo": "…",                  nome della festa, se una fonte ufficiale lo dà
+        "eta": "20+ donne, 22+ uomini", vuoto = "Chiedimi in chat"
+        "indirizzo": "Via …, 10",       facoltativo: esce nella riga "Dove"
+        "particolarita": ["…", "…"],    facoltativo: 2-3 cose che ha solo questa festa, in evidenza sotto il nome
+        "orari": "…", "musica": "…", "dressCode": "…", "nota": "…",   facoltativi
+        "locandina": "media/opus.jpg",  facoltativa, 720px di larghezza, dentro capodanno/media/
+        "foto": [ { "src": "media/foto/opus-1.jpg", "alt": "La sala" } ],   facoltative: la sezione "Foto" della scheda, al massimo 1000px
+        "stato": "disponibile" | "ultimi" | "soldout",
+        "inEvidenza": true,             facoltativo: sale in cima a "Consigliate"
+        "formule": [ {
+           "tipo": "cena" | "serata" | "tavolo" | "camera",    serve ai filtri e divide le formule in Cena, Ingresso in pista, Tavoli, Camere
+           "nome": "Cena e serata",
+           "include": "Menu servito, brindisi, ingresso al club",
+           "prezzo": 120,               numero in euro; senza prezzo esce "chiedimi"
+           "prezzoDa": true,            facoltativo: scrive "da 120 €"
+           "prezzoNota": "a persona",   "a persona" | "a tavolo…" | "a camera…": dice di che prezzo si tratta.
+                                        Senza nota la formula non entra nell'ordine per prezzo e nel "da" delle feste.
+           "persone": 5,                per i prezzi "a tavolo": quante persone al massimo. Serve solo a ordinare per prezzo
+                                        (450 € fino a 5 persone conta come 90 € a persona); in pagina il prezzo resta 450 € a tavolo.
+           "stato": "ultimi" | "soldout"            facoltativo, solo per quella formula
+        } ],
+        "menu": [ {                     facoltativo: i menu del cenone, chiusi sotto le formule
+           "titolo": "Menu di pesce",
+           "nota": "…",                 facoltativa
+           "portate": [ { "nome": "Antipasti", "piatti": ["…", "…"] } ]
+        } ] } ],
+     "faq": [ { "d": "domanda", "r": "risposta" } ] }
+   L'ordine dell'elenco è l'ordine "Consigliate". */
+(function(){
+  var PHONE = "393204226887";
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ESEMPIO = /[?&]esempio\b/.test(location.search);
+  var SITE_URL = ((document.querySelector('link[rel="canonical"]') || {}).href || (location.origin + location.pathname)).split("#")[0];
+
+  /* ---- statistiche anonime, come in home ---- */
+  var GC_CODE = "listapierroma";
+  if(!/^(localhost|127\.|\[::1\])/.test(location.hostname) && !/[?&](v|esempio)\b/.test(location.search)){
+    var gc = document.createElement("script");
+    gc.async = true; gc.src = "https://gc.zgo.at/count.v5.js";   // stessa versione e stesso hash della home
+    gc.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"; gc.crossOrigin = "anonymous";
+    gc.setAttribute("data-goatcounter", "https://" + GC_CODE + ".goatcounter.com/count");
+    document.head.appendChild(gc);
+  }
+  function track(name){ try { if(window.goatcounter && window.goatcounter.count){ window.goatcounter.count({path: name, title: name, event: true}); } } catch(e){} }
+
+  /* ---- la notte: mezzanotte a Roma (il 31 dicembre l'Italia è a UTC+1) ---- */
+  var NOTTE = document.documentElement.dataset.notte;
+  var Y = +NOTTE.slice(0,4), MO = +NOTTE.slice(5,7), D = +NOTTE.slice(8,10);
+  var MEZZANOTTE = Date.UTC(Y, MO - 1, D, 23, 0, 0);
+  var FINE = MEZZANOTTE + 6 * 3600e3;
+  var ANNO = Y + 1;
+  var GIORNI = ["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
+  var MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+  $("anno").textContent = ANNO;
+  $("quando").textContent = GIORNI[new Date(NOTTE + "T12:00:00").getDay()] + " " + D + " " + MESI[MO - 1] + ", Roma";
+
+  function unita(n, uno, tanti){ return "<b>" + n + "</b> " + (n === 1 ? uno : tanti); }
+  function conto(){
+    var now = Date.now(), diff = MEZZANOTTE - now, el = $("conto");
+    if(now >= FINE){ el.textContent = ""; passato(); return false; }
+    if(diff <= 0){ el.innerHTML = "È passata la mezzanotte: buon <b>" + ANNO + "</b>."; return false; }
+    var s = Math.floor(diff / 1000), g = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    var parti = [];
+    if(g) parti.push(unita(g, "giorno", "giorni"));
+    if(g || h) parti.push(unita(h, "ora", "ore"));
+    parti.push(unita(m, "minuto", "minuti"));
+    if(!reduce) parti.push(unita(s % 60, "secondo", "secondi"));
+    var ultima = parti.pop();
+    el.innerHTML = (g === 1 ? "Manca " : "Mancano ") + (parti.length ? parti.join(", ") + " e " : "") + ultima + " a mezzanotte.";
+    return true;
+  }
+  conto();
+  if(Date.now() < FINE) setInterval(conto, reduce ? 30000 : 1000);   // anche tra mezzanotte e le 06:00, per chiudere la pagina alle 06:00
+  // Dalle 06:00 del 1° gennaio: niente feste, niente pulsanti e niente pulsante fisso con il messaggio di Capodanno.
+  // Vale anche per chi ha la pagina aperta da prima: conto() la richiama allo scoccare delle 06:00.
+  function passato(){
+    if(document.documentElement.classList.contains("passato")) return;
+    document.documentElement.classList.add("passato");
+    $("pagina").hidden = true; $("passato").hidden = false; document.querySelector(".actions").hidden = true;
+  }
+  if(Date.now() >= FINE) passato();
+
+  /* ---- dati ---- */
+  var TIPI = {cena:"Cena", serata:"Ingresso in pista", tavolo:"Tavolo", camera:"Camera"};
+  // I quattro gruppi in cui si dividono le formule di ogni festa: [tipo, titolo nella scheda, nome breve nel colpo d'occhio]
+  var GRUPPI = [["cena","Cena","Cena"], ["serata","Ingresso in pista","Pista"], ["tavolo","Tavoli","Tavoli"], ["camera","Camere","Camere"]];
+  var STATI = {disponibile:"Disponibile", ultimi:"Ultimi posti", soldout:"Sold out"};
+  var EVENTI = [], PER_ID = {};
+  var filtro = {tipo:"", zona:"", ord:"", posti:false};
+
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function slug(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  // come in home: 1.000 €; gli eventuali decimali con la virgola (12,50 €)
+  function euro(n){ var p = String(n).split("."); return p[0].replace(/\B(?=(\d{3})+$)/g, ".") + (p[1] ? "," + (p[1] + "0").slice(0, 2) : "") + " €"; }
+  function haPrezzo(f){ return typeof f.prezzo === "number" && isFinite(f.prezzo); }
+  function prezzoTxt(f){ return haPrezzo(f) ? (f.prezzoDa ? "da " : "") + euro(f.prezzo) : ""; }
+  // Di che prezzo si tratta: "persona", "tavolo", "camera" (dall'inizio di prezzoNota), oppure "" se non si sa.
+  function unitaDi(f){ var m = /^\s*a\s+(persona|tavolo|camera)\b/i.exec(f.prezzoNota || ""); return m ? m[1].toLowerCase() : ""; }
+  // Il prezzo a persona, per confrontare le feste: quello "a tavolo" si divide per "persone", quando c'è.
+  function perPersona(f){
+    var u = unitaDi(f);
+    if(u === "persona") return f.prezzo;
+    if(u === "tavolo" && f.persone > 0) return f.prezzo / f.persone;
+    return null;
+  }
+  // La formula più economica della festa (o del gruppo filtrato), per il "da" del colpo d'occhio e l'ordine per prezzo.
+  // Salta le esaurite quando ce ne sono altre; senza filtro lascia fuori le camere, che non sono un modo di entrare alla festa.
+  // Prima vince il prezzo a persona; le formule che non si possono riportare a persona vengono dopo, tra loro per prezzo.
+  function minimo(e, tipo){
+    var fs = e.formule.filter(function(f){ return haPrezzo(f) && (!tipo || f.tipo === tipo); });
+    if(!tipo){ var ingressi = fs.filter(function(f){ return f.tipo !== "camera"; }); if(ingressi.length) fs = ingressi; }
+    var vive = fs.filter(function(f){ return f.stato !== "soldout"; });
+    if(vive.length) fs = vive;
+    var best = null;
+    fs.forEach(function(f){
+      var x = {f:f, prezzo:f.prezzo, unita:unitaDi(f), chiave:perPersona(f)};
+      if(x.chiave == null) x.chiave = 1e6 + f.prezzo;
+      if(!best || x.chiave < best.chiave) best = x;
+    });
+    return best;
+  }
+  // Le formule di una festa divise per gruppo; ogni formula tiene il suo indice nell'elenco, che serve a "Prenota".
+  function gruppi(e){
+    var out = [];
+    GRUPPI.forEach(function(g){
+      var fs = [];
+      e.formule.forEach(function(f, i){ if(f.tipo === g[0]) fs.push([f, i]); });
+      if(fs.length) out.push({tipo:g[0], nome:g[1], breve:g[2], formule:fs});
+    });
+    var altre = [];
+    e.formule.forEach(function(f, i){ if(!TIPI[f.tipo]) altre.push([f, i]); });
+    if(altre.length) out.push({tipo:"", nome:"Altro", breve:"Altro", formule:altre});
+    return out;
+  }
+  function statoDi(e){ return STATI[e.stato] ? e.stato : "disponibile"; }
+
+  function visibili(){
+    var out = EVENTI.filter(function(e){
+      return (!filtro.zona || e.zona === filtro.zona) &&
+             (!filtro.tipo || e.formule.some(function(f){ return f.tipo === filtro.tipo; })) &&
+             (!filtro.posti || statoDi(e) !== "soldout");
+    });
+    var peso = function(e){ return (statoDi(e) === "soldout" ? 2 : e.inEvidenza ? 0 : 1); };
+    var out2 = function(e){ return statoDi(e) === "soldout" ? 1 : 0; };
+    out.sort(function(a, b){
+      // i sold out stanno sempre in fondo, qualunque sia l'ordine scelto
+      if(out2(a) !== out2(b)) return out2(a) - out2(b);
+      if(filtro.ord === "nome") return a.locale.localeCompare(b.locale, "it");
+      if(filtro.ord === "prezzo"){
+        var ma = minimo(a, filtro.tipo), mb = minimo(b, filtro.tipo);
+        var pa = ma ? ma.chiave : 1e9, pb = mb ? mb.chiave : 1e9;
+        if(pa !== pb) return pa - pb;
+      }
+      return (peso(a) - peso(b)) || (a._i - b._i);
+    });
+    return out;
+  }
+
+  function rigaHtml(e){
+    var st = statoDi(e), min = minimo(e, filtro.tipo);
+    return '<a class="riga' + (st === "soldout" ? " is-out" : "") + '" href="#' + esc(e.id) + '">' +
+      '<span class="r-nome">' + esc(e.locale) + '<small>' + gruppi(e).map(function(g){ return g.breve; }).join(" · ") + '</small></span>' +
+      '<span class="r-zona">' + esc(e.zona) + '</span>' +
+      '<span class="r-eta">' + (e.eta ? esc(e.eta) : "Età: chiedimi") + '</span>' +
+      '<span class="r-da">' + (min ? '<small>da</small> ' + euro(min.prezzo) + (min.unita ? '<span class="unita">a ' + min.unita + '</span>' : "") : '<small>chiedimi</small>') + '</span>' +
+      '<span class="stato" data-s="' + st + '">' + STATI[st] + '</span></a>';
+  }
+  function infoHtml(label, val, vuoto){
+    if(!val && !vuoto) return "";
+    return '<div><dt>' + label + '</dt><dd' + (val ? "" : ' class="ask"') + '>' + esc(val || vuoto) + '</dd></div>';
+  }
+  function formulaHtml(e, f, i, so){
+    var out = so || f.stato === "soldout";
+    var azione = so ? "" :
+      f.stato === "soldout" ? '<span class="fo-tag out">Esaurita</span>' :
+      (f.stato === "ultimi" ? '<span class="fo-tag">Ultimi posti</span> ' : "") +
+      '<button type="button" class="btn btn-ghost btn-small" data-book="' + esc(e.id) + '" data-f="' + i + '">Prenota</button>';
+    var p = prezzoTxt(f);
+    return '<li class="formula' + (out ? " is-out" : "") + '">' +
+      '<div class="fo-riga"><span class="fo-nome">' + esc(f.nome || TIPI[f.tipo] || "Formula") + '</span><span class="fo-punti" aria-hidden="true"></span>' +
+      '<span class="fo-prezzo' + (p ? "" : " ask") + '">' + (p || "chiedimi") + '</span></div>' +
+      '<div class="fo-sotto"><span class="fo-inc">' + esc(f.include || "") + (f.prezzoNota ? '<small>' + esc(f.prezzoNota) + '</small>' : "") + '</span>' +
+      '<span style="display:inline-flex;align-items:center;gap:10px;flex:0 0 auto">' + azione + '</span></div></li>';
+  }
+  // Con un filtro acceso il gruppo scelto sale in cima e gli altri si attenuano.
+  function gruppiHtml(e, so){
+    var gs = gruppi(e);
+    if(filtro.tipo) gs.sort(function(a, b){ return (a.tipo === filtro.tipo ? 0 : 1) - (b.tipo === filtro.tipo ? 0 : 1); });
+    return gs.map(function(g){
+      return '<section class="fo-gruppo' + (filtro.tipo && g.tipo !== filtro.tipo ? " dim" : "") + '"><h4>' + g.nome + '</h4><ul class="formule">' +
+        g.formule.map(function(x){ return formulaHtml(e, x[0], x[1], so); }).join("") + '</ul></section>';
+    }).join("");
+  }
+  function plusHtml(e){
+    var ps = Array.isArray(e.particolarita) ? e.particolarita : [];
+    return ps.length ? '<ul class="f-plus" aria-label="Particolarità di ' + esc(e.locale) + '">' + ps.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : "";
+  }
+  function fotoHtml(e){
+    var fs = Array.isArray(e.foto) ? e.foto : [];
+    if(!fs.length) return "";
+    return '<section class="f-foto"><h4>Foto</h4><div class="foto-g">' + fs.map(function(f, i){
+      return '<button type="button" data-foto="' + esc(e.id) + '" data-i="' + i + '" aria-label="Apri la foto: ' + esc(f.alt || e.locale) + '">' +
+        '<img src="' + esc(f.src) + '" alt="' + esc(f.alt || "") + '" loading="lazy"></button>';
+    }).join("") + '</div></section>';
+  }
+  function menuHtml(e){
+    return (Array.isArray(e.menu) ? e.menu : []).map(function(m){
+      return '<details class="f-menu"><summary>' + esc(m.titolo || "Menu del cenone") + '</summary><div class="m-in">' +
+        (m.nota ? '<p>' + esc(m.nota) + '</p>' : "") +
+        (m.portate || []).map(function(p){
+          var piatti = p.piatti || [];   // una portata senza piatti (es. "Sorbetto") è solo il titolo
+          return '<h5>' + esc(p.nome) + '</h5>' + (piatti.length ? '<ul>' + piatti.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : "");
+        }).join("") + '</div></details>';
+    }).join("");
+  }
+  function festaHtml(e){
+    var st = statoDi(e), so = st === "soldout";
+    var share = "https://wa.me/?text=" + encodeURIComponent("Capodanno a Roma 🥂 " + e.locale + (e.titolo ? " – " + e.titolo : "") + "\n" + SITE_URL + "#" + e.id);
+    return '<article class="festa" id="' + esc(e.id) + '" data-stato="' + st + '">' +
+      '<div class="f-chi"><div class="f-head">' +
+        (e.locandina ? '<button type="button" class="f-poster" data-poster="' + esc(e.locandina) + '" aria-label="Apri la locandina di ' + esc(e.locale) + '"><img src="' + esc(e.locandina) + '" alt="" loading="lazy"></button>' : "") +
+        '<div class="f-nome"><h3>' + esc(e.locale) + '</h3>' + (e.titolo ? '<p class="f-tit">' + esc(e.titolo) + '</p>' : "") +
+        '<p class="f-stato"><span class="stato" data-s="' + st + '">' + STATI[st] + '</span></p></div></div>' +
+        plusHtml(e) +
+        '<dl class="f-info">' + infoHtml("Zona", e.zona) + infoHtml("Dove", e.indirizzo) + infoHtml("Età", e.eta, "Chiedimi in chat") + infoHtml("Orari", e.orari) +
+          infoHtml("Musica", e.musica) + infoHtml("Dress code", e.dressCode) + '</dl>' +
+        (e.nota ? '<p class="f-nota">' + esc(e.nota) + '</p>' : "") +
+        fotoHtml(e) +
+        '<div class="f-azioni">' +
+          (so ? '<button type="button" class="btn btn-ghost btn-small" data-book="' + esc(e.id) + '">Mettimi in lista d\'attesa</button>' : "") +
+          '<a href="' + share + '" target="_blank" rel="noopener" data-share="' + esc(e.id) + '">Manda a un amico</a></div>' +
+      '</div>' +
+      '<div class="f-listino">' + gruppiHtml(e, so) +
+        (e.menu && e.menu.length ? '<div class="f-menus">' + menuHtml(e) + '</div>' : "") + '</div></article>';
+  }
+
+  function render(){
+    var lista = visibili(), tot = EVENTI.length;
+    $("lista").innerHTML = lista.map(festaHtml).join("");
+    $("indice").innerHTML = '<div class="riga testa"><span>Locale</span><span class="r-zona">Zona</span><span class="r-eta">Età</span><span class="r-da">Prezzo</span><span>Posti</span></div>' + lista.map(rigaHtml).join("");
+    $("indice").hidden = lista.length < 3;
+    $("nessuna").hidden = !(tot && !lista.length);
+    $("inarrivo").hidden = !!tot;
+    $("bar").hidden = tot < 2;
+    var share = "https://wa.me/?text=" + encodeURIComponent("Capodanno " + ANNO + " a Roma 🥂 le feste con età, formule e prezzi:\n" + SITE_URL);
+    $("quante").innerHTML = !tot ? "" : (lista.length === tot ? tot + (tot === 1 ? " festa" : " feste") : lista.length + " su " + tot) +
+      '<a href="' + share + '" target="_blank" rel="noopener" id="sharelista">Manda la lista</a>';
+  }
+
+  /* ---- modulo ---- */
+  function riempiFormule(){
+    var e = PER_ID[$("locale").value], sel = $("formula");
+    sel.innerHTML = '<option value="">Da decidere</option>' + (e ? gruppi(e).map(function(g){
+      return '<optgroup label="' + g.nome + '">' + g.formule.map(function(x){
+        var f = x[0], i = x[1], p = prezzoTxt(f);
+        return '<option value="' + i + '"' + (f.stato === "soldout" ? " disabled" : "") + '>' + esc(f.nome || TIPI[f.tipo]) + (p ? " · " + p + (unitaDi(f) ? " a " + unitaDi(f) : "") : "") + (f.stato === "soldout" ? " (esaurita)" : "") + '</option>';
+      }).join("") + '</optgroup>';
+    }).join("") : "");
+  }
+  function persone(){ var n = parseInt($("persone").value, 10); return isNaN(n) ? "" : String(Math.min(80, Math.max(1, n))); }
+  function build(){
+    var e = PER_ID[$("locale").value], f = e && e.formule[$("formula").value];
+    var nome = $("nome").value.trim(), note = $("note").value.trim(), n = persone(), l = ["Ciao Pier! Capodanno 🥂", ""];
+    if(nome) l.push("Nome: " + nome);
+    l.push("Locale: " + (e ? e.locale : "da decidere, consigliami tu"));
+    if(f){ var p = prezzoTxt(f); l.push("Formula: " + (f.nome || TIPI[f.tipo]) + (p ? ", " + p + (f.prezzoNota ? " " + f.prezzoNota : "") : "")); }
+    if(e && statoDi(e) === "soldout") l.push("Richiesta: lista d'attesa");
+    if(n) l.push("Persone: " + n);
+    if(note) l.push("Note: " + note);
+    l.push("", "Fammi sapere disponibilità e come confermare, grazie!");
+    return l.join("\n");
+  }
+  function update(){
+    var msg = build(), href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
+    $("preview").textContent = msg;
+    $("send").href = href; $("stickysend").href = href;
+  }
+  function prenota(id, fi){
+    if(PER_ID[id]){ $("locale").value = id; riempiFormule(); if(fi != null && fi !== "") $("formula").value = String(fi); }
+    update();
+    $("prenota").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+  }
+
+  function avvia(p){
+    EVENTI = ((p && p.eventi) || []).filter(function(e){ return e && e.locale && e.zona; });
+    EVENTI.forEach(function(e, i){
+      e._i = i; e.id = e.id || slug(e.locale); e.formule = Array.isArray(e.formule) ? e.formule : [];
+      PER_ID[e.id] = e;
+    });
+    var zone = [];
+    EVENTI.forEach(function(e){ if(zone.indexOf(e.zona) < 0) zone.push(e.zona); });
+    zone.sort(function(a, b){ return a.localeCompare(b, "it"); });
+    $("fzona").innerHTML = '<option value="">Tutte le zone</option>' + zone.map(function(z){ return '<option>' + esc(z) + '</option>'; }).join("");
+    $("locale").innerHTML = '<option value="">Non ho deciso, consigliami tu</option>' + EVENTI.map(function(e){
+      return '<option value="' + esc(e.id) + '">' + esc(e.locale) + (statoDi(e) === "soldout" ? " (sold out, lista d'attesa)" : "") + '</option>';
+    }).join("");
+    var faq = (p && p.faq) || [];
+    $("faqlist").innerHTML = faq.map(function(q){ return '<details><summary>' + esc(q.d) + '</summary><p>' + esc(q.r) + '</p></details>'; }).join("");
+    $("domande").hidden = !faq.length;
+    render(); riempiFormule(); update();
+    vaiAlLink();
+  }
+  // Link diretto a una festa: …/capodanno/#opus-club. Un # malformato (es. #%E0%A4%A) fa lanciare un errore a
+  // decodeURIComponent: qui lo si ignora, così le feste già in pagina restano dove sono.
+  function vaiAlLink(){
+    var id = location.hash.slice(1);
+    if(!id) return;
+    try { id = decodeURIComponent(id); } catch(err){ return; }
+    var el = document.getElementById(id);
+    if(el && el.classList.contains("festa")){ el.scrollIntoView(); el.classList.add("flash"); }
+  }
+  // Rete giù, JSON rotto o errore nel disegnare la pagina: un messaggio diverso da "La lista è in arrivo",
+  // e se le feste sono già in pagina non si tolgono.
+  function errore(err){
+    if(window.console) console.error("Capodanno: feste non caricate", err);
+    if($("lista").children.length) return;
+    $("inarrivo").hidden = true; $("nessuna").hidden = true; $("indice").hidden = true; $("bar").hidden = true;
+    $("errore").hidden = false;
+  }
+
+  $("esempio").hidden = !ESEMPIO;
+  $("avvisami").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("CAPODANNO 🥂 Avvisami appena esce la lista delle feste.");
+  $("errwa").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("CAPODANNO 🥂 La pagina non mi carica le feste, me le mandi tu?");
+  fetch((ESEMPIO ? "../.claude/capodanno-esempio.json" : "eventi.json") + "?v=" + Date.now(), {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(avvia).catch(errore);
+
+  /* ---- filtri ---- */
+  $("tipi").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if(!b) return;
+    filtro.tipo = b.dataset.tipo;
+    Array.prototype.forEach.call($("tipi").children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    track("capodanno-filtro-" + (filtro.tipo || "tutte"));
+    render();
+  });
+  $("fzona").addEventListener("change", function(){ filtro.zona = this.value; render(); });
+  $("ford").addEventListener("change", function(){ filtro.ord = this.value; render(); });
+  $("fposti").addEventListener("change", function(){ filtro.posti = this.checked; render(); });
+  $("azzera").addEventListener("click", function(){
+    filtro = {tipo:"", zona:"", ord:filtro.ord, posti:false};
+    $("fzona").value = ""; $("fposti").checked = false;
+    Array.prototype.forEach.call($("tipi").children, function(x){ x.setAttribute("aria-pressed", x.dataset.tipo === "" ? "true" : "false"); });
+    render();
+  });
+
+  /* ---- clic: Prenota, locandine, righe del colpo d'occhio ---- */
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    var b = t.closest("[data-book]");
+    if(b){ track("capodanno-prenota-" + b.dataset.book); prenota(b.dataset.book, b.dataset.f); return; }
+    var po = t.closest("[data-poster]");
+    if(po){ apriLb([{src: po.dataset.poster}], 0, false); return; }
+    var fo = t.closest("[data-foto]");
+    if(fo && PER_ID[fo.dataset.foto]){ track("capodanno-foto-" + fo.dataset.foto); apriLb(PER_ID[fo.dataset.foto].foto, +fo.dataset.i, true); return; }
+    var sh = t.closest("[data-share]");
+    if(sh){ track("capodanno-condividi-" + sh.dataset.share); return; }
+    var r = t.closest("a.riga");
+    if(r){
+      var el = document.getElementById(r.getAttribute("href").slice(1));
+      if(el){ ev.preventDefault(); el.scrollIntoView({behavior: reduce ? "auto" : "smooth"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); history.replaceState(null, "", "#" + el.id); }
+    }
+  });
+  var lbSet = [], lbI = 0;
+  function mostraLb(){
+    var f = lbSet[lbI], piu = lbSet.length > 1;
+    $("lbimg").src = f.src; $("lbimg").alt = f.alt || "";
+    $("lbprev").hidden = $("lbnext").hidden = !piu;
+    $("lbcap").hidden = !(f.alt || piu);
+    $("lbcap").innerHTML = esc(f.alt || "") + (piu ? '<b>' + (lbI + 1) + ' / ' + lbSet.length + '</b>' : "");
+  }
+  var lbPrima = null;   // dov'era il cursore prima di aprire: ci torna alla chiusura
+  function apriLb(set, i, foto){
+    lbSet = set; lbI = i; lbPrima = document.activeElement;
+    $("lb").classList.toggle("foto", !!foto);
+    mostraLb();
+    $("lb").classList.add("open"); document.body.classList.add("lb-open"); $("lbclose").focus();
+  }
+  function giraLb(d){ if(lbSet.length > 1){ lbI = (lbI + d + lbSet.length) % lbSet.length; mostraLb(); } }
+  function chiudiLb(){
+    $("lb").classList.remove("open"); document.body.classList.remove("lb-open"); $("lbimg").removeAttribute("src");
+    if(lbPrima && lbPrima.focus) lbPrima.focus({preventScroll:true});
+    lbPrima = null;
+  }
+  $("lbclose").addEventListener("click", chiudiLb);
+  $("lbprev").addEventListener("click", function(){ giraLb(-1); });
+  $("lbnext").addEventListener("click", function(){ giraLb(1); });
+  $("lb").addEventListener("click", function(ev){ if(ev.target === $("lb")) chiudiLb(); });
+  document.addEventListener("keydown", function(ev){
+    if(!$("lb").classList.contains("open")) return;
+    if(ev.key === "Escape") chiudiLb();
+    else if(ev.key === "ArrowLeft") giraLb(-1);
+    else if(ev.key === "ArrowRight") giraLb(1);
+  });
+  // sul telefono le foto si sfogliano anche con il dito
+  var lbX = null;
+  $("lb").addEventListener("touchstart", function(ev){ lbX = ev.touches[0].clientX; }, {passive:true});
+  $("lb").addEventListener("touchend", function(ev){
+    if(lbX == null) return;
+    var dx = ev.changedTouches[0].clientX - lbX; lbX = null;
+    if(Math.abs(dx) > 45) giraLb(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  $("locale").addEventListener("change", function(){ riempiFormule(); update(); });
+  ["nome","formula","persone","note"].forEach(function(id){ $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
+  $("form").addEventListener("submit", function(ev){ ev.preventDefault(); });
+  $("consiglia").addEventListener("click", function(){ $("locale").value = ""; riempiFormule(); update(); });
+  [$("send"), $("stickysend"), $("footerwa"), $("avvisami"), $("errwa")].forEach(function(a){
+    a.addEventListener("click", function(){ track("capodanno-whatsapp-" + a.id + "-" + ($("locale").value || "nessun-locale")); });
+  });
+  var statusDefault = $("status").innerHTML, statusTimer = null;
+  $("copy").addEventListener("click", function(){
+    var fatto = function(ok){
+      $("status").textContent = ok ? "Testo copiato." : "Copia non riuscita: seleziona il testo dell'anteprima e copialo a mano.";
+      clearTimeout(statusTimer); statusTimer = setTimeout(function(){ $("status").innerHTML = statusDefault; }, 2600);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(build()).then(function(){ fatto(true); }, function(){ fatto(false); }); }
+    else fatto(false);
+  });
+
+  /* ---- bollicine che salgono nell'hero; ferme quando l'hero non si vede ---- */
+  (function(){
+    var cv = $("bolle"), ctx = !reduce && cv.getContext && cv.getContext("2d");
+    if(!ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, bolle = [], raf = 0, on = false, seen = true, last = 0, t = 0;
+    function rnd(a, b){ return a + Math.random() * (b - a); }
+    function nuova(dalFondo){
+      var z = Math.random();
+      return {x:rnd(0,W), y:dalFondo ? H + rnd(6,70) : rnd(0,H), r:1.4 + z*z*6.5, v:16 + z*40, a:.16 + z*.5, ph:rnd(0,6.28), sw:rnd(.6,1.6)};
+    }
+    function size(){
+      var r = cv.getBoundingClientRect();
+      if(Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1) return;
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n = Math.round(Math.min(90, Math.max(22, W * H / 13000)));
+      bolle = []; for(var i=0;i<n;i++) bolle.push(nuova(false));
+    }
+    function frame(now){
+      raf = requestAnimationFrame(frame);
+      var dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; t += dt;
+      ctx.clearRect(0,0,W,H);
+      ctx.lineWidth = 1;
+      for(var i=0;i<bolle.length;i++){
+        var b = bolle[i];
+        b.y -= b.v * dt;
+        b.x += Math.sin(t * b.sw + b.ph) * (4 + b.r) * dt;
+        if(b.y < -12){ b = bolle[i] = nuova(true); }
+        var a = b.a * Math.min(1, b.y / (H * .3));   // svaniscono verso l'alto
+        if(a <= 0) continue;
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.2832);
+        ctx.fillStyle = "rgba(240,197,107," + (a * .13).toFixed(3) + ")"; ctx.fill();
+        ctx.strokeStyle = "rgba(240,197,107," + a.toFixed(3) + ")"; ctx.stroke();
+        if(b.r > 3){ ctx.beginPath(); ctx.arc(b.x - b.r*.35, b.y - b.r*.35, b.r*.18, 0, 6.2832); ctx.fillStyle = "rgba(255,246,224," + (a * .9).toFixed(3) + ")"; ctx.fill(); }
+      }
+    }
+    function start(){ if(on || !seen || document.hidden) return; on = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+    function stop(){ on = false; cancelAnimationFrame(raf); }
+    size();
+    var rt = null;
+    window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(size, 200); });
+    if("IntersectionObserver" in window){ new IntersectionObserver(function(e){ seen = e[e.length-1].isIntersecting; if(seen) start(); else stop(); }).observe(cv); }
+    document.addEventListener("visibilitychange", function(){ if(document.hidden) stop(); else start(); });
+    start();
+  })();
+})();
+</script>
+</body>
+</html>
