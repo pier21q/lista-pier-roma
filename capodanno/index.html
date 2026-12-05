@@ -144,6 +144,10 @@ h1 .anno{
 .feste-top h2{font-size:clamp(28px,4vw,40px);line-height:1.1}
 .quante{font-size:15px;color:var(--muted)}
 .quante a{color:var(--cream);margin-left:14px;text-underline-offset:3px}
+.quante a:first-child{margin-left:0}
+/* niente numero delle feste (Pier, 05/12/2026: ne arrivano altre): al suo posto la riga "altre in arrivo" */
+.arrivo{flex-basis:100%;margin:2px 0 0;font-size:15.5px;color:var(--gold)}
+.arrivo span{color:var(--muted)}
 
 /* colpo d'occhio: una riga per festa, per confrontare e saltare alla scheda */
 .indice{margin-top:28px;border:1px solid var(--line);border-radius:4px;background:var(--ground-2);overflow:hidden}
@@ -388,6 +392,7 @@ body.lb-open{overflow:hidden}
       <div class="feste-top">
         <h2>Le feste del 31</h2>
         <p class="quante" id="quante"></p>
+        <p class="arrivo" id="altre" hidden><strong>Altre feste in arrivo a breve.</strong> <span>La lista si aggiorna man mano: se cerchi qualcosa che qui non c'è, scrivimi.</span></p>
       </div>
 
       <div class="indice" id="indice" hidden></div>
@@ -727,7 +732,9 @@ body.lb-open{overflow:hidden}
     $("inarrivo").hidden = !!tot;
     $("bar").hidden = tot < 2;
     var share = "https://wa.me/?text=" + encodeURIComponent("Capodanno " + ANNO + " a Roma 🥂 le feste con età, formule e prezzi:\n" + SITE_URL);
-    $("quante").innerHTML = !tot ? "" : (lista.length === tot ? tot + (tot === 1 ? " festa" : " feste") : lista.length + " su " + tot) +
+    $("altre").hidden = !tot;
+    // niente numero delle feste (Pier, 05/12/2026): ne arrivano altre
+    $("quante").innerHTML = !tot ? "" :
       '<a href="' + share + '" target="_blank" rel="noopener" id="sharelista">Manda la lista</a>' +
       '<a href="' + $("scaricapdf").getAttribute("href") + '" download="' + $("scaricapdf").getAttribute("download") + '" id="pdflista">Scarica il PDF</a>';
   }
