@@ -21,6 +21,7 @@
 <title>Lista Pier Roma</title>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bodoni-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
 /* Font ospitati nel sito (licenza OFL, vedi fonts/), niente richieste a Google */
@@ -54,6 +55,8 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+/* le foto hanno una versione AVIF più leggera (<picture>): il contenitore non deve contare nell'impaginazione */
+picture{display:contents}
 
 body{
   margin:0;
@@ -67,6 +70,7 @@ body{
 }
 
 h1,h2,h3{font-family:'Bodoni Moda','Didot','Times New Roman',serif;font-weight:400;text-wrap:balance;margin:0}
+p{text-wrap:pretty}
 
 a{color:inherit}
 
@@ -90,7 +94,6 @@ a{color:inherit}
   background:
     radial-gradient(46% 42% at 22% 8%, rgba(255,46,136,.30), transparent 68%),
     radial-gradient(40% 38% at 82% 18%, rgba(76,224,255,.16), transparent 70%);
-  filter:blur(18px);
   pointer-events:none;
   animation:breathe 11s ease-in-out infinite;
 }
@@ -139,7 +142,7 @@ h1.title em{font-style:italic;color:var(--neon-soft)}
 .phone video{width:100%;height:100%;object-fit:cover;display:block}
 .phone .tag{
   position:absolute;left:10px;bottom:10px;z-index:2;
-  font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
   background:rgba(10,7,16,.72);border:1px solid rgba(255,255,255,.16);
   padding:5px 10px;border-radius:100px;backdrop-filter:blur(6px);
 }
@@ -157,10 +160,12 @@ h1.title em{font-style:italic;color:var(--neon-soft)}
   transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
 }
 .btn-primary{background:var(--neon);color:#12000A}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(255,46,136,.45)}
+@media (hover:hover) and (pointer:fine){.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(255,46,136,.45)}}
 .btn-ghost{border-color:var(--line);color:var(--cream);background:rgba(255,255,255,.02)}
-.btn-ghost:hover{border-color:var(--neon);color:#fff;transform:translateY(-2px)}
-.btn-small{padding:9px 16px;font-size:11px}
+@media (hover:hover) and (pointer:fine){.btn-ghost:hover{border-color:var(--neon);color:#fff;transform:translateY(-2px)}}
+.btn-small{padding:9px 16px;font-size:12px}
+/* al tocco i pulsanti si schiacciano un poco */
+.btn:active,.pick:active,.lst-x:active,.lst-open:active,.clip:active,.lb button:active{transform:scale(.97)}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.clip:focus-visible{
   outline:2px solid var(--cyan);outline-offset:3px;
 }
@@ -193,7 +198,7 @@ h1.title em{font-style:italic;color:var(--neon-soft)}
   display:block;font-family:'Bodoni Moda',serif;font-size:30px;font-weight:400;
   font-variant-numeric:tabular-nums;line-height:1.1;
 }
-.strip p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.strip p{margin:4px 0 0;font-size:13px;color:var(--muted);text-wrap:pretty}
 
 /* ---------- SECTIONS ---------- */
 section{padding:82px 0}
@@ -246,7 +251,7 @@ section{padding:82px 0}
   background:var(--surface);cursor:pointer;
   transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
 }
-.clip:hover{transform:translateY(-5px);border-color:var(--neon);box-shadow:0 20px 46px rgba(0,0,0,.55)}
+@media (hover:hover) and (pointer:fine){.clip:hover{transform:translateY(-5px);border-color:var(--neon);box-shadow:0 20px 46px rgba(0,0,0,.55)}}
 .clip video{width:100%;height:100%;object-fit:cover;display:block}
 .clip .veil{
   position:absolute;inset:0;pointer-events:none;
@@ -254,7 +259,7 @@ section{padding:82px 0}
 }
 .clip .meta{position:absolute;left:12px;right:12px;bottom:12px;z-index:2}
 .clip .place{
-  display:inline-block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
   color:var(--neon-soft);margin-bottom:5px;
 }
 .clip .cap{display:block;font-family:'Bodoni Moda',serif;font-size:19px;line-height:1.12;color:#fff}
@@ -273,7 +278,7 @@ section{padding:82px 0}
   border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;
   transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
 }
-.camp-card:hover{transform:translateY(-5px);border-color:var(--line-strong);box-shadow:0 22px 50px rgba(0,0,0,.55)}
+@media (hover:hover) and (pointer:fine){.camp-card:hover{transform:translateY(-5px);border-color:var(--line-strong);box-shadow:0 22px 50px rgba(0,0,0,.55)}}
 .camp-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
 /* la foto respira piano (zoom lento) e al passaggio del mouse ci scorre sopra un riflesso */
 .camp-img img{width:100%;height:100%;object-fit:cover;display:block;animation:lento 18s ease-in-out infinite alternate}
@@ -285,11 +290,11 @@ section{padding:82px 0}
   background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);
   transform:translateX(-120%);transition:transform .9s ease;
 }
-.camp-card:hover .camp-img::before{transform:translateX(120%)}
+@media (hover:hover) and (pointer:fine){.camp-card:hover .camp-img::before{transform:translateX(120%)}}
 .camp-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,7,16,.45),transparent 26%,transparent 72%,rgba(21,16,34,.92))}
 .camp-tag{
   position:absolute;left:14px;top:14px;z-index:2;
-  font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
   background:rgba(10,7,16,.72);border:1px solid rgba(255,255,255,.16);
   padding:5px 10px;border-radius:100px;backdrop-filter:blur(6px);
 }
@@ -339,7 +344,7 @@ section{padding:82px 0}
   cursor:pointer;
   transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
 }
-.venue:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+@media (hover:hover) and (pointer:fine){.venue:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 18px 44px rgba(0,0,0,.5)}}
 .venue.is-picked{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 18px 44px rgba(255,46,136,.18)}
 .venue.is-off{cursor:default;background:var(--ground-2);border-style:dashed}
 .venue.is-off:hover{transform:none;border-color:var(--line);box-shadow:none}
@@ -370,13 +375,16 @@ section{padding:82px 0}
   font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
   border:1px solid var(--line);border-radius:100px;padding:5px 11px;color:var(--muted);
 }
+/* "Prenota qui": mette il locale nel modulo e porta lì; toccare il resto della scheda lo seleziona senza spostare la pagina */
 .pick{
-  align-self:flex-start;margin-top:4px;padding:6px 0;
-  background:none;border:0;cursor:pointer;
+  align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;padding:0 20px;
+  background:rgba(255,255,255,.02);border:1px solid var(--line-strong);border-radius:100px;cursor:pointer;
   font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--neon);
+  color:var(--cream);
+  transition:transform .16s cubic-bezier(.23,1,.32,1),background .2s ease,border-color .2s ease,color .2s ease;
 }
-.pick[aria-pressed="true"]::before{content:"✓ "}
+@media (hover:hover) and (pointer:fine){.pick:hover{border-color:var(--neon)}}
+.venue.is-picked .pick{background:var(--neon);border-color:var(--neon);color:#12000A}
 
 /* ---------- LISTINI ----------
    "Consulta il listino": la fascia in fondo alla scheda la crea lo script, solo per i locali che hanno un listino
@@ -387,12 +395,12 @@ section{padding:82px 0}
   background:rgba(255,255,255,.025);border:0;border-top:1px solid var(--line);
   font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:left;
   color:var(--cream);cursor:pointer;
-  transition:background .2s ease,color .2s ease;
+  transition:background .2s ease,color .2s ease,transform .16s cubic-bezier(.23,1,.32,1);
 }
 .lst-open:hover{background:color-mix(in srgb,var(--neon) 10%,transparent);color:#fff}
 .lst-open:focus-visible{outline-offset:-3px}
 .lst-open span{color:var(--neon-soft);font-size:16px;letter-spacing:0;transition:transform .2s ease}
-.lst-open:hover span{transform:translateX(4px)}
+@media (hover:hover) and (pointer:fine){.lst-open:hover span{transform:translateX(4px)}}
 
 .lst{
   position:fixed;inset:auto 0 0 0;margin:0;padding:0;
@@ -400,15 +408,25 @@ section{padding:82px 0}
   border:0;border-top:2px solid var(--neon);
   background:var(--surface);color:var(--cream);overflow:hidden;
 }
-.lst[open]{display:flex;flex-direction:column;animation:lst-su .32s cubic-bezier(.2,.7,.2,1)}
+.lst[open]{display:flex;flex-direction:column;animation:lst-su .38s cubic-bezier(.32,.72,0,1)}
 .lst::backdrop{background:rgba(6,4,10,.82);backdrop-filter:blur(6px)}
-@keyframes lst-su{from{opacity:0;transform:translateY(28px)}}
+.lst[open]::backdrop{animation:lst-bd .2s ease-out}
+/* in chiusura lo script mette .chiude e chiama close() a fine animazione */
+.lst.chiude{animation:lst-giu .22s ease-in forwards}
+.lst.chiude::backdrop{animation:lst-bd-via .22s ease-in forwards}
+@keyframes lst-su{from{transform:translateY(100%)}}
+@keyframes lst-giu{to{transform:translateY(100%)}}
+@keyframes lst-in{from{opacity:0;transform:scale(.96)}}
+@keyframes lst-out{to{opacity:0;transform:scale(.96)}}
+@keyframes lst-bd{from{opacity:0}}
+@keyframes lst-bd-via{to{opacity:0}}
 .lst-head,.lst-nav,.lst-foot{flex:0 0 auto}
 .lst-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 20px 14px}
 .lst-head h3{font-size:30px;line-height:1.05;margin-top:6px}
 .lst-x{
   flex:0 0 auto;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:17px;line-height:1;
   background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--cream);
+  transition:transform .16s cubic-bezier(.23,1,.32,1),border-color .2s ease;
 }
 .lst-x:hover{border-color:var(--neon)}
 .lst-nav{display:flex;gap:7px;overflow-x:auto;padding:0 20px 14px;border-bottom:1px solid var(--line);scrollbar-width:none}
@@ -436,6 +454,8 @@ section{padding:82px 0}
 .lst-foot .btn{width:100%}
 @media (min-width:761px){
   .lst{inset:0;margin:auto;width:min(580px,92vw);height:fit-content;max-height:min(86vh,860px);border:1px solid var(--line-strong);border-top:2px solid var(--neon)}
+  .lst[open]{animation:lst-in .22s cubic-bezier(.23,1,.32,1)}
+  .lst.chiude{animation:lst-out .18s ease-in forwards}
   .lst-head{padding:24px 28px 16px}
   .lst-nav{padding:0 28px 16px}
   .lst-body{padding:0 28px 6px}
@@ -463,11 +483,12 @@ section{padding:82px 0}
 .shot{
   margin:0;max-width:100%;
   position:relative;overflow:hidden;
-  border:1px solid var(--line);border-radius:3px;background:var(--surface);
+  border:1px solid var(--line);border-radius:3px;
+  background:radial-gradient(80% 70% at 50% 40%,#2A1B3D,var(--surface));
   transition:opacity .3s ease,filter .3s ease;
 }
 .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.shot:hover img{transform:scale(1.05)}
+@media (hover:hover) and (pointer:fine){.shot:hover img{transform:scale(1.05)}}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,7,16,.9));pointer-events:none}
 .shot figcaption{
   position:absolute;left:14px;right:14px;bottom:12px;z-index:2;
@@ -490,7 +511,7 @@ section{padding:82px 0}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .field.full{grid-column:1/-1}
-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
 input,select,textarea{
   font-family:'Archivo',sans-serif;font-size:16px;color:var(--cream);
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -535,6 +556,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px;font-size:13px;color
 footer .frow{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
 footer a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--line)}
 footer a:hover{border-color:var(--neon)}
+#footerwa{position:relative}
+#footerwa::after{content:"";position:absolute;inset:-14px -6px}
 .brand{font-family:'Bodoni Moda',serif;font-size:22px;font-weight:400;color:var(--cream)}
 .disclaimer{margin-top:22px;font-size:12.5px;color:var(--muted);max-width:70ch}
 
@@ -546,14 +569,22 @@ footer a:hover{border-color:var(--neon)}
   backdrop-filter:blur(10px);
 }
 .sticky .btn{width:100%}
+/* finché si vedono i pulsanti dell'hero la barra resta giù (senza script resta sempre su) */
+.sticky{transition:transform .3s cubic-bezier(.23,1,.32,1),visibility 0s}
+html.sticky-off .sticky{transform:translateY(110%);visibility:hidden;transition:transform .25s ease-in,visibility 0s linear .25s}
 
 /* lightbox */
 .lb{
   position:fixed;inset:0;z-index:60;display:none;
   align-items:center;justify-content:center;
+  width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:var(--cream);
   background:rgba(6,4,10,.94);backdrop-filter:blur(8px);padding:24px;
 }
-.lb.open{display:flex}
+.lb[open]{display:flex}
+.lb::backdrop{background:transparent}
+/* link "salta al contenuto": si vede solo con la tastiera */
+.salta{position:absolute;left:12px;top:-60px;z-index:70;padding:10px 16px;border-radius:100px;background:var(--cream);color:var(--ground);font-weight:700;text-decoration:none}
+.salta:focus{top:12px}
 .lb video{max-width:min(94vw,420px);max-height:88vh;border-radius:4px;border:1px solid var(--line)}
 .lb button{
   position:absolute;top:calc(18px + env(safe-area-inset-top, 0px));right:18px;
@@ -571,9 +602,15 @@ body.lb-open{overflow:hidden}
   .day:last-child{border-bottom:0}
 }
 @media (max-width:760px){
-  .strip{grid-template-columns:1fr}
-  .strip div{border-right:0;border-bottom:1px solid var(--line)}
-  .strip div:last-child{border-bottom:0}
+  /* le tre statistiche restano affiancate, più piccole */
+  .strip div{padding:18px 12px}
+  .strip div:first-child{padding-left:var(--gutter)}
+  .strip div:last-child{padding-right:var(--gutter)}
+  .strip strong{font-size:22px}
+  .strip p{font-size:12px;line-height:1.35}
+  /* la scritta al neon della foto non deve leggersi dietro il testo */
+  .banner img{opacity:.32}
+  html{scroll-padding-bottom:90px}
   .step{border-right:0;border-bottom:1px solid var(--line)}
   .step:last-child{border-bottom:0}
   .form-grid{grid-template-columns:1fr}
@@ -639,7 +676,7 @@ html.natale .hero::before{
     radial-gradient(40% 38% at 82% 18%, rgba(244,203,124,.16), transparent 70%);
 }
 html.natale .phone{box-shadow:0 26px 70px rgba(0,0,0,.65), 0 0 0 1px rgba(244,203,124,.22)}
-html.natale .btn-primary:hover{box-shadow:0 10px 34px rgba(255,59,78,.45)}
+@media (hover:hover) and (pointer:fine){html.natale .btn-primary:hover{box-shadow:0 10px 34px rgba(255,59,78,.45)}}
 html.natale .btn-wa{border-color:rgba(91,224,163,.45)}
 html.natale .night .t{text-shadow:0 0 18px rgba(244,203,124,.3)}
 html.natale .venue.is-picked{box-shadow:0 0 0 1px var(--neon),0 18px 44px rgba(255,59,78,.18)}
@@ -709,7 +746,7 @@ html.evento .ev-hide{display:none!important}
   background:linear-gradient(180deg,color-mix(in srgb,var(--neon) 7%,transparent),rgba(255,255,255,.015) 55%);
   transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
 }
-.ev-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--neon) 55%,transparent);box-shadow:0 18px 44px color-mix(in srgb,var(--neon) 14%,transparent)}
+@media (hover:hover) and (pointer:fine){.ev-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--neon) 55%,transparent);box-shadow:0 18px 44px color-mix(in srgb,var(--neon) 14%,transparent)}}
 .ev-card .zone{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .ev-card h3{font-size:30px;line-height:1.02;color:var(--neon-soft)}
 .ev-card .v{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);font-weight:700;line-height:1.35}
@@ -737,13 +774,24 @@ html.evento .ev-hide{display:none!important}
 .btn-capo{
   position:relative;color:#1A1204;border-color:rgba(255,246,220,.75);
   background:linear-gradient(100deg,#C9952F 0%,#F0C56B 25%,#FFF6DC 50%,#F0C56B 75%,#C9952F 100%);
-  background-size:200% 100%;
-  animation:capo-oro 4.5s linear infinite,capo-alone 2.6s ease-in-out infinite;
 }
-.btn-capo:hover{transform:translateY(-2px) scale(1.04)}
-.capo-luce{position:absolute;inset:-1px;border-radius:inherit;overflow:hidden;pointer-events:none}
+@media (hover:hover) and (pointer:fine){.btn-capo:hover{transform:translateY(-2px) scale(1.04)}}
+.btn-capo:active{transform:scale(.98)}
+/* l'alone che pulsa: un'ombra fissa dietro al pulsante, cambiano solo opacità e misura */
+.btn-capo::after{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:rgba(240,197,107,.32);box-shadow:0 8px 38px rgba(240,197,107,.55);
+  opacity:.4;animation:capo-alone 2.6s ease-in-out infinite;
+}
+.capo-luce{position:absolute;inset:-1px;border-radius:inherit;overflow:hidden;pointer-events:none;isolation:isolate}
+/* l'oro che scorre: una striscia larga quattro volte il pulsante (due giri di colore) che si sposta di lato */
+.capo-luce::after{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:400%;
+  background:linear-gradient(100deg,#C9952F 0%,#F0C56B 12.5%,#FFF6DC 25%,#F0C56B 37.5%,#C9952F 50%,#F0C56B 62.5%,#FFF6DC 75%,#F0C56B 87.5%,#C9952F 100%);
+  animation:capo-oro 4.5s linear infinite;
+}
 .capo-luce::before{
-  content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:36%;
+  content:"";position:absolute;z-index:1;top:-30%;bottom:-30%;left:0;width:36%;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);
   transform:translateX(-150%) skewX(-18deg);animation:capo-lampo 3.2s ease-in-out infinite;
 }
@@ -758,28 +806,39 @@ html.evento .ev-hide{display:none!important}
 .btn-capo i:nth-of-type(3){top:-7px;right:20%;width:11px;height:11px;animation-delay:1.5s}
 .btn-capo i:nth-of-type(4){bottom:-9px;right:7%;animation-delay:.4s}
 .btn-capo i:nth-of-type(5){top:30%;left:-8px;width:12px;height:12px;animation-delay:1.9s}
-@keyframes capo-oro{to{background-position:200% 0}}
-@keyframes capo-alone{0%,100%{box-shadow:0 0 0 0 rgba(240,197,107,.5),0 6px 24px rgba(240,197,107,.3)}50%{box-shadow:0 0 0 7px rgba(240,197,107,0),0 8px 38px rgba(240,197,107,.6)}}
+@keyframes capo-oro{to{transform:translateX(-50%)}}
+@keyframes capo-alone{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.95;transform:scale(1.05,1.16)}}
 @keyframes capo-lampo{0%{transform:translateX(-150%) skewX(-18deg)}55%,100%{transform:translateX(440%) skewX(-18deg)}}
 @keyframes capo-stella{0%,100%{opacity:0;transform:scale(.2) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 
 /* ---------- ANIMAZIONI D'INGRESSO ----------
    L'hero sale in scena al caricamento; le sezioni sotto compaiono quando entrano nello schermo
    (lo script mette .rv solo a ciò che è fuori vista e la toglie all'arrivo: senza script si vede tutto). */
-.hero-inner > div:first-child > *{animation:sali .9s cubic-bezier(.2,.7,.2,1) both}
-.hero-inner > div:first-child > h1{animation-delay:.08s}
-.hero-inner > div:first-child > .lede{animation-delay:.18s}
-.hero-inner > div:first-child > .hero-actions{animation-delay:.28s}
-.phone{animation:sali 1.1s .35s cubic-bezier(.2,.7,.2,1) both}
-@keyframes sali{from{opacity:0;transform:translateY(22px)}}
-.rv{opacity:0!important;transform:translateY(26px)!important}
-.rv-in{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)!important;transition-delay:var(--rv-d,0s)!important}
+.hero-inner > div:first-child > *{animation:sali .7s cubic-bezier(.23,1,.32,1) both}
+.hero-inner > div:first-child > h1{animation-delay:.06s}
+.hero-inner > div:first-child > .lede{animation-delay:.12s}
+.hero-inner > div:first-child > .hero-actions{animation-delay:.2s}
+.phone{animation:sali .8s .2s cubic-bezier(.23,1,.32,1) both}
+@keyframes sali{from{opacity:0;transform:translateY(18px)}}
+.rv{opacity:0!important;transform:translateY(16px)!important}
+.rv-in{transition:opacity .5s ease,transform .5s cubic-bezier(.23,1,.32,1)!important;transition-delay:var(--rv-d,0s)!important}
 
+/* animazioni ferme quando la loro parte di pagina non si vede, o quando è aperto il listino o un video */
+.fermo::before,.fermo *,.fermo *::before,.fermo *::after,
+body.lb-open .hero::before,body.lb-open .hero *,body.lb-open .hero *::before,body.lb-open .hero *::after,
+body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!important}
+/* la scritta che scorre si ferma al tocco o al passaggio del mouse */
+.marquee:hover .marquee-track{animation-play-state:paused}
+
+/* riduci movimento: via spostamenti e animazioni; restano le dissolvenze brevi (listino, colori) */
 @media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
+  *,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color,border-color!important;transition-duration:.15s!important}
   html{scroll-behavior:auto}
   .btn-capo i{opacity:.9}
   .capo-luce::before{display:none}
+  .btn-capo::after{opacity:.6}
+  .lst[open]{animation:lst-bd .15s ease-out!important}
+  .btn:active,.pick:active,.lst-x:active,.lst-open:active,.clip:active,.btn-capo:active{transform:none}
 }
 </style>
 <script>
@@ -792,6 +851,8 @@ html.evento .ev-hide{display:none!important}
   catch(e){ now = new Date().toISOString().slice(0,16); }
   /* Natale: html.natale dal 25 novembre alle 06:00 del 7 gennaio, ogni anno. ?natale=1 lo forza, ?natale=0 lo spegne. */
   var md = now.slice(5), q = location.search;
+  // la barra WhatsApp in basso parte nascosta: lo script la fa comparire quando i pulsanti dell'hero escono dallo schermo
+  if("IntersectionObserver" in window) h.classList.add("sticky-off");
   if(/[?&]natale=1\b/.test(q) || (!/[?&]natale=0\b/.test(q) && (md >= "11-25" || md < "01-07T06:00"))) h.classList.add("natale");
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d.evento || "")) return;
   if(!d.eventoFine){ var x = new Date(d.evento + "T12:00:00"); x.setDate(x.getDate() + 1); d.eventoFine = x.getFullYear()+"-"+p(x.getMonth()+1)+"-"+p(x.getDate())+"T06:00"; }
@@ -803,6 +864,8 @@ html.evento .ev-hide{display:none!important}
 </script>
 </head>
 <body>
+
+<a class="salta" href="#weekend">Vai al programma</a>
 
 <header class="hero">
   <div class="luci xm-only" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -824,7 +887,7 @@ html.evento .ev-hide{display:none!important}
       </div>
     </div>
     <div class="phone">
-      <video data-v="3" poster="media/v3.jpg" muted loop playsinline preload="none" aria-label="Video di una serata all'Opus Club"></video>
+      <video data-v="3" data-poster="media/v3.jpg" muted loop playsinline preload="none" aria-label="Video di una serata all'Opus Club"></video>
       <span class="tag">Una serata all'Opus Club</span>
     </div>
   </div>
@@ -844,6 +907,7 @@ html.evento .ev-hide{display:none!important}
          (img.poster facoltativa · .zone · h3 · .v · .i · .age oppure .age.ask "Età minima: chiedimi" · button.book-it)
        <div class="ev-eve" data-date="AAAA-MM-GG" data-venue="…">  serate collegate, spariscono dopo la loro notte
      Dopo la notte la sezione si nasconde da sola: poi si svuota a mano. -->
+<main id="contenuto">
 <section class="ev ev-only" id="evento">
   <div class="wrap">
     <div class="sec-head">
@@ -905,7 +969,7 @@ html.evento .ev-hide{display:none!important}
   <div class="camp-row">
     <article class="camp-card" data-camp="champagne" data-tipo="Tavolo" data-venue="Opus Club">
       <div class="camp-img">
-        <img src="media/tavolo-moet.jpg" width="720" height="900" alt="Una bottiglia di Moët &amp; Chandon Ice Impérial Rosé sopra il secchiello del ghiaccio con i calici dell'Opus Club" loading="lazy">
+        <picture><source srcset="media/tavolo-moet.avif" type="image/avif"><img src="media/tavolo-moet.jpg" width="720" height="900" alt="Una bottiglia di Moët &amp; Chandon Ice Impérial Rosé sopra il secchiello del ghiaccio con i calici dell'Opus Club" loading="lazy"></picture>
         <span class="camp-tag">Opus Club</span><span class="camp-n">01</span>
       </div>
       <div class="camp-body">
@@ -916,7 +980,7 @@ html.evento .ev-hide{display:none!important}
     </article>
     <article class="camp-card" data-camp="mix" data-tipo="Tavolo">
       <div class="camp-img">
-        <img src="media/tavolo-mix.jpg" width="720" height="900" alt="Una bottiglia di Moët &amp; Chandon, una di Johnnie Walker Red Label e una Grey Goose da 1,5 litri nello stesso secchiello" loading="lazy">
+        <picture><source srcset="media/tavolo-mix.avif" type="image/avif"><img src="media/tavolo-mix.jpg" width="720" height="900" alt="Una bottiglia di Moët &amp; Chandon, una di Johnnie Walker Red Label e una Grey Goose da 1,5 litri nello stesso secchiello" loading="lazy"></picture>
         <span class="camp-tag">Il mix</span><span class="camp-n">02</span>
       </div>
       <div class="camp-body">
@@ -927,7 +991,7 @@ html.evento .ev-hide{display:none!important}
     </article>
     <article class="camp-card" data-camp="gruppo" data-tipo="Tavolo">
       <div class="camp-img">
-        <img src="media/tavolo-gruppo.jpg" width="720" height="900" alt="Tre bottiglie di Moët &amp; Chandon e due di Beluga nel ghiaccio" loading="lazy">
+        <picture><source srcset="media/tavolo-gruppo.avif" type="image/avif"><img src="media/tavolo-gruppo.jpg" width="720" height="900" alt="Tre bottiglie di Moët &amp; Chandon e due di Beluga nel ghiaccio" loading="lazy"></picture>
         <span class="camp-tag">Tavolo grande</span><span class="camp-n">03</span>
       </div>
       <div class="camp-body">
@@ -952,19 +1016,19 @@ html.evento .ev-hide{display:none!important}
     </div>
   </div>
   <div class="reel" id="reel">
-    <div class="clip" data-v="8" role="button" tabindex="0" aria-label="Guarda il video: bottiglia con le fontanelle all'Art Café"><video data-v="8" poster="media/v8.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Art Café</span><span class="cap">Arriva la bottiglia.</span></div></div>
-    <div class="clip" data-v="7" role="button" tabindex="0" aria-label="Guarda il video: il brindisi"><video data-v="7" poster="media/v7.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Il brindisi</span><span class="cap">Buona la prima.</span></div></div>
-    <div class="clip" data-v="1" role="button" tabindex="0" aria-label="Guarda il video: Opus Club"><video data-v="1" poster="media/v1.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Opus Club</span><span class="cap">Il tavolo arriva già pronto.</span></div></div>
-    <div class="clip" data-v="5" role="button" tabindex="0" aria-label="Guarda il video: servizio al tavolo"><video data-v="5" poster="media/v5.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Servizio al tavolo</span><span class="cap">Entrata in scena.</span></div></div>
-    <div class="clip" data-v="4" role="button" tabindex="0" aria-label="Guarda il video: Art Café"><video data-v="4" poster="media/v4.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Art Café</span><span class="cap">La sala all'una.</span></div></div>
-    <div class="clip" data-v="2" role="button" tabindex="0" aria-label="Guarda il video: primo giro"><video data-v="2" poster="media/v2.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Primo giro</span><span class="cap">Si comincia.</span></div></div>
-    <div class="clip" data-v="6" role="button" tabindex="0" aria-label="Guarda il video: Art Café"><video data-v="6" poster="media/v6.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Art Café</span><span class="cap">Ghiaccio, sempre.</span></div></div>
-    <div class="clip" data-v="3" role="button" tabindex="0" aria-label="Guarda il video: Opus Club"><video data-v="3" poster="media/v3.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Opus Club</span><span class="cap">Malati di gin.</span></div></div>
+    <div class="clip" data-v="8" role="button" tabindex="0" aria-label="Guarda il video: Art Café, Arriva la bottiglia."><video data-v="8" data-poster="media/v8.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Art Café</span><span class="cap">Arriva la bottiglia.</span></div></div>
+    <div class="clip" data-v="7" role="button" tabindex="0" aria-label="Guarda il video: Il brindisi, Buona la prima."><video data-v="7" data-poster="media/v7.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Il brindisi</span><span class="cap">Buona la prima.</span></div></div>
+    <div class="clip" data-v="1" role="button" tabindex="0" aria-label="Guarda il video: Opus Club, Il tavolo arriva già pronto."><video data-v="1" data-poster="media/v1.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Opus Club</span><span class="cap">Il tavolo arriva già pronto.</span></div></div>
+    <div class="clip" data-v="5" role="button" tabindex="0" aria-label="Guarda il video: Servizio al tavolo, Entrata in scena."><video data-v="5" data-poster="media/v5.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Servizio al tavolo</span><span class="cap">Entrata in scena.</span></div></div>
+    <div class="clip" data-v="4" role="button" tabindex="0" aria-label="Guarda il video: Art Café, La sala all'una."><video data-v="4" data-poster="media/v4.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Art Café</span><span class="cap">La sala all'una.</span></div></div>
+    <div class="clip" data-v="2" role="button" tabindex="0" aria-label="Guarda il video: Primo giro, Si comincia."><video data-v="2" data-poster="media/v2.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Primo giro</span><span class="cap">Si comincia.</span></div></div>
+    <div class="clip" data-v="6" role="button" tabindex="0" aria-label="Guarda il video: Art Café, Ghiaccio, sempre."><video data-v="6" data-poster="media/v6.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Art Café</span><span class="cap">Ghiaccio, sempre.</span></div></div>
+    <div class="clip" data-v="3" role="button" tabindex="0" aria-label="Guarda il video: Opus Club, Malati di gin."><video data-v="3" data-poster="media/v3.jpg" muted loop playsinline preload="none"></video><span class="veil"></span><div class="meta"><span class="place">Opus Club</span><span class="cap">Malati di gin.</span></div></div>
   </div>
 </section>
 
 <div class="banner">
-  <img src="media/banner.jpg" alt="Insegna al neon in discoteca: Fate loves the fearless">
+  <img src="media/banner.jpg" alt="Insegna al neon in discoteca: Fate loves the fearless" loading="lazy" decoding="async">
   <div class="luci xm-only" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <span class="eyebrow xm-hide">Fate loves the fearless</span>
@@ -984,7 +1048,7 @@ html.evento .ev-hide{display:none!important}
         <div>
           <span class="eyebrow">I locali</span>
           <h2>Scegli dove passi<br>la serata.</h2>
-          <p>Tocca una card per selezionarla: il locale finisce direttamente nel messaggio di prenotazione.</p>
+          <p>Tocca "Prenota qui" e il locale finisce direttamente nel messaggio di prenotazione.</p>
         </div>
         <span class="stamp" id="venuestamp">Stato aggiornato ogni mercoledì</span>
       </div>
@@ -997,7 +1061,7 @@ html.evento .ev-hide{display:none!important}
         <div class="venue-top"><h3>Nice</h3><span class="zone">Saxa Rubra</span></div>
         <p>Il club estivo all'aperto di Roma Nord, a pochi minuti da Ponte Milvio: reggaeton, commerciale e afro house sotto le stelle. D'inverno la festa si sposta all'Opus. Dress code curato e selezione all'ingresso.</p>
         <div class="chips"><span class="chip">Reggaeton</span><span class="chip">Commerciale / afro house</span><span class="chip">Età minima nella serata</span></div>
-        <button type="button" class="pick" aria-pressed="false">Seleziona</button>
+        <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
       <article class="venue" data-venue="Teatro Centrale">
@@ -1005,7 +1069,7 @@ html.evento .ev-hide{display:none!important}
         <div class="venue-top"><h3>Teatro Centrale</h3><span class="zone">Centro storico</span></div>
         <p>Un teatro d'epoca dietro Piazza del Gesù trasformato in club: affreschi, velluti e la pista dove c'era la platea. Un posto unico nel centro di Roma, con le serate universitarie e i weekend più eleganti.</p>
         <div class="chips"><span class="chip">Commerciale / reggaeton</span><span class="chip">Location storica</span><span class="chip">Pista in platea</span></div>
-        <button type="button" class="pick" aria-pressed="false">Seleziona</button>
+        <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
       <article class="venue" data-venue="Opus Club">
@@ -1013,7 +1077,7 @@ html.evento .ev-hide{display:none!important}
         <div class="venue-top"><h3>Opus Club</h3><span class="zone">Flaminio</span></div>
         <p>L'ex cinema Capitol a Piazza Mancini, con i palchi affacciati sulla pista. Impianto pesante e privé lungo il perimetro. È la casa invernale del Nice, da ottobre alla primavera.</p>
         <div class="chips"><span class="chip">Hip hop / reggaeton</span><span class="chip">Tavoli &amp; privé</span><span class="chip">Età minima nella serata</span></div>
-        <button type="button" class="pick" aria-pressed="false">Seleziona</button>
+        <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
       <article class="venue" data-venue="Art Café">
@@ -1021,7 +1085,7 @@ html.evento .ev-hide{display:none!important}
         <div class="venue-top"><h3>Art Café</h3><span class="zone">Villa Borghese</span></div>
         <p>A Villa Borghese dal 2001: il classico del centro che non delude mai. Pubblico misto e look richiesto. Si entra dalle 23:30 e per le serate più attese i tavoli vanno via in anticipo.</p>
         <div class="chips"><span class="chip">Commerciale</span><span class="chip">House</span><span class="chip">Prenota in anticipo</span></div>
-        <button type="button" class="pick" aria-pressed="false">Seleziona</button>
+        <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
       <article class="venue" data-venue="Room 26">
@@ -1029,7 +1093,7 @@ html.evento .ev-hide{display:none!important}
         <div class="venue-top"><h3>Room 26</h3><span class="zone">EUR · Piazza Marconi</span></div>
         <p>Il club dell'EUR, sotto Spazio 900: hip hop, R&amp;B e reggaeton durante la settimana, il sabato un ospite internazionale in console.</p>
         <div class="chips"><span class="chip">Tech house</span><span class="chip">Urban / hip hop</span><span class="chip">Guest internazionali</span></div>
-        <button type="button" class="pick" aria-pressed="false">Seleziona</button>
+        <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
       <article class="venue" data-venue="Villa Sublime">
@@ -1037,7 +1101,7 @@ html.evento .ev-hide{display:none!important}
         <div class="venue-top"><h3>Villa Sublime</h3><span class="zone">Fleming · Ponte Milvio</span></div>
         <p>Una villa vera sulla collina Fleming, con giardino e sale interne: si parte con aperitivo o cena e si passa in discoteca senza cambiare posto. Ambiente raccolto, ideale per gruppi che vogliono parlare prima di ballare.</p>
         <div class="chips"><span class="chip">Cena + disco</span><span class="chip">Giardino</span><span class="chip">Gruppi &amp; feste</span></div>
-        <button type="button" class="pick" aria-pressed="false">Seleziona</button>
+        <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
       <article class="venue" data-venue="Gus">
@@ -1045,7 +1109,7 @@ html.evento .ev-hide{display:none!important}
         <div class="venue-top"><h3>Gus</h3><span class="zone">Prati</span></div>
         <p>Cocktail bar, cucina e dj set nella stessa serata, a un passo da Castel Sant'Angelo. Formato intimo e curato: si beve bene, si mangia e verso mezzanotte diventa club.</p>
         <div class="chips"><span class="chip">Cocktail &amp; cena</span><span class="chip">Dj set</span><span class="chip">Formato intimo</span></div>
-        <button type="button" class="pick" aria-pressed="false">Seleziona</button>
+        <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
     </div>
@@ -1062,15 +1126,15 @@ html.evento .ev-hide{display:none!important}
 
     <div class="gal-top">
       <figure class="shot big"><img src="media/foto-2.jpg" alt="Sala di una discoteca illuminata di rosso" style="object-position:center 35%" loading="lazy"><figcaption>Arrivi e il posto è già acceso.</figcaption></figure>
-      <figure class="shot"><img src="media/foto-8.jpg" alt="Grey Goose da 1,5 litri e Bombay Sapphire da 1,75 litri nel ghiaccio con i mixer" style="object-position:center 12%" loading="lazy"><figcaption>Vodka e gin, formato grande.</figcaption></figure>
+      <figure class="shot"><picture><source srcset="media/foto-8.avif" type="image/avif"><img src="media/foto-8.jpg" alt="Grey Goose da 1,5 litri e Bombay Sapphire da 1,75 litri nel ghiaccio con i mixer" style="object-position:center 12%" loading="lazy"></picture><figcaption>Vodka e gin, formato grande.</figcaption></figure>
       <figure class="shot"><img src="media/foto-5.jpg" alt="Secchiello del ghiaccio illuminato con bottiglie e mixer" loading="lazy"><figcaption>Ghiaccio e mixer, inclusi.</figcaption></figure>
-      <figure class="shot"><img src="media/foto-1.jpg" alt="Bottiglie di Bombay Sapphire illuminate di blu al tavolo" loading="lazy"><figcaption>Mezzanotte, luce blu, primo giro.</figcaption></figure>
+      <figure class="shot"><picture><source srcset="media/foto-1.avif" type="image/avif"><img src="media/foto-1.jpg" alt="Bottiglie di Bombay Sapphire illuminate di blu al tavolo" loading="lazy"></picture><figcaption>Mezzanotte, luce blu, primo giro.</figcaption></figure>
       <figure class="shot"><img src="media/foto-4.jpg" alt="Tavolo riservato in discoteca con cartellino nominativo" style="object-position:center 30%" loading="lazy"><figcaption>Il tavolo col tuo nome sopra.</figcaption></figure>
     </div>
 
     <div class="gal-more due">
-      <figure class="shot"><img src="media/foto-3.jpg" alt="Interno dell'Art Café con divani e luci blu" loading="lazy"><figcaption>Art Café, quando chiama il centro.</figcaption></figure>
-      <figure class="shot"><img src="media/foto-9.jpg" alt="Il lampadario rosso dell'Opus Club" loading="lazy"><figcaption>Opus Club, sotto il lampadario.</figcaption></figure>
+      <figure class="shot"><picture><source srcset="media/foto-3.avif" type="image/avif"><img src="media/foto-3.jpg" alt="Interno dell'Art Café con divani e luci blu" loading="lazy"></picture><figcaption>Art Café, quando chiama il centro.</figcaption></figure>
+      <figure class="shot"><picture><source srcset="media/foto-9.avif" type="image/avif"><img src="media/foto-9.jpg" alt="Il lampadario rosso dell'Opus Club" loading="lazy"></picture><figcaption>Opus Club, sotto il lampadario.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1181,6 +1245,7 @@ html.evento .ev-hide{display:none!important}
     </form>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
@@ -1198,10 +1263,10 @@ html.evento .ev-hide{display:none!important}
 
 <div class="sticky"><a class="btn btn-primary" id="stickysend" href="https://wa.me/393204226887" target="_blank" rel="noopener">Scrivimi su WhatsApp</a></div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video a schermo intero">
+<dialog class="lb" id="lb" aria-label="Video a schermo intero">
   <button id="lbclose" type="button" aria-label="Chiudi il video">✕</button>
   <video id="lbvideo" controls loop playsinline></video>
-</div>
+</dialog>
 
 <!-- Listino delle bottiglie: un pannello solo, riempito da listini.json quando si tocca "Consulta il listino". -->
 <dialog class="lst" id="listino" aria-labelledby="lst-title">
@@ -1369,15 +1434,17 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
   }
   function reveal(sel){
     if(!revealer) return;
-    Array.prototype.forEach.call(document.querySelectorAll(sel), function(el){
-      if(el.classList.contains("rv") || el.getBoundingClientRect().top < window.innerHeight) return;
-      el.classList.add("rv");
-      revealer.observe(el);
-    });
+    // prima si leggono tutte le posizioni, poi si aggiungono le classi: un solo ricalcolo della pagina
+    var h = window.innerHeight;
+    Array.prototype.filter.call(document.querySelectorAll(sel), function(el){
+      return !el.classList.contains("rv") && el.getBoundingClientRect().top >= h;
+    }).forEach(function(el){ el.classList.add("rv"); revealer.observe(el); });
   }
   reveal(".sec-head, .strip div, .camp-card, .banner .wrap, .venue, .shot, .step, .form-grid, .preview, .send-row, .rescue");
 
-  /* ---- Natale: neve e scintille dorate nell'hero, disegnate su canvas; ferme quando l'hero non si vede ---- */
+  /* ---- Natale: neve e scintille dorate nell'hero, disegnate su canvas; ferme quando l'hero non si vede
+          o quando è aperto il listino o un video (neve.stop / neve.start) ---- */
+  var neve = null;
   (function(){
     var box = document.querySelector(".neve");
     if(!box || reduceMotion || !document.documentElement.classList.contains("natale")) return;
@@ -1385,7 +1452,8 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
     if(!ctx) return;
     box.appendChild(cv);
     box.classList.add("neve-js");
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // 30 fotogrammi al secondo e densità al massimo 1,5x: a occhio non cambia, il telefono lavora la metà
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var W = 0, H = 0, flakes = [], sparks = [], raf = 0, on = false, seen = true, last = 0, t = 0, wind = 0, windTo = 0;
     // Il fiocco è un pallino sfumato disegnato una volta sola e poi ricopiato.
     var dot = document.createElement("canvas"); dot.width = dot.height = 32;
@@ -1411,8 +1479,9 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
     }
     function frame(now){
       raf = requestAnimationFrame(frame);
-      var dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; t += dt;
-      if(Math.random() < .004) windTo = rnd(-18,18);   // ogni tanto il vento cambia
+      if(now - last < 30) return;
+      var dt = Math.min(.07, Math.max(0, (now - last) / 1000)); last = now; t += dt;
+      if(Math.random() < .008) windTo = rnd(-18,18);   // ogni tanto il vento cambia
       wind += (windTo - wind) * dt * .4;
       ctx.clearRect(0,0,W,H);
       for(var i=0;i<flakes.length;i++){
@@ -1445,8 +1514,9 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
       }
       ctx.globalAlpha = 1;
     }
-    function start(){ if(on || !seen || document.hidden) return; on = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+    function start(){ if(on || !seen || document.hidden || document.body.classList.contains("lb-open")) return; on = true; last = performance.now(); raf = requestAnimationFrame(frame); }
     function stop(){ on = false; cancelAnimationFrame(raf); }
+    neve = {start:start, stop:stop};
     size();
     var rt = null;
     window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(size, 200); });
@@ -1508,7 +1578,7 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
     if(romeNow() >= anno + "-01-01T06:00") return;
     b.querySelector(".capo-txt").textContent = "Capodanno " + anno;
     b.addEventListener("click", function(){ track("home-capodanno"); });
-    fetch("capodanno/eventi.json?v=" + Date.now(), {cache:"no-store"})
+    fetch("capodanno/eventi.json?v=" + Date.now(), {cache:"no-store", priority:"low"})
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(p){ if(p && p.eventi && p.eventi.length) b.hidden = false; })
       .catch(function(){});
@@ -1544,22 +1614,46 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
       scrollToEl(target);
     });
   });
+  // Toccare la scheda seleziona il locale senza spostare la pagina; "Prenota qui" lo seleziona e porta al modulo.
   cards.forEach(function(card){
-    card.addEventListener("click", function(){
+    card.addEventListener("click", function(e){
       if(card.classList.contains("is-off")) return;
-      track("scheda-" + slug(card.dataset.venue));
+      var vai = e.target.closest && e.target.closest(".pick");
+      track((vai ? "prenota-qui-" : "scheda-") + slug(card.dataset.venue));
       pickVenue(card.dataset.venue);
-      goToForm();
+      if(vai) goToForm();
     });
   });
+  /* ---- la barra WhatsApp in basso compare quando i pulsanti dell'hero escono dallo schermo ---- */
+  if("IntersectionObserver" in window){
+    var heroBtns = document.querySelector(".hero-actions");
+    new IntersectionObserver(function(e){
+      document.documentElement.classList.toggle("sticky-off", e[e.length-1].isIntersecting);
+    }).observe(heroBtns);
+    /* ---- animazioni ferme quando la loro parte di pagina non è sullo schermo (classe .fermo) ---- */
+    var fermi = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ e.target.classList.toggle("fermo", !e.isIntersecting); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".hero, .camp-row, .banner"), function(el){ fermi.observe(el); });
+  }
   /* ---- listini delle bottiglie: arrivano da listini.json ---- */
   // "locali" dice quale listino ha ogni locale (Opus Club e Nice hanno lo stesso); chi non c'è non ha il pulsante.
   // Ogni voce è [nome, formato, prezzo in euro]: vanno copiati dal listino del locale, senza ritocchi.
   var lst = $("listino"), LISTINI = null, lstVenue = "";
   function euro(n){ return String(n).replace(/\B(?=(\d{3})+$)/g, ".") + " €"; }
-  function closeListino(){
+  // il riordino si fa qui e non solo nell'evento "close", che Chrome non sempre manda dopo l'animazione d'uscita
+  function listinoChiuso(){
     document.body.classList.remove("lb-open");
-    if(lst.open) lst.close();
+    if(neve) neve.start();
+  }
+  function closeListino(){
+    if(!lst.open) return;
+    if(reduceMotion || !window.AnimationEvent){ lst.close(); listinoChiuso(); return; }
+    // breve animazione d'uscita, poi close(); il timer copre i browser che non mandano animationend
+    var fatto = false, fine = function(){ if(fatto) return; fatto = true; lst.classList.remove("chiude"); lst.close(); listinoChiuso(); };
+    lst.classList.add("chiude");
+    lst.addEventListener("animationend", fine, {once:true});
+    setTimeout(fine, 300);
   }
   function openListino(name){
     var sez = LISTINI && LISTINI.listini[LISTINI.locali[name]];
@@ -1579,15 +1673,19 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
     var off = false;
     Array.prototype.forEach.call($("locale").options, function(o){ if(o.value === name && o.disabled) off = true; });
     $("lst-foot").hidden = off;
+    lst.classList.remove("chiude");
     lst.showModal();
     $("lst-body").scrollTop = 0;
     document.body.classList.add("lb-open");
+    if(neve) neve.stop();
     track("listino-" + slug(name));
   }
   if(lst && lst.showModal){
     $("lst-x").addEventListener("click", closeListino);
     lst.addEventListener("click", function(e){ if(e.target === lst) closeListino(); });
-    lst.addEventListener("close", function(){ document.body.classList.remove("lb-open"); });
+    lst.addEventListener("close", listinoChiuso);
+    // Esc: stessa chiusura animata della ✕
+    lst.addEventListener("cancel", function(e){ e.preventDefault(); closeListino(); });
     $("lst-nav").addEventListener("click", function(e){
       var b = e.target.closest ? e.target.closest("button[data-i]") : null;
       var s = b && $("lst-s" + b.dataset.i);
@@ -1602,7 +1700,7 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
       pickVenue(name);
       goToForm();
     });
-    fetch("listini.json?v=" + Date.now(), {cache:"no-store"})
+    fetch("listini.json?v=" + Date.now(), {cache:"no-store", priority:"low"})
       .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function(d){
         if(!d || !d.locali || !d.listini) return;
@@ -1643,7 +1741,12 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
 
   /* ---- video: caricati e avviati solo quando sono sullo schermo ---- */
   var vids = Array.prototype.slice.call(document.querySelectorAll("video[data-v]"));
+  // la locandina (data-poster) si mette solo quando il video si avvicina: all'apertura non se ne scarica nessuna
+  function ensurePoster(v){
+    if(v.dataset.poster && !v.getAttribute("poster")){ v.setAttribute("poster", v.dataset.poster); }
+  }
   function ensureSrc(v){
+    ensurePoster(v);
     if(!v.getAttribute("src")){ v.setAttribute("src", MEDIA["v"+v.dataset.v]); }
   }
   function tryPlay(v){
@@ -1672,17 +1775,27 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
   function openLb(n){
     lastFocus = document.activeElement;
     lbv.src = MEDIA["v"+n];
-    lb.classList.add("open");
+    if(!lb.open){ if(lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); }
     document.body.classList.add("lb-open");
+    if(neve) neve.stop();
     $("lbclose").focus();
     var p = lbv.play(); if(p && p.catch) p.catch(function(){});
   }
-  function closeLb(){
-    lb.classList.remove("open");
+  // si chiude con ✕, toccando fuori o con Esc (che chiude il <dialog> da sé): il riordino sta in lbClosed
+  function lbClosed(){
+    if(!document.body.classList.contains("lb-open")) return;
     document.body.classList.remove("lb-open");
     lbv.pause(); lbv.removeAttribute("src"); lbv.load();
+    if(neve) neve.start();
     if(lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
   }
+  function closeLb(){
+    if(lb.open && lb.close) lb.close(); else lb.removeAttribute("open");
+    lbClosed();
+  }
+  lb.addEventListener("close", lbClosed);
+  lb.addEventListener("cancel", function(e){ e.preventDefault(); closeLb(); });
   document.querySelectorAll(".clip").forEach(function(c){
     c.addEventListener("click", function(){ openLb(c.dataset.v); });
     c.addEventListener("keydown", function(e){
@@ -1691,7 +1804,7 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
   });
   $("lbclose").addEventListener("click", closeLb);
   lb.addEventListener("click", function(e){ if(e.target === lb) closeLb(); });
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && lb.hasAttribute("open") && !lb.close) closeLb(); });
 
   /* ---- messaggio di prenotazione ---- */
   function itDate(v){
@@ -1740,11 +1853,7 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
     $("stickysend").href = href;
     var sel = $("locale").value;
     cards.forEach(function(card){
-      var on = card.dataset.venue === sel;
-      card.classList.toggle("is-picked", on);
-      var b = card.querySelector(".pick");
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.textContent = on ? "Selezionato" : "Seleziona";
+      card.classList.toggle("is-picked", card.dataset.venue === sel);
     });
   }
 

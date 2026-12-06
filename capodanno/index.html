@@ -26,6 +26,7 @@
 <title>Capodanno 2027 a Roma · Lista Pier</title>
 <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/bodoni-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/bodoni-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
 @font-face{font-family:'Archivo';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -62,7 +63,7 @@ body{margin:0;background:var(--ground);color:var(--cream);font-family:var(--sans
 /* Tutto ciò che si legge (titoli, nomi, formule, prezzi) è in Archivo, pieno e chiaro. Il Bodoni resta solo sulle cifre grandi dell'anno. */
 h1,h2,h3{margin:0;text-wrap:balance}
 h1,h2,h3{font-family:var(--sans);font-weight:700;letter-spacing:-.02em}
-p{margin:0}
+p{margin:0;text-wrap:pretty}
 a{color:inherit}
 .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -74,7 +75,9 @@ a{color:inherit}
   transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;
 }
 .btn-primary{background:linear-gradient(180deg,#F6D488,var(--gold) 55%,#DDAE4C);color:#161003}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(240,197,107,.35)}
+@media (hover:hover) and (pointer:fine){.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(240,197,107,.35)}}
+/* al tocco il pulsante si schiaccia un poco */
+.btn:active,.tipi button:active,.lb button:active{transform:scale(.97)}
 .btn-ghost{border-color:var(--line-strong);color:var(--cream);background:rgba(255,255,255,.02)}
 .btn-ghost:hover{border-color:var(--gold)}
 .btn-small{padding:10px 18px;font-size:14px}
@@ -125,6 +128,7 @@ h1 .anno{
 .tipi button{
   flex:0 0 auto;font:600 14px/1 var(--sans);color:var(--body);cursor:pointer;
   padding:10px 13px;border-radius:100px;border:1px solid var(--line);background:transparent;
+  transition:transform .16s cubic-bezier(.23,1,.32,1);
 }
 .tipi button:hover{border-color:var(--line-strong);color:var(--cream)}
 .tipi button[aria-pressed="true"]{background:var(--cream);border-color:var(--cream);color:#12100B}
@@ -210,7 +214,7 @@ a.riga:hover{background:rgba(240,197,107,.07)}
 .foto-g button{display:block;padding:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#000;aspect-ratio:4/3;cursor:zoom-in}
 .foto-g button:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:16/9}
 .foto-g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
-.foto-g button:hover img{transform:scale(1.04)}
+@media (hover:hover) and (pointer:fine){.foto-g button:hover img{transform:scale(1.04)}}
 /* le particolarità della location, in evidenza sotto il nome */
 .f-plus{list-style:none;margin:20px 0 0;padding:12px 16px;border:1px solid rgba(240,197,107,.3);border-radius:4px;background:rgba(240,197,107,.07)}
 .f-plus li{position:relative;padding:4px 0 4px 24px;font-size:15px;font-weight:500;line-height:1.4;color:var(--cream)}
@@ -264,6 +268,7 @@ label{font-size:14px;color:var(--muted)}
 .field select{appearance:none;padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
 .field textarea{resize:vertical;min-height:84px}
 .field input:hover,.field select:hover,.field textarea:hover{border-color:var(--line-strong)}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:1}
 .preview{margin-top:22px;border:1px dashed var(--line);border-radius:3px;padding:18px 20px;background:rgba(255,255,255,.02)}
 .preview span{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
 .preview p{font-size:15px;color:var(--body);white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}
@@ -285,14 +290,18 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:40px 0 56px;font
 footer .frow{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--line)}
 footer a:hover{border-color:var(--gold)}
+/* link piccoli: un'area invisibile attorno li rende facili da toccare */
+#footerwa,.quante a,.f-azioni a{position:relative}
+#footerwa::after,.quante a::after,.f-azioni a::after{content:"";position:absolute;inset:-14px -6px}
 .brand{font-size:19px;font-weight:700;color:var(--cream)}
 .disclaimer{margin-top:20px;font-size:13.5px;max-width:74ch}
 
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(8,8,8,.94);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
 .sticky .btn{width:100%}
 
-.lb{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(4,4,4,.94);backdrop-filter:blur(8px);padding:24px}
-.lb.open{display:flex}
+.lb{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:var(--cream);background:rgba(4,4,4,.94);backdrop-filter:blur(8px);padding:24px}
+.lb[open]{display:flex}
+.lb::backdrop{background:transparent}
 .lb img{max-width:min(94vw,560px);max-height:88vh;border-radius:4px;border:1px solid var(--line)}
 .lb.foto img{max-width:min(94vw,1000px);max-height:80vh}
 .lb .lb-nav{top:50%;right:auto;left:14px;transform:translateY(-50%);width:46px;height:46px;font-size:24px;background:rgba(8,8,8,.7)}
@@ -301,6 +310,22 @@ footer a:hover{border-color:var(--gold)}
 .lb-cap b{color:var(--muted);font-weight:400;margin-left:8px;font-variant-numeric:tabular-nums}
 .lb button{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:18px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--cream);font-size:18px;line-height:1;cursor:pointer}
 body.lb-open{overflow:hidden}
+
+/* "Torna in cima" (Pier, 06/12/2026): compare dopo il primo schermo, in basso a destra; sul telefono sta sopra la barra WhatsApp */
+.su{
+  position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:19;
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:100px;cursor:pointer;
+  font:600 14px/1 var(--sans);color:var(--cream);background:rgba(8,8,8,.88);border:1px solid var(--gold);
+  backdrop-filter:blur(10px);box-shadow:0 8px 26px rgba(0,0,0,.5);
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .22s ease,transform .22s cubic-bezier(.23,1,.32,1),visibility 0s linear .22s;
+}
+.su span{color:var(--gold);font-size:16px}
+.su.on{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s cubic-bezier(.23,1,.32,1),visibility 0s}
+.su:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.su:hover{background:#171613}}
+/* le animazioni dell'intestazione si fermano quando non si vede */
+.fermo *,.fermo *::before,.fermo *::after{animation-play-state:paused!important}
 
 @media (max-width:860px){
   .hero-in{grid-template-columns:1fr;gap:16px}
@@ -337,10 +362,14 @@ body.lb-open{overflow:hidden}
   /* dopo le 06:00 del 1° gennaio il pulsante fisso (con il messaggio di Capodanno) sparisce */
   .passato .sticky{display:none}
   .passato body{padding-bottom:0}
+  .su{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .passato .su{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-bottom:90px}
 }
 @media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
+  *,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color,border-color!important;transition-duration:.15s!important}
   html{scroll-behavior:auto}
+  .su,.su.on,.su:active,.btn:active,.tipi button:active,.lb button:active{transform:none}
 }
 </style>
 </head>
@@ -471,13 +500,15 @@ body.lb-open{overflow:hidden}
 
 <div class="sticky"><a class="btn btn-primary" id="stickysend" href="https://wa.me/393204226887" target="_blank" rel="noopener">Scrivimi su WhatsApp</a></div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Locandina">
+<dialog class="lb" id="lb" aria-label="Locandina">
   <button id="lbclose" type="button" aria-label="Chiudi la locandina">✕</button>
   <button id="lbprev" class="lb-nav" type="button" aria-label="Foto precedente" hidden>‹</button>
   <img id="lbimg" alt="">
   <button id="lbnext" class="lb-nav" type="button" aria-label="Foto successiva" hidden>›</button>
   <p class="lb-cap" id="lbcap" hidden></p>
-</div>
+</dialog>
+
+<button type="button" class="su" id="su" aria-label="Torna in cima alla pagina"><span aria-hidden="true">↑</span> Torna in cima</button>
 
 <script>
 /* SCHEMA DI eventi.json
@@ -865,22 +896,32 @@ body.lb-open{overflow:hidden}
     lbSet = set; lbI = i; lbPrima = document.activeElement;
     $("lb").classList.toggle("foto", !!foto);
     mostraLb();
-    $("lb").classList.add("open"); document.body.classList.add("lb-open"); $("lbclose").focus();
+    var lb = $("lb");
+    if(!lb.open){ if(lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); }
+    document.body.classList.add("lb-open"); $("lbclose").focus();
   }
   function giraLb(d){ if(lbSet.length > 1){ lbI = (lbI + d + lbSet.length) % lbSet.length; mostraLb(); } }
-  function chiudiLb(){
-    $("lb").classList.remove("open"); document.body.classList.remove("lb-open"); $("lbimg").removeAttribute("src");
+  // si chiude con ✕, toccando fuori o con Esc (che chiude il <dialog> da sé): il riordino è sempre in "chiusa"
+  function chiusa(){
+    if(!document.body.classList.contains("lb-open")) return;
+    document.body.classList.remove("lb-open"); $("lbimg").removeAttribute("src");
     if(lbPrima && lbPrima.focus) lbPrima.focus({preventScroll:true});
     lbPrima = null;
   }
+  function chiudiLb(){
+    var lb = $("lb");
+    if(lb.open && lb.close) lb.close(); else lb.removeAttribute("open");
+    chiusa();
+  }
+  $("lb").addEventListener("close", chiusa);
+  $("lb").addEventListener("cancel", function(ev){ ev.preventDefault(); chiudiLb(); });
   $("lbclose").addEventListener("click", chiudiLb);
   $("lbprev").addEventListener("click", function(){ giraLb(-1); });
   $("lbnext").addEventListener("click", function(){ giraLb(1); });
   $("lb").addEventListener("click", function(ev){ if(ev.target === $("lb")) chiudiLb(); });
   document.addEventListener("keydown", function(ev){
-    if(!$("lb").classList.contains("open")) return;
-    if(ev.key === "Escape") chiudiLb();
-    else if(ev.key === "ArrowLeft") giraLb(-1);
+    if(!$("lb").open) return;
+    if(ev.key === "ArrowLeft") giraLb(-1);
     else if(ev.key === "ArrowRight") giraLb(1);
   });
   // sul telefono le foto si sfogliano anche con il dito
@@ -911,11 +952,29 @@ body.lb-open{overflow:hidden}
     else fatto(false);
   });
 
+  /* ---- "Torna in cima": si vede dopo il primo schermo ---- */
+  (function(){
+    var su = $("su"), giro = false;
+    function guarda(){ giro = false; su.classList.toggle("on", (window.pageYOffset || 0) > window.innerHeight * 1.2); }
+    window.addEventListener("scroll", function(){ if(!giro){ giro = true; requestAnimationFrame(guarda); } }, {passive:true});
+    guarda();
+    su.addEventListener("click", function(){
+      track("capodanno-torna-su");
+      try { window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"}); } catch(e){ window.scrollTo(0, 0); }
+      var h = document.querySelector("h1"); h.setAttribute("tabindex", "-1"); h.focus({preventScroll:true});
+    });
+  })();
+  // la scritta dorata dell'anno si ferma quando l'intestazione esce dallo schermo
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(e){ document.querySelector(".hero").classList.toggle("fermo", !e[e.length-1].isIntersecting); }).observe(document.querySelector(".hero"));
+  }
+
   /* ---- bollicine che salgono nell'hero; ferme quando l'hero non si vede ---- */
   (function(){
     var cv = $("bolle"), ctx = !reduce && cv.getContext && cv.getContext("2d");
     if(!ctx) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, bolle = [], raf = 0, on = false, seen = true, last = 0, t = 0;
+    // 30 fotogrammi al secondo e densità al massimo 1,5x: a occhio non cambia, il telefono lavora la metà
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5), W = 0, H = 0, bolle = [], raf = 0, on = false, seen = true, last = 0, t = 0;
     function rnd(a, b){ return a + Math.random() * (b - a); }
     function nuova(dalFondo){
       var z = Math.random();
@@ -932,7 +991,8 @@ body.lb-open{overflow:hidden}
     }
     function frame(now){
       raf = requestAnimationFrame(frame);
-      var dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; t += dt;
+      if(now - last < 30) return;
+      var dt = Math.min(.07, Math.max(0, (now - last) / 1000)); last = now; t += dt;
       ctx.clearRect(0,0,W,H);
       ctx.lineWidth = 1;
       for(var i=0;i<bolle.length;i++){
