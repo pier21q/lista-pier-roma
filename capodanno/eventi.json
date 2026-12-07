@@ -1212,54 +1212,54 @@
       ]
     },
     {
-      "id": "qvinto-blume-meloncini",
-      "locale": "Qvinto, Blume e Meloncini",
+      "id": "qvinto",
+      "locale": "Qvinto",
       "categoria": "altro",
-      "zona": "Tor di Quinto (Ponte Milvio)",
-      "titolo": "La Notte dei Desideri: tre locali, una sola festa",
-      "indirizzo": "Qvinto: Via Fornaci di Tor di Quinto 10 · Blume e Meloncini: Viale di Tor di Quinto 55",
+      "zona": "Tor di Quinto",
+      "titolo": "La Notte dei Desideri: cena sul rooftop, buffet e DJ set",
+      "indirizzo": "Via Fornaci di Tor di Quinto 10",
       "particolarita": [
-        "Tre locali vicini: dopo la mezzanotte, con il biglietto Full Access, si entra in tutti e tre",
-        "Cena sul rooftop di Qvinto con il tavolo per tutta la notte",
-        "Al Meloncini musica dal vivo durante la cena"
+        "Nel Parco di Tor di Quinto, con il grande spazio verde e il rooftop",
+        "Cena sul rooftop con il tavolo per tutta la notte e 50 € a persona da spendere in bottiglie",
+        "Dopo la mezzanotte, con il Full Access, entri anche al Blume e al Meloncini"
       ],
-      "orari": "Cene dalle 20:30, ingressi dalle 23:00 e dopo la mezzanotte",
-      "musica": "DJ set; musica dal vivo durante la cena al Meloncini",
+      "orari": "Cene dalle 20:30, ingresso dalle 23:00 o dopo la mezzanotte",
+      "musica": "DJ set",
       "stato": "disponibile",
       "formule": [
         {
           "tipo": "cena",
-          "nome": "Qvinto · Cena servita sul rooftop",
+          "nome": "Cena servita sul rooftop",
           "include": "Dalle 20:30. Cena servita, tavolo riservato tutta la notte, 1 bottiglia di vino ogni 4 persone, brindisi di mezzanotte, 50 € a persona di credito da spendere in bottiglie, DJ set",
           "prezzo": 210,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "cena",
-          "nome": "Qvinto · Cena servita",
+          "nome": "Cena servita",
           "include": "Dalle 20:30. Cena servita, tavolo riservato fino alle 00:00, 1 bottiglia di vino ogni 4 persone, brindisi di mezzanotte, DJ set",
           "prezzo": 160,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "cena",
-          "nome": "Qvinto · Cena a buffet",
+          "nome": "Cena a buffet",
           "include": "Dalle 20:30. Buffet, 1 drink, brindisi di mezzanotte, DJ set",
           "prezzo": 80,
           "prezzoNota": "a persona"
         },
         {
-          "tipo": "cena",
-          "nome": "Blume · Cena servita",
-          "include": "Cena servita, tavolo riservato fino alle 00:00, 1 bottiglia di vino ogni 4 persone, brindisi di mezzanotte, cotechino e lenticchie",
-          "prezzo": 130,
+          "tipo": "serata",
+          "nome": "Ingresso dalle 23:00",
+          "include": "1 drink, brindisi di mezzanotte, DJ set",
+          "prezzo": 50,
           "prezzoNota": "a persona"
         },
         {
-          "tipo": "cena",
-          "nome": "Meloncini · Cena servita",
-          "include": "Dalle 20:30. Cena servita al tavolo, tavolo riservato tutta la notte, 1 bottiglia di vino ogni 4 persone, brindisi di mezzanotte, musica dal vivo durante la serata, DJ set dopo la mezzanotte",
-          "prezzo": 100,
+          "tipo": "serata",
+          "nome": "Ingresso dopo la mezzanotte",
+          "include": "1 drink, DJ set",
+          "prezzo": 40,
           "prezzoNota": "a persona"
         },
         {
@@ -1270,46 +1270,96 @@
           "prezzoNota": "a persona"
         },
         {
-          "tipo": "serata",
-          "nome": "Qvinto · Ingresso dalle 23:00",
-          "include": "1 drink, brindisi di mezzanotte, DJ set",
-          "prezzo": 50,
+          "tipo": "tavolo",
+          "nome": "Tavolo dopo la mezzanotte",
+          "include": "Tavolo riservato tutta la notte, credito minimo da spendere in bottiglie di superalcolici, DJ set",
+          "prezzo": 90,
+          "prezzoNota": "a persona"
+        }
+      ]
+    },
+    {
+      "id": "blume-lounge",
+      "locale": "Blume Lounge",
+      "categoria": "altro",
+      "zona": "Ponte Milvio",
+      "titolo": "Cena servita, lounge e DJ set",
+      "indirizzo": "Viale di Tor di Quinto 55",
+      "particolarita": [
+        "Lounge di Ponte Milvio famosa per i cocktail d'autore",
+        "Dopo la mezzanotte DJ set, con i tavoli all'esterno o i divani all'interno",
+        "Con il Full Access entri anche a Qvinto e al Meloncini"
+      ],
+      "orari": "Cena servita, tavoli dalle 23:00, ingresso dopo la mezzanotte",
+      "musica": "DJ set dopo la mezzanotte",
+      "stato": "disponibile",
+      "formule": [
+        {
+          "tipo": "cena",
+          "nome": "Cena servita",
+          "include": "Cena servita, tavolo riservato fino alle 00:00, 1 bottiglia di vino ogni 4 persone, brindisi di mezzanotte, cotechino e lenticchie",
+          "prezzo": 130,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "serata",
-          "nome": "Qvinto · Ingresso dopo la mezzanotte",
-          "include": "1 drink, DJ set",
-          "prezzo": 40,
-          "prezzoNota": "a persona"
-        },
-        {
-          "tipo": "serata",
-          "nome": "Blume · Ingresso dopo la mezzanotte",
+          "nome": "Ingresso dopo la mezzanotte",
           "include": "1 drink",
           "prezzo": 30,
           "prezzoNota": "a persona"
         },
         {
-          "tipo": "tavolo",
-          "nome": "Qvinto · Tavolo dopo la mezzanotte",
-          "include": "Tavolo riservato tutta la notte, credito minimo da spendere in bottiglie di superalcolici, DJ set",
-          "prezzo": 90,
+          "tipo": "serata",
+          "nome": "Full Access dopo la mezzanotte",
+          "include": "1 drink e ingresso nei tre locali (Blume, Qvinto e Meloncini) per tutta la notte",
+          "prezzo": 60,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "tavolo",
-          "nome": "Blume · Tavolo esterno dalle 23:00",
+          "nome": "Tavolo esterno dalle 23:00",
           "include": "Tavolo riservato nell'area esterna, 2 drink a persona, brindisi di mezzanotte",
           "prezzo": 60,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "tavolo",
-          "nome": "Blume · Area divani interna dalle 23:00",
+          "nome": "Area divani interna dalle 23:00",
           "include": "Credito minimo da spendere in bottiglie di superalcolici, sedute garantite al 50%",
           "prezzo": 80,
           "prezzoNota": "a persona, minimo 10 persone"
+        }
+      ]
+    },
+    {
+      "id": "meloncini",
+      "locale": "Meloncini",
+      "categoria": "altro",
+      "zona": "Ponte Milvio",
+      "titolo": "La Notte dei Desideri: cena servita e musica dal vivo",
+      "indirizzo": "Viale di Tor di Quinto 55",
+      "particolarita": [
+        "Musica dal vivo durante la cena, poi DJ set dopo la mezzanotte",
+        "Il tavolo della cena resta tuo per tutta la notte",
+        "Con il Full Access entri anche a Qvinto e al Blume"
+      ],
+      "orari": "Cena dalle 20:30, Full Access dalla mezzanotte",
+      "musica": "Musica dal vivo a cena, DJ set dopo la mezzanotte",
+      "stato": "disponibile",
+      "formule": [
+        {
+          "tipo": "cena",
+          "nome": "Cena servita",
+          "include": "Dalle 20:30. Cena servita al tavolo, tavolo riservato tutta la notte, 1 bottiglia di vino ogni 4 persone, brindisi di mezzanotte, musica dal vivo durante la serata, DJ set dopo la mezzanotte",
+          "prezzo": 100,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "serata",
+          "nome": "Full Access dopo la mezzanotte",
+          "include": "1 drink e ingresso nei tre locali (Meloncini, Qvinto e Blume) per tutta la notte, DJ set dopo la mezzanotte",
+          "prezzo": 60,
+          "prezzoNota": "a persona"
         }
       ]
     }
