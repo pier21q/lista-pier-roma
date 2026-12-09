@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-07",
+  "aggiornato": "2026-12-09",
   "eventi": [
     {
       "id": "room-26",
@@ -65,6 +65,180 @@
         }
       ],
       "categoria": "discoteca"
+    },
+    {
+      "id": "art-cafe",
+      "locale": "Art Café",
+      "categoria": "discoteca",
+      "zona": "Villa Borghese",
+      "titolo": "The Art of Midnight",
+      "indirizzo": "Viale del Galoppatoio, Villa Borghese",
+      "particolarita": [
+        "Il club dentro Villa Borghese, con tante sale e tavoli intorno alle due console",
+        "Tavoli da 1.000 € a 6.000 €: la parte più grande del prezzo è da spendere in bottiglie",
+        "Buffet con sushi, tempura, risotto ai porcini e dolci natalizi"
+      ],
+      "nota": "Ogni tavolo è al massimo da 10 persone. Il tavolo è prenotato quando la direzione accetta la prenotazione completa dei nomi e dell'età di tutti.",
+      "stato": "disponibile",
+      "formule": [
+        {
+          "tipo": "cena",
+          "nome": "Buffet The Art of Midnight",
+          "include": "Buffet (il menu è qui sotto), flute per il brindisi e un cocktail a scelta",
+          "prezzo": 80,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo da 1.000 €",
+          "include": "Posizionamento 400 € più 600 € da spendere in bottiglie",
+          "prezzo": 1000,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo da 1.200 €",
+          "include": "Posizionamento 500 € più 700 € da spendere in bottiglie",
+          "prezzo": 1200,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo da 1.400 €",
+          "include": "Posizionamento 600 € più 800 € da spendere in bottiglie",
+          "prezzo": 1400,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo da 1.800 €",
+          "include": "Posizionamento 800 € più 1.000 € da spendere in bottiglie",
+          "prezzo": 1800,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo da 2.500 €",
+          "include": "Posizionamento 1.000 € più 1.500 € da spendere in bottiglie",
+          "prezzo": 2500,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo da 6.000 €",
+          "include": "Posizionamento 2.000 € più 4.000 € da spendere in bottiglie",
+          "prezzo": 6000,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
+        }
+      ],
+      "menu": [
+        {
+          "titolo": "Buffet menu",
+          "portate": [
+            {
+              "nome": "Buffet",
+              "piatti": [
+                "Sushi selection: degustazione di uramaki",
+                "Verdura in tempura e salsa agrodolce",
+                "Gyoza di verdura e salsa teriyaki",
+                "Gamberi in tempura e mayo spicy",
+                "Spiedino di pollo con salsa yakitori e sesamo tostato",
+                "Vitello tonnato",
+                "Risotto ai funghi porcini mantecato con Grana 48 mesi",
+                "Orecchiette con salsa di datterino rosso del Piennolo, olive taggiasche e capperi",
+                "Assortimento di dolci natalizi"
+              ]
+            },
+            {
+              "nome": "Da bere",
+              "piatti": [
+                "Flute per il brindisi e un cocktail a scelta"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teatro-yugen",
+      "locale": "Teatro Yugen",
+      "categoria": "discoteca",
+      "zona": "Villa Borghese",
+      "titolo": "The Art of Midnight",
+      "indirizzo": "Viale del Galoppatoio, Villa Borghese",
+      "particolarita": [
+        "Un teatro con palco e logge, con i tavoli intorno alla pista e alla console",
+        "Tavoli da 800 €: la parte più grande del prezzo è da spendere in bottiglie",
+        "Stessa festa e stesso buffet dell'Art Café"
+      ],
+      "nota": "Ogni tavolo è al massimo da 10 persone. Il tavolo è prenotato quando la direzione accetta la prenotazione completa dei nomi e dell'età di tutti.",
+      "stato": "disponibile",
+      "formule": [
+        {
+          "tipo": "cena",
+          "nome": "Buffet The Art of Midnight",
+          "include": "Buffet (il menu è qui sotto), flute per il brindisi e un cocktail a scelta",
+          "prezzo": 80,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo da 800 €",
+          "include": "Posizionamento 300 € più 500 € da spendere in bottiglie",
+          "prezzo": 800,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo da 1.200 €",
+          "include": "Posizionamento 500 € più 700 € da spendere in bottiglie",
+          "prezzo": 1200,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo da 1.400 €",
+          "include": "Posizionamento 600 € più 800 € da spendere in bottiglie",
+          "prezzo": 1400,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
+        }
+      ],
+      "menu": [
+        {
+          "titolo": "Buffet menu",
+          "portate": [
+            {
+              "nome": "Buffet",
+              "piatti": [
+                "Sushi selection: degustazione di uramaki",
+                "Verdura in tempura e salsa agrodolce",
+                "Gyoza di verdura e salsa teriyaki",
+                "Gamberi in tempura e mayo spicy",
+                "Spiedino di pollo con salsa yakitori e sesamo tostato",
+                "Vitello tonnato",
+                "Risotto ai funghi porcini mantecato con Grana 48 mesi",
+                "Orecchiette con salsa di datterino rosso del Piennolo, olive taggiasche e capperi",
+                "Assortimento di dolci natalizi"
+              ]
+            },
+            {
+              "nome": "Da bere",
+              "piatti": [
+                "Flute per il brindisi e un cocktail a scelta"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "aurelia-antica",
