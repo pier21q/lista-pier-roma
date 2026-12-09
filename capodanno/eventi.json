@@ -67,6 +67,167 @@
       "categoria": "discoteca"
     },
     {
+      "id": "opus-club",
+      "locale": "Opus Club",
+      "categoria": "discoteca",
+      "zona": "Flaminio",
+      "titolo": "Capodanno Bresh",
+      "particolarita": [
+        "Tavoli in cinque settori intorno al palco e alle console: Don Julio, Bombay, Grey Goose, Moët e Armand",
+        "Tavoli da 1.000 € a 3.600 €: una parte del prezzo è da spendere in bottiglie, e una delle bottiglie è uno Champagne"
+      ],
+      "nota": "Il prezzo del tavolo è per il numero minimo di persone. Si possono aggiungere fino a 4 persone: ognuna costa il prezzo a persona del tavolo e metà di quella cifra si aggiunge alla quota per le bottiglie. La quota si spende in bottiglie al prezzo del listino dell'Opus, e una deve essere per forza uno Champagne; durante la serata si possono ordinare altre bottiglie, sempre a listino. I tavoli DJ1, DJ2, DJ3 e DJ4, davanti al palco, sono su richiesta: scrivimi.",
+      "stato": "disponibile",
+      "formule": [
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Don Julio · DJ5 bis",
+          "include": "200 € a persona · 400 € da spendere in bottiglie · fino a 9 persone",
+          "prezzo": 1000,
+          "prezzoNota": "a tavolo, 5 persone",
+          "persone": 5
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Don Julio · DJ8, DJ12, DJ13",
+          "include": "180 € a persona · 750 € da spendere in bottiglie · fino a 14 persone",
+          "prezzo": 1800,
+          "prezzoNota": "a tavolo, 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Don Julio · DJ5, DJ7, DJ9",
+          "include": "200 € a persona · 800 € da spendere in bottiglie · fino a 14 persone",
+          "prezzo": 2000,
+          "prezzoNota": "a tavolo, 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Don Julio · DJ6",
+          "include": "200 € a persona · 950 € da spendere in bottiglie · fino a 16 persone",
+          "prezzo": 2400,
+          "prezzoNota": "a tavolo, 12 persone",
+          "persone": 12
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Don Julio · DJ10–DJ11",
+          "include": "200 € a persona · 1.500 € da spendere in bottiglie · fino a 22 persone",
+          "prezzo": 3600,
+          "prezzoNota": "a tavolo, 18 persone",
+          "persone": 18
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Bombay · B1, B5",
+          "include": "170 € a persona · 650 € da spendere in bottiglie · fino a 14 persone",
+          "prezzo": 1700,
+          "prezzoNota": "a tavolo, 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Bombay · B6, B7, B8",
+          "include": "150 € a persona · 900 € da spendere in bottiglie · fino a 19 persone",
+          "prezzo": 2250,
+          "prezzoNota": "a tavolo, 15 persone",
+          "persone": 15
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Bombay · B2, B4",
+          "include": "170 € a persona · 1.000 € da spendere in bottiglie · fino a 19 persone",
+          "prezzo": 2550,
+          "prezzoNota": "a tavolo, 15 persone",
+          "persone": 15
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Bombay · B3",
+          "include": "200 € a persona · 1.000 € da spendere in bottiglie · fino a 19 persone",
+          "prezzo": 3000,
+          "prezzoNota": "a tavolo, 15 persone",
+          "persone": 15
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Grey Goose · G1, G3, G4, G6, G7, G9",
+          "include": "150 € a persona · 900 € da spendere in bottiglie · fino a 18 persone",
+          "prezzo": 2100,
+          "prezzoNota": "a tavolo, 14 persone",
+          "persone": 14
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Grey Goose · G2, G5, G8",
+          "include": "170 € a persona · 900 € da spendere in bottiglie · fino a 18 persone",
+          "prezzo": 2380,
+          "prezzoNota": "a tavolo, 14 persone",
+          "persone": 14
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Moët · M3, M6",
+          "include": "150 € a persona · 600 € da spendere in bottiglie · fino a 14 persone",
+          "prezzo": 1500,
+          "prezzoNota": "a tavolo, 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Moët · M1, M2, M4, M5, M7, M8",
+          "include": "150 € a persona · 900 € da spendere in bottiglie · fino a 19 persone",
+          "prezzo": 2250,
+          "prezzoNota": "a tavolo, 15 persone",
+          "persone": 15
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Armand · A11–A15, A20–A24",
+          "include": "120 € a persona · 750 € da spendere in bottiglie · fino a 19 persone",
+          "prezzo": 1800,
+          "prezzoNota": "a tavolo, 15 persone",
+          "persone": 15
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Armand · A5–A10",
+          "include": "180 € a persona · 900 € da spendere in bottiglie · fino a 16 persone",
+          "prezzo": 2160,
+          "prezzoNota": "a tavolo, 12 persone",
+          "persone": 12
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Armand · A1–A4",
+          "include": "150 € a persona · 900 € da spendere in bottiglie · fino a 19 persone",
+          "prezzo": 2250,
+          "prezzoNota": "a tavolo, 15 persone",
+          "persone": 15
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Settore Armand · A16–A19, A25–A28",
+          "include": "180 € a persona · 1.000 € da spendere in bottiglie · fino a 18 persone",
+          "prezzo": 2520,
+          "prezzoNota": "a tavolo, 14 persone",
+          "persone": 14
+        }
+      ],
+      "piantina": [
+        {
+          "src": "media/piantine/opus-palco.jpg",
+          "alt": "Piantina dei tavoli dell'Opus Club: palco (tavoli DJ), Bombay (B), Grey Goose (G) e Moët (M)"
+        },
+        {
+          "src": "media/piantine/opus-armand.jpg",
+          "alt": "Piantina dei tavoli dell'Opus Club: settore Armand, tavoli da A1 ad A28"
+        }
+      ]
+    },
+    {
       "id": "art-cafe",
       "locale": "Art Café",
       "categoria": "discoteca",

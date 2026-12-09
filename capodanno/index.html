@@ -567,7 +567,7 @@ body.lb-open{overflow:hidden}
         "orari": "…", "musica": "…", "dressCode": "…", "nota": "…",   facoltativi
         "locandina": "media/opus.jpg",  facoltativa, 720px di larghezza, dentro capodanno/media/
         "foto": [ { "src": "media/foto/opus-1.jpg", "alt": "La sala" } ],   facoltative: la sezione "Foto" della scheda, al massimo 1000px
-        "piantina": { "src": "media/piantine/opus.jpg", "alt": "…" },     facoltativa: la piantina dei tavoli, si apre dal pulsante sotto "Tavoli"
+        "piantina": { "src": "media/piantine/opus.jpg", "alt": "…" },   (o un elenco di più fogli)     facoltativa: la piantina dei tavoli, si apre dal pulsante sotto "Tavoli"
         "stato": "disponibile" | "ultimi" | "soldout",
         "inEvidenza": true,             facoltativo: sale in cima a "Consigliate"
         "formule": [ {
@@ -685,6 +685,11 @@ body.lb-open{overflow:hidden}
       if(x.chiave == null) x.chiave = 1e6 + f.prezzo;
       if(!best || x.chiave < best.chiave) best = x;
     });
+    // l'ordine resta per prezzo a persona, ma il "da" di una festa con soli tavoli è il tavolo che costa meno
+    // (Opus: il più conveniente a persona è da 1.800 €, ma c'è un tavolo da 1.000 €)
+    if(best && best.unita === "tavolo"){
+      fs.forEach(function(f){ if(unitaDi(f) === "tavolo" && f.prezzo < best.prezzo){ best.f = f; best.prezzo = f.prezzo; } });
+    }
     return best;
   }
   // Le formule di una festa divise per gruppo; ogni formula tiene il suo indice nell'elenco, che serve a "Prenota".
@@ -758,7 +763,7 @@ body.lb-open{overflow:hidden}
     return gs.map(function(g){
       return '<section class="fo-gruppo' + (filtro.tipo && g.tipo !== filtro.tipo ? " dim" : "") + '"><h4>' + g.nome + '</h4><ul class="formule">' +
         g.formule.map(function(x){ return formulaHtml(e, x[0], x[1], so); }).join("") + '</ul>' +
-        (g.tipo === "tavolo" && e.piantina && e.piantina.src ? '<button type="button" class="pianta-btn" data-pianta="' + esc(e.id) + '">' +
+        (g.tipo === "tavolo" && piante(e).length ? '<button type="button" class="pianta-btn" data-pianta="' + esc(e.id) + '">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>' +
           'Guarda la piantina e scegli il tavolo</button>' : "") + '</section>';
     }).join("");
@@ -944,7 +949,7 @@ body.lb-open{overflow:hidden}
     var po = t.closest("[data-poster]");
     if(po){ apriLb([{src: po.dataset.poster}], 0, false); return; }
     var pi = t.closest("[data-pianta]");
-    if(pi && PER_ID[pi.dataset.pianta]){ track("capodanno-piantina-" + pi.dataset.pianta); apriLb([PER_ID[pi.dataset.pianta].piantina], 0, "pianta"); return; }
+    if(pi && PER_ID[pi.dataset.pianta]){ track("capodanno-piantina-" + pi.dataset.pianta); apriLb(piante(PER_ID[pi.dataset.pianta]), 0, "pianta"); return; }
     var fo = t.closest("[data-foto]");
     if(fo && PER_ID[fo.dataset.foto]){ track("capodanno-foto-" + fo.dataset.foto); apriLb(PER_ID[fo.dataset.foto].foto, +fo.dataset.i, true); return; }
     var sh = t.closest("[data-share]");
@@ -964,6 +969,8 @@ body.lb-open{overflow:hidden}
     $("lbcap").innerHTML = esc(f.alt || "") + (piu ? '<b>' + (lbI + 1) + ' / ' + lbSet.length + '</b>' : "");
   }
   var lbPrima = null;   // dov'era il cursore prima di aprire: ci torna alla chiusura
+  // la piantina può essere una sola {src, alt} o un elenco (es. Opus: due fogli), che si sfoglia con le frecce
+  function piante(e){ return [].concat(e.piantina || []).filter(function(p){ return p && p.src; }); }
   function apriLb(set, i, foto){
     lbSet = set; lbI = i; lbPrima = document.activeElement;
     $("lb").classList.toggle("foto", !!foto);
@@ -974,7 +981,7 @@ body.lb-open{overflow:hidden}
     document.body.classList.add("lb-open"); $("lbclose").focus();
   }
   $("lbimg").addEventListener("load", function(){ this.classList.toggle("vert", this.naturalHeight > this.naturalWidth); });
-  function giraLb(d){ if(lbSet.length > 1){ lbI = (lbI + d + lbSet.length) % lbSet.length; mostraLb(); } }
+  function giraLb(d){ if(lbSet.length > 1){ lbI = (lbI + d + lbSet.length) % lbSet.length; mostraLb(); $("lb").scrollTop = $("lb").scrollLeft = 0; } }
   // si chiude con ✕, toccando fuori o con Esc (che chiude il <dialog> da sé): il riordino è sempre in "chiusa"
   function chiusa(){
     if(!document.body.classList.contains("lb-open")) return;
