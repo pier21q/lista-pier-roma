@@ -326,6 +326,19 @@ footer a:hover{border-color:var(--gold)}
 .lb-cap b{color:var(--muted);font-weight:400;margin-left:8px;font-variant-numeric:tabular-nums}
 .lb button{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:18px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--cream);font-size:18px;line-height:1;cursor:pointer}
 body.lb-open{overflow:hidden}
+/* piantina dei tavoli: grande, si scorre col dito (sul telefono anche di lato) */
+.pianta-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-top:12px;padding:12px 16px;border:1px solid var(--gold);border-radius:100px;background:rgba(240,197,107,.1);color:var(--gold);font:600 15px/1.2 var(--sans);cursor:pointer;transition:background-color .16s,transform .16s cubic-bezier(.23,1,.32,1)}
+.pianta-btn svg{width:20px;height:20px;flex:none}
+.pianta-btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.pianta-btn:hover{background:rgba(240,197,107,.18)}}
+.lb.pianta[open]{display:block;overflow:auto;overscroll-behavior:contain;padding:96px 16px 32px;text-align:center}
+.lb.pianta img{max-width:none;max-height:none;width:min(94vw,1500px);height:auto;background:#fff}
+.lb.pianta img.vert{width:min(94vw,860px)}
+.lb.pianta .lb-cap,.lb.pianta button{position:fixed}
+.lb.pianta button{z-index:2}
+/* backdrop-filter farebbe scorrere con la piantina anche la ✕ e la didascalia */
+.lb.pianta{backdrop-filter:none;background:#060606}
+.lb.pianta .lb-cap{top:0;bottom:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 76px 12px 20px;text-align:left;background:rgba(4,4,4,.92)}
 
 /* "Torna in cima" (Pier, 06/12/2026): compare dopo il primo schermo, in basso a destra; sul telefono sta sopra la barra WhatsApp */
 .su{
@@ -379,6 +392,8 @@ body.lb-open{overflow:hidden}
   .form-grid{grid-template-columns:1fr}
   .book,.faq{padding-top:48px}
   .sticky{display:block}
+  .lb.pianta img{width:1000px}
+  .lb.pianta img.vert{width:680px}
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   /* dopo le 06:00 del 1° gennaio il pulsante fisso (con il messaggio di Capodanno) sparisce */
   .passato .sticky{display:none}
@@ -552,6 +567,7 @@ body.lb-open{overflow:hidden}
         "orari": "…", "musica": "…", "dressCode": "…", "nota": "…",   facoltativi
         "locandina": "media/opus.jpg",  facoltativa, 720px di larghezza, dentro capodanno/media/
         "foto": [ { "src": "media/foto/opus-1.jpg", "alt": "La sala" } ],   facoltative: la sezione "Foto" della scheda, al massimo 1000px
+        "piantina": { "src": "media/piantine/opus.jpg", "alt": "…" },     facoltativa: la piantina dei tavoli, si apre dal pulsante sotto "Tavoli"
         "stato": "disponibile" | "ultimi" | "soldout",
         "inEvidenza": true,             facoltativo: sale in cima a "Consigliate"
         "formule": [ {
@@ -741,7 +757,10 @@ body.lb-open{overflow:hidden}
     if(filtro.tipo) gs.sort(function(a, b){ return (a.tipo === filtro.tipo ? 0 : 1) - (b.tipo === filtro.tipo ? 0 : 1); });
     return gs.map(function(g){
       return '<section class="fo-gruppo' + (filtro.tipo && g.tipo !== filtro.tipo ? " dim" : "") + '"><h4>' + g.nome + '</h4><ul class="formule">' +
-        g.formule.map(function(x){ return formulaHtml(e, x[0], x[1], so); }).join("") + '</ul></section>';
+        g.formule.map(function(x){ return formulaHtml(e, x[0], x[1], so); }).join("") + '</ul>' +
+        (g.tipo === "tavolo" && e.piantina && e.piantina.src ? '<button type="button" class="pianta-btn" data-pianta="' + esc(e.id) + '">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>' +
+          'Guarda la piantina e scegli il tavolo</button>' : "") + '</section>';
     }).join("");
   }
   function plusHtml(e){
@@ -924,6 +943,8 @@ body.lb-open{overflow:hidden}
     if(b){ track("capodanno-prenota-" + b.dataset.book); prenota(b.dataset.book, b.dataset.f); return; }
     var po = t.closest("[data-poster]");
     if(po){ apriLb([{src: po.dataset.poster}], 0, false); return; }
+    var pi = t.closest("[data-pianta]");
+    if(pi && PER_ID[pi.dataset.pianta]){ track("capodanno-piantina-" + pi.dataset.pianta); apriLb([PER_ID[pi.dataset.pianta].piantina], 0, "pianta"); return; }
     var fo = t.closest("[data-foto]");
     if(fo && PER_ID[fo.dataset.foto]){ track("capodanno-foto-" + fo.dataset.foto); apriLb(PER_ID[fo.dataset.foto].foto, +fo.dataset.i, true); return; }
     var sh = t.closest("[data-share]");
@@ -946,11 +967,13 @@ body.lb-open{overflow:hidden}
   function apriLb(set, i, foto){
     lbSet = set; lbI = i; lbPrima = document.activeElement;
     $("lb").classList.toggle("foto", !!foto);
+    $("lb").classList.toggle("pianta", foto === "pianta");
     mostraLb();
-    var lb = $("lb");
+    var lb = $("lb"); lb.scrollTop = lb.scrollLeft = 0;
     if(!lb.open){ if(lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); }
     document.body.classList.add("lb-open"); $("lbclose").focus();
   }
+  $("lbimg").addEventListener("load", function(){ this.classList.toggle("vert", this.naturalHeight > this.naturalWidth); });
   function giraLb(d){ if(lbSet.length > 1){ lbI = (lbI + d + lbSet.length) % lbSet.length; mostraLb(); } }
   // si chiude con ✕, toccando fuori o con Esc (che chiude il <dialog> da sé): il riordino è sempre in "chiusa"
   function chiusa(){

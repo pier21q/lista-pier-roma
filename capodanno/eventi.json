@@ -163,7 +163,11 @@
             }
           ]
         }
-      ]
+      ],
+      "piantina": {
+        "src": "media/piantine/art-cafe.jpg",
+        "alt": "Piantina dei tavoli dell'Art Café: i colori dicono il prezzo, la legenda è in basso"
+      }
     },
     {
       "id": "teatro-yugen",
@@ -238,7 +242,11 @@
             }
           ]
         }
-      ]
+      ],
+      "piantina": {
+        "src": "media/piantine/teatro-yugen.jpg",
+        "alt": "Piantina dei tavoli del Teatro Yugen: i colori dicono il prezzo, la legenda è in basso a destra"
+      }
     },
     {
       "id": "aurelia-antica",
