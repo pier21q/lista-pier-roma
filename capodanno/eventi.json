@@ -415,7 +415,7 @@
       "zona": "Aurelia",
       "titolo": "Red Carpet Exclusive NYE 2027",
       "indirizzo": "Via degli Aldobrandeschi 223",
-      "eta": "18+",
+      "eta": "25+",
       "orari": "Cena di gala dalle 20:00, buffet dalle 21:00, DJ set fino al mattino",
       "musica": "Commerciale, house, reggaeton e revival 70/80/90 in più sale; musica dal vivo a cena",
       "dressCode": "Elegante",
@@ -807,7 +807,7 @@
       "titolo": "Gran Capodanno 2027 Gold Edition",
       "eta": "18+",
       "indirizzo": "Viale Eroi di Cefalonia 301",
-      "orari": "Cena dalle 20:30, disco dalle 23:30",
+      "orari": "Cena dalle 20:30, poi DJ set in sala disco",
       "musica": "Commerciale, house e happy revival su due piani; musica dal vivo a cena",
       "particolarita": [
         "Si dorme in hotel: camera con colazione e check-out alle 14:00",
@@ -846,20 +846,6 @@
           "nome": "Cena Gold",
           "include": "Dalle 20:30. Cena servita al piano inferiore, tavolo da 10 in sala disco riservato tutta la notte, vino (1 bottiglia ogni 3), cotechino e lenticchie",
           "prezzo": 135,
-          "prezzoNota": "a persona"
-        },
-        {
-          "tipo": "serata",
-          "nome": "Ingresso disco dalle 23:30",
-          "include": "Brindisi di mezzanotte, un drink e DJ set",
-          "prezzo": 50,
-          "prezzoNota": "a persona"
-        },
-        {
-          "tipo": "serata",
-          "nome": "Ingresso disco dalle 00:30",
-          "include": "Un drink e DJ set",
-          "prezzo": 35,
           "prezzoNota": "a persona"
         },
         {
@@ -1501,6 +1487,7 @@
       "zona": "Corso Francia",
       "titolo": "Cena di gala, piano bar e DJ set",
       "indirizzo": "Via di Villa Lauchli 1",
+      "eta": "30+",
       "particolarita": [
         "Due sale con il DJ set e il pianoforte dal vivo",
         "Cena servita o a buffet, anche con il tavolo per tutta la notte",
