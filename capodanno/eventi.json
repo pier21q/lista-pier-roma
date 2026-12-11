@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-09",
+  "aggiornato": "2026-12-11",
   "eventi": [
     {
       "id": "room-26",
@@ -71,6 +71,7 @@
       "locale": "Opus Club",
       "categoria": "discoteca",
       "zona": "Flaminio",
+      "eta": "Donne 19+, uomini 21+",
       "titolo": "Capodanno Bresh",
       "particolarita": [
         "Tavoli in cinque settori intorno al palco e alle console: Don Julio, Bombay, Grey Goose, Moët e Armand",
@@ -232,6 +233,7 @@
       "locale": "Art Café",
       "categoria": "discoteca",
       "zona": "Villa Borghese",
+      "eta": "Donne 19+, uomini 21+",
       "titolo": "The Art of Midnight",
       "indirizzo": "Viale del Galoppatoio, Villa Borghese",
       "particolarita": [
@@ -335,6 +337,7 @@
       "locale": "Teatro Yugen",
       "categoria": "discoteca",
       "zona": "Villa Borghese",
+      "eta": "Donne 19+, uomini 21+",
       "titolo": "The Art of Midnight",
       "indirizzo": "Viale del Galoppatoio, Villa Borghese",
       "particolarita": [
@@ -1546,6 +1549,7 @@
       "locale": "Qvinto",
       "categoria": "altro",
       "zona": "Tor di Quinto",
+      "eta": "22+",
       "titolo": "La Notte dei Desideri: cena sul rooftop, buffet e DJ set",
       "indirizzo": "Via Fornaci di Tor di Quinto 10",
       "particolarita": [
@@ -1613,6 +1617,7 @@
       "locale": "Blume Lounge",
       "categoria": "altro",
       "zona": "Ponte Milvio",
+      "eta": "22+",
       "titolo": "Cena servita, lounge e DJ set",
       "indirizzo": "Viale di Tor di Quinto 55",
       "particolarita": [
@@ -1666,6 +1671,7 @@
       "locale": "Meloncini",
       "categoria": "altro",
       "zona": "Ponte Milvio",
+      "eta": "22+",
       "titolo": "La Notte dei Desideri: cena servita e musica dal vivo",
       "indirizzo": "Viale di Tor di Quinto 55",
       "particolarita": [
