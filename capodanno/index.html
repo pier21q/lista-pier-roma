@@ -243,6 +243,26 @@ a.riga:hover{background:rgba(240,197,107,.07)}
 .fo-punti{flex:1;min-width:16px;border-bottom:1px dotted var(--line-strong);transform:translateY(-5px)}
 .fo-prezzo{font-size:21px;font-weight:700;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
 .fo-prezzo.ask{font-size:15px;font-weight:400;font-style:italic;color:var(--muted)}
+/* il prezzo: la cifra in primo piano, "da" ed € più piccoli e più quieti */
+.fo-prezzo{letter-spacing:-.01em}
+.fo-prezzo .fo-da{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.fo-prezzo .fo-eur{font-size:.72em;font-weight:600;color:var(--gold-deep)}
+.formula.is-out .fo-prezzo .fo-eur,.formula.is-out .fo-prezzo .fo-da{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* m2 (grafica-pier): le cifre del prezzo salgono una dopo l'altra la prima volta che entrano nello schermo */
+.m2-digit{display:inline-block;animation:m2-in .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes m2-in{from{opacity:0;transform:translateY(.4em);filter:blur(2px)}}
+/* "Prenota" della formula: pillola oro come la piantina; diventa "Scelta ✓" quando la formula è nel modulo */
+.fo-book{border-color:rgba(240,197,107,.45);color:var(--gold);background:rgba(240,197,107,.06);transition:transform .16s cubic-bezier(.23,1,.32,1),border-color .18s ease,background-color .18s ease,color .18s ease}
+@media (hover:hover) and (pointer:fine){.fo-book:hover{border-color:var(--gold);background:rgba(240,197,107,.14)}}
+.fo-book:focus-visible{border-color:var(--gold);background:rgba(240,197,107,.14)}
+.fo-book.is-done{border-color:var(--gold);background:var(--gold);color:#161003}
+/* m3 (grafica-pier): cambio di testo tra stati */
+.m3-stack{display:inline-grid}
+.m3-stack>span{grid-area:1/1;transition:opacity .2s,transform .25s cubic-bezier(.22,1,.36,1),filter .2s}
+.m3-stack>[data-s="done"]{opacity:0;transform:translateY(60%);filter:blur(3px)}
+.is-done .m3-stack>[data-s="idle"]{opacity:0;transform:translateY(-60%);filter:blur(3px)}
+.is-done .m3-stack>[data-s="done"]{opacity:1;transform:none;filter:none}
 .fo-sotto{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:8px}
 .fo-inc{font-size:14.5px;color:var(--body);max-width:46ch}
 .fo-inc small{display:block;font-size:13.5px;color:var(--muted)}
@@ -743,16 +763,60 @@ body.lb-open{overflow:hidden}
     if(!val && !vuoto) return "";
     return '<div><dt>' + label + '</dt><dd' + (val ? "" : ' class="ask"') + '>' + esc(val || vuoto) + '</dd></div>';
   }
+  // Il prezzo della scheda: "da" ed € a parte, la cifra da sola (k: la chiave per farla comparire una volta sola, vuota se esaurita).
+  function prezzoHtml(f, k){
+    return (f.prezzoDa ? '<small class="fo-da">da</small> ' : "") +
+      '<span class="fo-cifra"' + (k ? ' data-k="' + esc(k) + '"' : "") + '>' + euro(f.prezzo).replace(/\s€$/, "") + '</span> <span class="fo-eur">€</span>';
+  }
+  // "Prenota" → "Scelta ✓" (m3): segnato quando locale e formula sono quelli del modulo
+  function scelta(id, i){ return $("locale").value === id && $("formula").value !== "" && $("formula").value === String(i); }
+  function bookHtml(e, i){
+    var on = scelta(e.id, i);
+    return '<button type="button" class="btn btn-ghost btn-small fo-book' + (on ? " is-done" : "") + '" data-book="' + esc(e.id) + '" data-f="' + i + '"><span class="m3-stack">' +
+      '<span data-s="idle"' + (on ? ' aria-hidden="true"' : "") + '>Prenota</span><span data-s="done"' + (on ? "" : ' aria-hidden="true"') + '>Scelta ✓</span></span></button>';
+  }
+  function segnaScelta(){
+    Array.prototype.forEach.call(document.querySelectorAll("#lista .fo-book"), function(b){
+      var on = scelta(b.dataset.book, b.dataset.f);
+      b.classList.toggle("is-done", on);
+      b.querySelector('[data-s="idle"]').toggleAttribute("aria-hidden", on);
+      b.querySelector('[data-s="done"]').toggleAttribute("aria-hidden", !on);
+    });
+  }
+  // m2: la prima volta che un prezzo entra nello schermo le cifre salgono una dopo l'altra; con i filtri non si ripete
+  var prezziVisti = {};
+  function m2_pop(el){
+    var text = el.textContent;
+    el.textContent = "";
+    var sr = document.createElement("span"); sr.className = "sr"; sr.textContent = text; el.appendChild(sr);
+    text.split("").forEach(function(ch, n){
+      var s = document.createElement("span");
+      s.className = "m2-digit"; s.textContent = ch; s.setAttribute("aria-hidden", "true");
+      s.style.animationDelay = (n * 35) + "ms";
+      el.appendChild(s);
+    });
+  }
+  var prezzoIO = (!reduce && "IntersectionObserver" in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(x){
+      if(!x.isIntersecting) return;
+      prezzoIO.unobserve(x.target); prezziVisti[x.target.dataset.k] = 1; m2_pop(x.target);
+    });
+  }) : null;
+  function osservaPrezzi(){
+    if(!prezzoIO) return;
+    prezzoIO.disconnect();
+    Array.prototype.forEach.call(document.querySelectorAll("#lista .fo-cifra[data-k]"), function(el){ if(!prezziVisti[el.dataset.k]) prezzoIO.observe(el); });
+  }
   function formulaHtml(e, f, i, so){
     var out = so || f.stato === "soldout";
     var azione = so ? "" :
       f.stato === "soldout" ? '<span class="fo-tag out">Esaurita</span>' :
       (f.stato === "ultimi" ? '<span class="fo-tag">Ultimi posti</span> ' : "") +
-      '<button type="button" class="btn btn-ghost btn-small" data-book="' + esc(e.id) + '" data-f="' + i + '">Prenota</button>';
+      bookHtml(e, i);
     var p = prezzoTxt(f);
     return '<li class="formula' + (out ? " is-out" : "") + '">' +
       '<div class="fo-riga"><span class="fo-nome">' + esc(f.nome || TIPI[f.tipo] || "Formula") + '</span><span class="fo-punti" aria-hidden="true"></span>' +
-      '<span class="fo-prezzo' + (p ? "" : " ask") + '">' + (p || "chiedimi") + '</span></div>' +
+      '<span class="fo-prezzo' + (p ? "" : " ask") + '">' + (p ? prezzoHtml(f, out ? "" : e.id + ":" + i) : "chiedimi") + '</span></div>' +
       '<div class="fo-sotto"><span class="fo-inc">' + esc(f.include || "") + (f.prezzoNota ? '<small>' + esc(f.prezzoNota) + '</small>' : "") + '</span>' +
       '<span style="display:inline-flex;align-items:center;gap:10px;flex:0 0 auto">' + azione + '</span></div></li>';
   }
@@ -814,6 +878,7 @@ body.lb-open{overflow:hidden}
   function render(){
     var lista = visibili(), tot = EVENTI.length;
     $("lista").innerHTML = lista.map(festaHtml).join("");
+    osservaPrezzi();
     $("indice").innerHTML = '<div class="riga testa"><span>Locale</span><span class="r-zona">Zona</span><span class="r-eta">Età</span><span class="r-da">Prezzo</span><span>Posti</span></div>' + lista.map(rigaHtml).join("");
     $("indice").hidden = lista.length < 3;
     $("nessuna").hidden = !(tot && !lista.length);
@@ -854,6 +919,7 @@ body.lb-open{overflow:hidden}
     var msg = build(), href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
     $("preview").textContent = msg;
     $("send").href = href; $("stickysend").href = href;
+    segnaScelta();
   }
   function prenota(id, fi){
     if(PER_ID[id]){ $("locale").value = id; riempiFormule(); if(fi != null && fi !== "") $("formula").value = String(fi); }
