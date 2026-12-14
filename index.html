@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Liste, ingressi e tavoli nei club di Roma con Pier. Il programma del weekend, aggiornato ogni mercoledì.">
-<meta name="theme-color" content="#0A0710">
+<meta name="theme-color" content="#0C0806">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Lista Pier Roma · il programma del weekend">
 <meta property="og:description" content="Le serate confermate di questo weekend nei club di Roma. Prenota lista o tavolo su WhatsApp.">
 <meta property="og:url" content="https://pier21q.github.io/lista-pier-roma/">
-<meta property="og:image" content="https://pier21q.github.io/lista-pier-roma/media/anteprima-opus.jpg">
+<meta property="og:image" content="https://pier21q.github.io/lista-pier-roma/media/anteprima-weekend.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Il lampadario rosso dell'Opus Club durante una serata">
+<meta property="og:image:alt" content="Luci dorate sulla pista di un club pieno, con la scritta Il programma del weekend">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pier21q.github.io/lista-pier-roma/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0710'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23FF2E88'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080808'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23F0C56B'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Lista Pier Roma</title>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,21 +33,26 @@
 @font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/bodoni-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   color-scheme:dark;
-  --ground:#0A0710;
-  --ground-2:#0E0A17;
-  --surface:#151022;
-  --surface-2:#1D1631;
-  --line:#2C2242;
-  --line-strong:#493768;
-  --cream:#EFE6D9;
-  --soft:#CFC3D8;
-  --body:#C2B7CE;
-  --muted:#9A8DAE;
-  --faint:#8A7EA1;
-  --neon:#FF2E88;
-  --neon-soft:#FF7AB6;
-  --cyan:#4CE0FF;
-  --amber:#F2C572;
+  /* colori presi dalla foto dei gruppi WhatsApp di Pier (14/12/2026): luci oro e rame su fondo scuro caldo.
+     I nomi restano quelli di prima: --neon è l'oro, --cyan il rame chiaro; --rame è il pulsante "Questo weekend"
+     (e le altre azioni), diverso dall'oro che scorre del pulsante Capodanno. */
+  --ground:#0C0806;
+  --ground-2:#110C08;
+  --surface:#18110B;
+  --surface-2:#221810;
+  --line:#33261A;
+  --line-strong:#5C4529;
+  --cream:#F7ECD8;
+  --soft:#E2D2B8;
+  --body:#CDBCA2;
+  --muted:#A8957A;
+  --faint:#958469;
+  --neon:#F6C976;
+  --neon-soft:#FCE3A6;
+  --cyan:#FFAA66;
+  --amber:#FCE3A6;
+  --rame:#EE8A3F;
+  --coral:#FF8F7A;
   --radius:2px;
   --maxw:1120px;
   --gutter:24px;
@@ -92,8 +97,8 @@ a{color:inherit}
   content:"";
   position:absolute;inset:-40% -20% auto -20%;height:120%;
   background:
-    radial-gradient(46% 42% at 22% 8%, rgba(255,46,136,.30), transparent 68%),
-    radial-gradient(40% 38% at 82% 18%, rgba(76,224,255,.16), transparent 70%);
+    radial-gradient(46% 42% at 22% 8%, rgba(246,201,118,.26), transparent 68%),
+    radial-gradient(40% 38% at 82% 18%, rgba(255,140,60,.16), transparent 70%);
   pointer-events:none;
   animation:breathe 11s ease-in-out infinite;
 }
@@ -137,18 +142,18 @@ h1.title em{font-style:italic;color:var(--neon-soft)}
   border-radius:4px;
   overflow:hidden;
   background:var(--surface);
-  box-shadow:0 26px 70px rgba(0,0,0,.65), 0 0 0 1px rgba(255,46,136,.18);
+  box-shadow:0 26px 70px rgba(0,0,0,.65), 0 0 0 1px rgba(246,201,118,.18);
 }
 .phone video{width:100%;height:100%;object-fit:cover;display:block}
 .phone .tag{
   position:absolute;left:10px;bottom:10px;z-index:2;
   font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
-  background:rgba(10,7,16,.72);border:1px solid rgba(255,255,255,.16);
+  background:rgba(12,8,6,.72);border:1px solid rgba(255,255,255,.16);
   padding:5px 10px;border-radius:100px;backdrop-filter:blur(6px);
 }
 .phone::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(10,7,16,.35),transparent 34%,transparent 62%,rgba(10,7,16,.55));
+  background:linear-gradient(180deg,rgba(12,8,6,.35),transparent 34%,transparent 62%,rgba(12,8,6,.55));
 }
 
 .btn{
@@ -159,8 +164,8 @@ h1.title em{font-style:italic;color:var(--neon-soft)}
   cursor:pointer;text-decoration:none;
   transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
 }
-.btn-primary{background:var(--neon);color:#12000A}
-@media (hover:hover) and (pointer:fine){.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(255,46,136,.45)}}
+.btn-primary{background:var(--rame);color:#1A1204}
+@media (hover:hover) and (pointer:fine){.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(238,138,63,.45)}}
 .btn-ghost{border-color:var(--line);color:var(--cream);background:rgba(255,255,255,.02)}
 @media (hover:hover) and (pointer:fine){.btn-ghost:hover{border-color:var(--neon);color:#fff;transform:translateY(-2px)}}
 .btn-small{padding:9px 16px;font-size:12px}
@@ -221,10 +226,10 @@ section{padding:82px 0}
 .day-head b{font-family:'Bodoni Moda',serif;font-weight:400;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
 .day-head span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--neon-soft);font-weight:700}
 .night{display:flex;flex-direction:column;gap:4px}
-.night .t{font-family:'Bodoni Moda',serif;font-weight:600;font-size:30px;line-height:1.05;color:var(--neon-soft);text-shadow:0 0 18px rgba(255,46,136,.35)}
+.night .t{font-family:'Bodoni Moda',serif;font-weight:600;font-size:30px;line-height:1.05;color:var(--neon-soft);text-shadow:0 0 18px rgba(246,201,118,.3)}
 .night .v{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);font-weight:600;line-height:1.35}
 .wk-actions{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-.btn-wa{border-color:rgba(76,224,255,.45);color:var(--cream)}
+.btn-wa{border-color:rgba(255,170,102,.45);color:var(--cream)}
 .btn-wa:hover{border-color:var(--cyan)}
 .btn-wa svg{width:16px;height:16px;flex:0 0 auto}
 .night .i{font-size:13.5px;color:var(--body)}
@@ -245,8 +250,8 @@ section{padding:82px 0}
 }
 .reel::-webkit-scrollbar{height:6px}
 .reel::-webkit-scrollbar-track{background:var(--surface)}
-.reel::-webkit-scrollbar-thumb{background:#3A2C56;border-radius:100px}
-.reel{scrollbar-width:thin;scrollbar-color:#3A2C56 var(--surface)}
+.reel::-webkit-scrollbar-thumb{background:#4A3722;border-radius:100px}
+.reel{scrollbar-width:thin;scrollbar-color:#4A3722 var(--surface)}
 
 .clip{
   position:relative;flex:0 0 218px;aspect-ratio:9/16;max-width:100%;
@@ -259,7 +264,7 @@ section{padding:82px 0}
 .clip video{width:100%;height:100%;object-fit:cover;display:block}
 .clip .veil{
   position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(10,7,16,.5),transparent 30%,transparent 52%,rgba(10,7,16,.86));
+  background:linear-gradient(180deg,rgba(12,8,6,.5),transparent 30%,transparent 52%,rgba(12,8,6,.86));
 }
 .clip .meta{position:absolute;left:12px;right:12px;bottom:12px;z-index:2}
 .clip .place{
@@ -295,11 +300,11 @@ section{padding:82px 0}
   transform:translateX(-120%);transition:transform .9s ease;
 }
 @media (hover:hover) and (pointer:fine){.camp-card:hover .camp-img::before{transform:translateX(120%)}}
-.camp-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,7,16,.45),transparent 26%,transparent 72%,rgba(21,16,34,.92))}
+.camp-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,8,6,.45),transparent 26%,transparent 72%,rgba(21,16,34,.92))}
 .camp-tag{
   position:absolute;left:14px;top:14px;z-index:2;
   font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
-  background:rgba(10,7,16,.72);border:1px solid rgba(255,255,255,.16);
+  background:rgba(12,8,6,.72);border:1px solid rgba(255,255,255,.16);
   padding:5px 10px;border-radius:100px;backdrop-filter:blur(6px);
 }
 .camp-n{position:absolute;right:14px;bottom:8px;z-index:2;font-family:'Bodoni Moda',serif;font-style:italic;font-size:44px;line-height:1;color:var(--cream)}
@@ -325,14 +330,14 @@ section{padding:82px 0}
   min-height:300px;display:flex;align-items:center;
 }
 .banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;opacity:.55}
-.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,7,16,.92),rgba(10,7,16,.55) 60%,rgba(10,7,16,.8))}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,8,6,.92),rgba(12,8,6,.55) 60%,rgba(12,8,6,.8))}
 .banner .wrap{position:relative;z-index:2;width:100%;padding-block:56px}
 .banner h2{font-size:clamp(30px,5vw,52px);line-height:1.02;max-width:18ch}
 .banner p{color:var(--soft);max-width:46ch;margin:14px 0 0}
 /* banner.jpg è verticale (506×900): sugli schermi larghi resta a destra alla sua misura invece di essere ingrandita */
 @media (min-width:761px){
   .banner img{left:auto;width:min(506px,46%);opacity:.7;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
-  .banner::after{background:linear-gradient(90deg,rgba(10,7,16,.6),rgba(10,7,16,0) 70%,rgba(10,7,16,.5))}
+  .banner::after{background:linear-gradient(90deg,rgba(12,8,6,.6),rgba(12,8,6,0) 70%,rgba(12,8,6,.5))}
 }
 
 /* ---------- VENUES ---------- */
@@ -349,7 +354,7 @@ section{padding:82px 0}
   transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
 }
 @media (hover:hover) and (pointer:fine){.venue:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 18px 44px rgba(0,0,0,.5)}}
-.venue.is-picked{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 18px 44px rgba(255,46,136,.18)}
+.venue.is-picked{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 18px 44px rgba(246,201,118,.18)}
 .venue.is-off{cursor:default;background:var(--ground-2);border-style:dashed}
 .venue.is-off:hover{transform:none;border-color:var(--line);box-shadow:none}
 .venue.is-off .zone{color:var(--muted)}
@@ -361,10 +366,10 @@ section{padding:82px 0}
   padding:5px 11px;border-radius:100px;border:1px solid var(--line);color:var(--muted);
 }
 .status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.status[data-state="open"]{color:var(--cyan);border-color:rgba(76,224,255,.4)}
+.status[data-state="open"]{color:var(--cyan);border-color:rgba(255,170,102,.4)}
 .status[data-state="open"]::before{box-shadow:0 0 8px var(--cyan)}
-.status[data-state="closing"]{color:var(--neon-soft);border-color:rgba(255,46,136,.45)}
-.status[data-state="soon"]{color:var(--amber);border-color:rgba(242,197,114,.4)}
+.status[data-state="closing"]{color:var(--coral);border-color:rgba(255,143,122,.45)}
+.status[data-state="soon"]{color:var(--amber);border-color:rgba(252,227,166,.4)}
 .status[data-state="ask"]{color:var(--soft)}
 .status[data-state="off"]{color:var(--faint);border-style:dashed}
 .status[data-state="off"]::before{background:transparent;border:1px solid currentColor}
@@ -388,7 +393,7 @@ section{padding:82px 0}
   transition:transform .16s cubic-bezier(.23,1,.32,1),background .2s ease,border-color .2s ease,color .2s ease;
 }
 @media (hover:hover) and (pointer:fine){.pick:hover{border-color:var(--neon)}}
-.venue.is-picked .pick{background:var(--neon);border-color:var(--neon);color:#12000A}
+.venue.is-picked .pick{background:var(--neon);border-color:var(--neon);color:#1A1204}
 
 /* ---------- LISTINI ----------
    "Consulta il listino": la fascia in fondo alla scheda la crea lo script, solo per i locali che hanno un listino
@@ -413,7 +418,7 @@ section{padding:82px 0}
   background:var(--surface);color:var(--cream);overflow:hidden;
 }
 .lst[open]{display:flex;flex-direction:column;animation:lst-su .38s cubic-bezier(.32,.72,0,1)}
-.lst::backdrop{background:rgba(6,4,10,.82);backdrop-filter:blur(6px)}
+.lst::backdrop{background:rgba(8,5,3,.82);backdrop-filter:blur(6px)}
 .lst[open]::backdrop{animation:lst-bd .2s ease-out}
 /* in chiusura lo script mette .chiude e chiama close() a fine animazione */
 .lst.chiude{animation:lst-giu .22s ease-in forwards}
@@ -488,12 +493,12 @@ section{padding:82px 0}
   margin:0;max-width:100%;
   position:relative;overflow:hidden;
   border:1px solid var(--line);border-radius:3px;
-  background:radial-gradient(80% 70% at 50% 40%,#2A1B3D,var(--surface));
+  background:radial-gradient(80% 70% at 50% 40%,#2A1D12,var(--surface));
   transition:opacity .3s ease,filter .3s ease;
 }
 .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
 @media (hover:hover) and (pointer:fine){.shot:hover img{transform:scale(1.05)}}
-.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,7,16,.9));pointer-events:none}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(12,8,6,.9));pointer-events:none}
 .shot figcaption{
   position:absolute;left:14px;right:14px;bottom:12px;z-index:2;
   font-family:'Bodoni Moda',serif;font-size:17px;line-height:1.16;color:#fff;
@@ -553,7 +558,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--line-strong)}
 .rescue .num{font-family:'Bodoni Moda',serif;font-size:22px;color:var(--cream);user-select:all;font-variant-numeric:tabular-nums}
 .rescue-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .rescue-actions .btn{padding:11px 18px;font-size:12px}
-.rescue.flash{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 0 44px rgba(255,46,136,.25)}
+.rescue.flash{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 0 44px rgba(246,201,118,.25)}
 
 /* ---------- FOOTER ---------- */
 footer{border-top:1px solid var(--line);padding:44px 0 60px;font-size:13px;color:var(--muted)}
@@ -569,7 +574,7 @@ footer a:hover{border-color:var(--neon)}
 .sticky{
   position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;
   padding:12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-  background:rgba(10,7,16,.94);border-top:1px solid var(--line);
+  background:rgba(12,8,6,.94);border-top:1px solid var(--line);
   backdrop-filter:blur(10px);
 }
 .sticky .btn{width:100%}
@@ -582,7 +587,7 @@ html.sticky-off .sticky{transform:translateY(110%);visibility:hidden;transition:
   position:fixed;inset:0;z-index:60;display:none;
   align-items:center;justify-content:center;
   width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:var(--cream);
-  background:rgba(6,4,10,.94);backdrop-filter:blur(8px);padding:24px;
+  background:rgba(8,5,3,.94);backdrop-filter:blur(8px);padding:24px;
 }
 .lb[open]{display:flex}
 .lb::backdrop{background:transparent}
@@ -664,29 +669,19 @@ body.lb-open{overflow:hidden}
 }
 
 /* ---------- NATALE ----------
-   Tema di stagione: si accende da solo dal 25 novembre alle 06:00 del 7 gennaio, ora di Roma (script nel <head>),
+   Tema di stagione: si accende da solo dal 25 novembre alle 06:00 del 27 dicembre, ora di Roma (script nel <head>),
    e torna ogni anno. .xm-only si vede solo a Natale, .xm-hide solo fuori stagione.
    Per provarlo: ?natale=1 lo forza, ?natale=0 lo spegne. I temi degli eventi (html.tema-…) vanno scritti dopo questo blocco. */
 html:not(.natale) .xm-only{display:none!important}
 html.natale .xm-hide{display:none!important}
-html.natale{
-  --neon:#FF3B4E;
-  --neon-soft:#F4CB7C;
-  --cyan:#5BE0A3;
-}
 html.natale .hero::before{
   background:
-    radial-gradient(46% 42% at 22% 8%, rgba(255,59,78,.32), transparent 68%),
+    radial-gradient(46% 42% at 22% 8%, rgba(255,59,78,.22), transparent 68%),
     radial-gradient(40% 38% at 82% 18%, rgba(244,203,124,.16), transparent 70%);
 }
 html.natale .phone{box-shadow:0 26px 70px rgba(0,0,0,.65), 0 0 0 1px rgba(244,203,124,.22)}
-@media (hover:hover) and (pointer:fine){html.natale .btn-primary:hover{box-shadow:0 10px 34px rgba(255,59,78,.45)}}
 html.natale .btn-wa{border-color:rgba(91,224,163,.45)}
 html.natale .night .t{text-shadow:0 0 18px rgba(244,203,124,.3)}
-html.natale .venue.is-picked{box-shadow:0 0 0 1px var(--neon),0 18px 44px rgba(255,59,78,.18)}
-html.natale .status[data-state="open"]{border-color:rgba(91,224,163,.4)}
-html.natale .status[data-state="closing"]{color:#FF8C8C;border-color:rgba(255,59,78,.5)}
-html.natale .rescue.flash{box-shadow:0 0 0 1px var(--neon),0 0 44px rgba(255,59,78,.25)}
 html.natale .gal-top .shot.big{border-color:rgba(244,203,124,.45)}
 /* "PR Roma" in foglia d'oro, con un riflesso che scorre */
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
@@ -703,7 +698,7 @@ html.natale .gal-top .shot.big{border-color:rgba(244,203,124,.45)}
 /* la ghirlanda di luci: il filo che fa le onde e quattro colori che si accendono uno dopo l'altro */
 .luci{
   position:absolute;top:0;left:0;right:0;height:34px;z-index:1;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='34'%3E%3Cpath d='M0 2Q80 22 160 2' fill='none' stroke='%23493768' stroke-width='1'/%3E%3C/svg%3E") repeat-x 0 0/160px 34px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='34'%3E%3Cpath d='M0 2Q80 22 160 2' fill='none' stroke='%235C4529' stroke-width='1'/%3E%3C/svg%3E") repeat-x 0 0/160px 34px;
 }
 .luci i{position:absolute;inset:0;background-repeat:repeat-x;background-size:160px 34px;animation:luci 3.2s ease-in-out infinite}
 .luci i:nth-child(1){background-image:radial-gradient(circle at 20px 10px, #fff 0 .8px, #FF3B4E 1.4px 2.6px, rgba(255,59,78,.4) 3.6px, transparent 12px)}
@@ -853,11 +848,11 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
   var now;
   try { now = new Date().toLocaleString("sv-SE", {timeZone:"Europe/Rome"}).replace(" ", "T").slice(0,16); }
   catch(e){ now = new Date().toISOString().slice(0,16); }
-  /* Natale: html.natale dal 25 novembre alle 06:00 del 7 gennaio, ogni anno. ?natale=1 lo forza, ?natale=0 lo spegne. */
+  /* Natale: html.natale dal 25 novembre alle 06:00 del 27 dicembre, ogni anno (Pier, 14/12/2026). ?natale=1 lo forza, ?natale=0 lo spegne. */
   var md = now.slice(5), q = location.search;
   // la barra WhatsApp in basso parte nascosta: lo script la fa comparire quando i pulsanti dell'hero escono dallo schermo
   if("IntersectionObserver" in window) h.classList.add("sticky-off");
-  if(/[?&]natale=1\b/.test(q) || (!/[?&]natale=0\b/.test(q) && (md >= "11-25" || md < "01-07T06:00"))) h.classList.add("natale");
+  if(/[?&]natale=1\b/.test(q) || (!/[?&]natale=0\b/.test(q) && (md >= "11-25" && md < "12-27T06:00"))) h.classList.add("natale");
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d.evento || "")) return;
   if(!d.eventoFine){ var x = new Date(d.evento + "T12:00:00"); x.setDate(x.getDate() + 1); d.eventoFine = x.getFullYear()+"-"+p(x.getMonth()+1)+"-"+p(x.getDate())+"T06:00"; }
   if(now < d.eventoFine){ h.classList.add("evento"); if(d.eventoTema){ h.classList.add("tema-" + d.eventoTema); } }
