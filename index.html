@@ -1587,6 +1587,8 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(p){ if(p && p.eventi && p.eventi.length) b.hidden = false; })
       .catch(function(){});
+    // chi lascia la home aperta oltre le 06:00 del 1° gennaio non deve più vederlo
+    var spegni = setInterval(function(){ if(romeNow() >= anno + "-01-01T06:00"){ b.hidden = true; clearInterval(spegni); } }, 60000);
   })();
 
   fetch("programma.json?v=" + Date.now(), {cache:"no-store"})

@@ -442,7 +442,7 @@ body.lb-open{overflow:hidden}
       <p class="conto" id="conto"></p>
     </div>
     <div>
-      <p class="lede">Le feste che seguo, ognuna con età minima, particolarità e prezzi di cena, pista, tavoli e camere. Scegli la tua e ti confermo su WhatsApp.</p>
+      <p class="lede">Le feste che seguo, con particolarità, età minima e prezzi di cena, pista, tavoli e camere. Scegli la tua e ti confermo su WhatsApp.</p>
       <div class="actions">
         <a class="btn btn-primary" href="#feste">Vedi le feste</a>
         <a class="btn btn-ghost btn-pdf" href="capodanno-2027.pdf" download="Capodanno-2027-Lista-Pier.pdf" id="scaricapdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scarica il PDF</a>
@@ -450,7 +450,7 @@ body.lb-open{overflow:hidden}
         <a class="btn btn-ghost" href="../" id="vaiweekend">Lista del weekend</a>
       </div>
     </div>
-    <p class="prepagato"><strong>Tutto prepagato</strong><span>Ogni festa si paga prima, con un bonifico: all'ingresso non si paga. A chi farlo te lo scrivo in chat quando ti confermo il posto, insieme alle condizioni di disdetta e rimborso.</span></p>
+    <p class="prepagato"><strong>Tutto prepagato</strong><span>Ogni festa si paga prima, con un bonifico: all'ingresso non si paga, a parte la tassa di soggiorno degli hotel dove è indicata. A chi farlo te lo scrivo in chat quando ti confermo il posto, insieme alle condizioni di disdetta e rimborso.</span></p>
   </div>
 </header>
 
@@ -517,7 +517,7 @@ body.lb-open{overflow:hidden}
       <form id="form" novalidate>
         <div class="form-grid">
           <div class="field"><label for="nome">Nome e cognome</label><input id="nome" type="text" placeholder="Marco Rossi" autocomplete="name"></div>
-          <div class="field"><label for="persone">Quante persone</label><input id="persone" type="number" inputmode="numeric" min="1" max="80" value="4"></div>
+          <div class="field"><label for="persone">Quante persone</label><input id="persone" type="number" inputmode="numeric" min="1" max="80" placeholder="4"></div>
           <div class="field"><label for="locale">Locale</label><select id="locale"><option value="">Non ho deciso, consigliami tu</option></select></div>
           <div class="field"><label for="formula">Formula</label><select id="formula"><option value="">Da decidere</option></select></div>
           <div class="field full"><label for="note">Note (facoltativo)</label><textarea id="note" placeholder="Siamo 6 ragazzi e 4 ragazze, vorremmo un tavolo vicino alla pista…"></textarea></div>
@@ -644,13 +644,13 @@ body.lb-open{overflow:hidden}
     if(now >= FINE){ el.textContent = ""; passato(); return false; }
     if(diff <= 0){ el.innerHTML = "È passata la mezzanotte: buon <b>" + ANNO + "</b>."; return false; }
     var s = Math.floor(diff / 1000), g = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-    var parti = [];
-    if(g) parti.push(unita(g, "giorno", "giorni"));
-    if(g || h) parti.push(unita(h, "ora", "ore"));
-    parti.push(unita(m, "minuto", "minuti"));
-    if(!reduce) parti.push(unita(s % 60, "secondo", "secondi"));
-    var ultima = parti.pop();
-    el.innerHTML = (g === 1 ? "Manca " : "Mancano ") + (parti.length ? parti.join(", ") + " e " : "") + ultima + " a mezzanotte.";
+    var parti = [], nums = [];
+    function metti(n, uno, tanti){ if(n){ parti.push(unita(n, uno, tanti)); nums.push(n); } }
+    metti(g, "giorno", "giorni"); metti(h, "ora", "ore"); metti(m, "minuto", "minuti");
+    if(!reduce) metti(s % 60, "secondo", "secondi");
+    if(!parti.length){ el.innerHTML = reduce ? "Manca meno di un minuto a mezzanotte." : "Ci siamo: mezzanotte."; return true; }
+    var uno = parti.length === 1 && nums[0] === 1, ultima = parti.pop();
+    el.innerHTML = (uno ? "Manca " : "Mancano ") + (parti.length ? parti.join(", ") + " e " : "") + ultima + " a mezzanotte.";
     return true;
   }
   conto();
@@ -922,7 +922,15 @@ body.lb-open{overflow:hidden}
     segnaScelta();
   }
   function prenota(id, fi){
-    if(PER_ID[id]){ $("locale").value = id; riempiFormule(); if(fi != null && fi !== "") $("formula").value = String(fi); }
+    if(PER_ID[id]){
+      $("locale").value = id; riempiFormule();
+      if(fi != null && fi !== ""){
+        $("formula").value = String(fi);
+        // tavoli con un minimo di persone (Opus): il numero parte dal minimo, se non ne hai già scritto uno più alto
+        var f = PER_ID[id].formule[fi], n = parseInt($("persone").value, 10);
+        if(f && f.persone && /minimo/.test(f.prezzoNota || "") && !(n >= f.persone)) $("persone").value = f.persone;
+      }
+    }
     update();
     $("prenota").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
   }
@@ -1041,6 +1049,8 @@ body.lb-open{overflow:hidden}
     lbSet = set; lbI = i; lbPrima = document.activeElement;
     $("lb").classList.toggle("foto", !!foto);
     $("lb").classList.toggle("pianta", foto === "pianta");
+    var cosa = foto === "pianta" ? ["Piantina dei tavoli", "Chiudi la piantina"] : foto ? ["Foto", "Chiudi le foto"] : ["Locandina", "Chiudi la locandina"];
+    $("lb").setAttribute("aria-label", cosa[0]); $("lbclose").setAttribute("aria-label", cosa[1]);
     mostraLb();
     var lb = $("lb"); lb.scrollTop = lb.scrollLeft = 0;
     if(!lb.open){ if(lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); }
@@ -1076,6 +1086,8 @@ body.lb-open{overflow:hidden}
   $("lb").addEventListener("touchstart", function(ev){ lbX = ev.touches[0].clientX; }, {passive:true});
   $("lb").addEventListener("touchend", function(ev){
     if(lbX == null) return;
+    // nella piantina il dito serve a scorrere il foglio, non a cambiarlo (restano frecce e tastiera)
+    if($("lb").classList.contains("pianta")){ lbX = null; return; }
     var dx = ev.changedTouches[0].clientX - lbX; lbX = null;
     if(Math.abs(dx) > 45) giraLb(dx < 0 ? 1 : -1);
   }, {passive:true});
