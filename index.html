@@ -164,6 +164,9 @@ h1.title em{font-style:italic;color:var(--neon-soft)}
 .btn-ghost{border-color:var(--line);color:var(--cream);background:rgba(255,255,255,.02)}
 @media (hover:hover) and (pointer:fine){.btn-ghost:hover{border-color:var(--neon);color:#fff;transform:translateY(-2px)}}
 .btn-small{padding:9px 16px;font-size:12px}
+/* pulsante del bonus buddy nell'hero: porta alla pagina dell'invito (repo pier21q/bonus-buddy) */
+.btn-bonus{padding-left:10px}
+.btn-bonus b{background:var(--amber);color:#12000A;border-radius:100px;padding:5px 9px;letter-spacing:.02em;font-size:12px;line-height:1}
 /* al tocco i pulsanti si schiacciano un poco */
 .btn:active,.pick:active,.lst-x:active,.lst-open:active,.clip:active,.lb button:active{transform:scale(.97)}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.clip:focus-visible{
@@ -882,6 +885,7 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
         <a class="btn btn-primary ev-hide" href="#weekend">Questo weekend</a>
         <a class="btn btn-ghost ev-only" href="#weekend">Questo weekend</a>
         <a class="btn btn-ghost" href="#prenota">Prenota</a>
+        <a class="btn btn-ghost btn-bonus" href="https://pier21q.github.io/bonus-buddy/" target="_blank" rel="noopener"><b>50 €</b>Bonus buddy</a>
         <!-- Capodanno: resta nascosto finché capodanno/ non è online con almeno una festa, e dopo le 06:00 del 1° gennaio (vedi lo script). -->
         <a class="btn btn-capo" id="capobtn" href="capodanno/" data-notte="2026-12-31" hidden><span class="capo-luce" aria-hidden="true"></span><span class="capo-txt">Capodanno</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></a>
       </div>
