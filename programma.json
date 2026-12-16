@@ -1,31 +1,34 @@
 {
-  "aggiornato": "2026-12-09",
+  "aggiornato": "2026-12-16",
   "serate": [
-    {"data": "2026-12-10", "locale": "Room 26", "titolo": "Milkshake", "info": "Hip-hop, R&B, dancehall · dalle 23"},
-    {"data": "2026-12-10", "locale": "Gus", "titolo": "Backroom", "info": "Afrohouse, house, urban, baile funk, reggaeton, hip-hop · cena dalle 20:30, club dalle 23:30"},
-    {"data": "2026-12-11", "locale": "Opus Club", "titolo": "Tussy Show", "info": "Elettronica latina"},
-    {"data": "2026-12-11", "locale": "Room 26", "titolo": "Drip", "info": "Hip-hop, R&B, reggaeton, afrobeats, trap · dalle 22"},
-    {"data": "2026-12-11", "locale": "Teatro Centrale", "titolo": "18eSto! x Te Quiero · University Night", "info": "Dalle 23:30"},
-    {"data": "2026-12-11", "locale": "Art Café", "titolo": "Serata del venerdì", "info": "Dalle 23:30"},
-    {"data": "2026-12-11", "locale": "Villa Sublime", "titolo": "La Casita", "info": "Reggaeton, urban"},
-    {"data": "2026-12-11", "locale": "Gus", "titolo": "Post Uni", "info": "Latin house, reggaeton · cena dalle 20:30, club dalle 23:30"},
-    {"data": "2026-12-12", "locale": "Opus Club", "titolo": "Saturday Night", "info": "Afrohouse, reggaeton · 20+ donne, 22+ uomini"},
-    {"data": "2026-12-12", "locale": "Room 26", "titolo": "Special guest Viviana Casanova", "info": "Dalle 22"},
-    {"data": "2026-12-12", "locale": "Teatro Centrale", "titolo": "Don't Tell Mama", "info": "Dalle 23:30"},
-    {"data": "2026-12-12", "locale": "Art Café", "titolo": "Serata del sabato", "info": "Dalle 23:30"},
-    {"data": "2026-12-12", "locale": "Villa Sublime", "titolo": "Ritmo", "info": "Reggaeton · dalle 21 cena spettacolo Sabato Italiano, poi club"},
-    {"data": "2026-12-12", "locale": "Gus", "titolo": "The Box", "info": "Urban, pop, reggaeton, latin house, hits · cena dalle 20:30, club dalle 23:30"},
-    {"data": "2026-12-13", "locale": "Room 26", "titolo": "Báilame", "info": "Reggaeton, latin, urban · dalle 23"},
-    {"data": "2026-12-13", "locale": "Teatro Centrale", "titolo": "BeKind w/ Thera P · Back to Sunday Night", "info": "Dalle 23:30"},
-    {"data": "2026-12-13", "locale": "Gus", "titolo": "GSunday", "info": "Urban, baile funk, hip-hop, reggaeton, hits · cena dalle 20:30, club dalle 23:30"}
+    {"data": "2026-12-17", "locale": "Opus Club", "titolo": "Merry Christmas Post Office", "info": "Live Mike Event Show · DJ set Domenico Laddaga"},
+    {"data": "2026-12-17", "locale": "Room 26", "titolo": "Milkshake", "info": "Hip-hop, R&B, dancehall · dalle 23"},
+    {"data": "2026-12-17", "locale": "Teatro Centrale", "titolo": "Spotted + Vibez", "info": "Dalle 23:30"},
+    {"data": "2026-12-17", "locale": "Gus", "titolo": "Backroom", "info": "Afrohouse, house, urban, baile funk, reggaeton, hip-hop · cena dalle 20:30, club dalle 23:30"},
+    {"data": "2026-12-18", "locale": "Opus Club", "titolo": "Mamacita", "info": "20+ donne, 22+ uomini"},
+    {"data": "2026-12-18", "locale": "Room 26", "titolo": "Drip", "info": "Hip-hop, R&B, reggaeton, afrobeats, trap · dalle 22"},
+    {"data": "2026-12-18", "locale": "Teatro Centrale", "titolo": "18eSto! University Christmas Night", "info": "Dalle 23:30"},
+    {"data": "2026-12-18", "locale": "Art Café", "titolo": "Serata del venerdì", "info": ""},
+    {"data": "2026-12-18", "locale": "Villa Sublime", "titolo": "La Casita", "info": "Reggaeton, urban"},
+    {"data": "2026-12-18", "locale": "Gus", "titolo": "Karaoke & Guantanamera", "info": "Karaoke dalle 21:30, poi DJ set latin house e reggaeton · club dalle 23:30"},
+    {"data": "2026-12-19", "locale": "Opus Club", "titolo": "Saturday Night", "info": "Afrohouse, reggaeton · 20+ donne, 22+ uomini"},
+    {"data": "2026-12-19", "locale": "Room 26", "titolo": "100% Room26", "info": "Tech house · dalle 22"},
+    {"data": "2026-12-19", "locale": "Teatro Centrale", "titolo": "Don't Tell Mama", "info": "Dalle 23:30"},
+    {"data": "2026-12-19", "locale": "Art Café", "titolo": "Serata del sabato", "info": ""},
+    {"data": "2026-12-19", "locale": "Villa Sublime", "titolo": "Ritmo", "info": "Reggaeton · dalle 21 cena spettacolo Sabato Italiano, poi club"},
+    {"data": "2026-12-19", "locale": "Gus", "titolo": "The Box", "info": "Urban, pop, reggaeton, latin house, hits · cena dalle 20:30, club dalle 23:30"},
+    {"data": "2026-12-20", "locale": "Room 26", "titolo": "Báilame", "info": "Reggaeton, latin, urban · dalle 23"},
+    {"data": "2026-12-20", "locale": "Teatro Centrale", "titolo": "BeKind x Baile De Rua · Back to Sunday Night", "info": "Dalle 23:30"},
+    {"data": "2026-12-20", "locale": "Gus", "titolo": "GSunday", "info": "Urban, baile funk, hip-hop, reggaeton, hits · cena dalle 20:30, club dalle 23:30"}
   ],
   "inArrivo": [
-    {"data": "2026-12-17", "locale": "Gus", "titolo": "Gus · Magic Mike Revolution", "info": "Backroom · dinner show dalle 21"},
-    {"data": "2026-12-18", "locale": "Teatro Centrale", "titolo": "Teatro Centrale · 18eSto! University Christmas Night", "info": "Dalle 23:30"},
-    {"data": "2026-12-31", "locale": "Opus Club", "titolo": "Opus Club · Capodanno con Bresh", "info": "NYE 2027"}
+    {"data": "2026-12-25", "locale": "Room 26", "titolo": "Room 26 · Milkshake Christmas Edition", "info": "Dalle 22"},
+    {"data": "2026-12-31", "locale": "Opus Club", "titolo": "Opus Club · Capodanno con Bresh", "info": "NYE 2027"},
+    {"data": "2026-12-31", "locale": "Room 26", "titolo": "Room 26 · Trilogy NYE 2027", "info": "Tre sale, tre format: Shout, Drip, Báilame"}
   ],
   "locali": {
     "Opus Club": [
+      {"stato": "open", "etichetta": "Aperto gio, ven e sab", "fino": "2026-12-20T06:00"},
       {"stato": "open", "etichetta": "Aperto ven e sab"}
     ],
     "Art Café": [
@@ -35,7 +38,7 @@
       {"stato": "open", "etichetta": "Aperto da giovedì a domenica"}
     ],
     "Teatro Centrale": [
-      {"stato": "open", "etichetta": "Aperto ven, sab e dom"}
+      {"stato": "open", "etichetta": "Aperto da giovedì a domenica"}
     ],
     "Villa Sublime": [
       {"stato": "open", "etichetta": "Aperto ven e sab"}
