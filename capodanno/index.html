@@ -445,7 +445,10 @@ body.lb-open{overflow:hidden}
       <p class="lede">Le feste che seguo, con particolarità, età minima e prezzi di cena, pista, tavoli e camere. Scegli la tua e ti confermo su WhatsApp.</p>
       <div class="actions">
         <a class="btn btn-primary" href="#feste">Vedi le feste</a>
-        <a class="btn btn-ghost btn-pdf" href="capodanno-2027.pdf" download="Capodanno-2027-Lista-Pier.pdf" id="scaricapdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scarica il PDF</a>
+        <!-- Due pulsanti (Pier, 16/12/2026): "Apri il PDF" senza download, perché i browser dentro WhatsApp e Instagram ignorano
+             l'attributo download e non facevano niente; "Scarica" con download, per salvarlo nei documenti del telefono. -->
+        <a class="btn btn-ghost btn-pdf" href="capodanno-2027.pdf" id="scaricapdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Apri il PDF</a>
+        <a class="btn btn-ghost btn-pdf" href="capodanno-2027.pdf" download="Capodanno-2027-Lista-Pier.pdf" id="scaricafile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scarica</a>
         <a class="btn btn-ghost" href="#prenota" id="consiglia">Consigliami tu</a>
         <a class="btn btn-ghost" href="../" id="vaiweekend">Lista del weekend</a>
       </div>
@@ -891,7 +894,8 @@ body.lb-open{overflow:hidden}
     // niente numero delle feste (Pier, 05/12/2026): ne arrivano altre
     $("quante").innerHTML = !tot ? "" :
       '<a href="' + share + '" target="_blank" rel="noopener" id="sharelista">Manda la lista</a>' +
-      '<a href="' + $("scaricapdf").getAttribute("href") + '" download="' + $("scaricapdf").getAttribute("download") + '" id="pdflista">Scarica il PDF</a>';
+      '<a href="' + $("scaricapdf").getAttribute("href") + '" id="pdflista">Apri il PDF</a>' +
+      '<a href="' + $("scaricafile").getAttribute("href") + '" download="' + $("scaricafile").getAttribute("download") + '" id="filelista">Scarica</a>';
   }
 
   /* ---- modulo ---- */
@@ -1099,7 +1103,7 @@ body.lb-open{overflow:hidden}
   $("form").addEventListener("submit", function(ev){ ev.preventDefault(); });
   $("consiglia").addEventListener("click", function(){ $("locale").value = ""; riempiFormule(); update(); });
   // Il PDF riassuntivo si crea con .claude/pdf-capodanno.py; si contano i download dai due pulsanti.
-  document.addEventListener("click", function(ev){ var a = ev.target.closest && ev.target.closest("#scaricapdf, #pdflista"); if(a) track("capodanno-pdf-" + a.id); });
+  document.addEventListener("click", function(ev){ var a = ev.target.closest && ev.target.closest("#scaricapdf, #pdflista, #scaricafile, #filelista"); if(a) track("capodanno-pdf-" + a.id); });
   [$("send"), $("stickysend"), $("footerwa"), $("avvisami"), $("errwa")].forEach(function(a){
     a.addEventListener("click", function(){ track("capodanno-whatsapp-" + a.id + "-" + ($("locale").value || "nessun-locale")); });
   });
