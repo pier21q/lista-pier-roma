@@ -153,7 +153,7 @@ h1 .anno{
 .arrivo{flex-basis:100%;margin:2px 0 0;font-size:15.5px;color:var(--gold)}
 .arrivo span{color:var(--muted)}
 
-/* che posto cerchi: discoteche, ville, hotel, altre location (Pier, 07/12/2026) */
+/* che posto cerchi: discoteche, ville & simili, hotel, altri locali, parco divertimenti (Pier, 07/12 e 16/12/2026) */
 .posti{margin-top:26px}
 .posti h3{margin:0 0 12px;font:600 13px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .posti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -579,7 +579,7 @@ body.lb-open{overflow:hidden}
         "id": "opus-club",              unico, minuscolo con trattini: è anche il link diretto (…/capodanno/#opus-club)
         "locale": "Opus Club",          obbligatorio
         "zona": "Flaminio",             obbligatorio
-        "categoria": "discoteca" | "villa" | "hotel" | "altro",   il tipo di posto, per la sezione "Che posto cerchi?" (senza = "altro")
+        "categoria": "discoteca" | "villa" | "hotel" | "altro" | "parco",   il tipo di posto, per la sezione "Che posto cerchi?" (senza = "altro")
         "titolo": "…",                  nome della festa, se una fonte ufficiale lo dà
         "eta": "20+ donne, 22+ uomini", vuoto = "Chiedimi in chat"
         "indirizzo": "Via …, 10",       facoltativo: esce nella riga "Dove"
@@ -671,9 +671,11 @@ body.lb-open{overflow:hidden}
   var STATI = {disponibile:"Disponibile", ultimi:"Ultimi posti", soldout:"Sold out"};
   var EVENTI = [], PER_ID = {};
   var filtro = {tipo:"", cat:"", zona:"", ord:"", posti:false};
-  // Tipi di posto (Pier, 07/12/2026): [valore di "categoria", nome del filtro, riga sotto, nome nella scheda]
-  var CATEGORIE = [["discoteca","Discoteche","Club e pista fino all'alba","Discoteca"], ["villa","Ville","Ville e tenute","Villa"],
-                   ["hotel","Hotel","Cenone e camera per la notte","Hotel"], ["altro","Altre location","Castelli, lounge e ristoranti","Altra location"]];
+  // Tipi di posto (Pier, 07/12/2026; nomi e gruppi rifatti il 16/12/2026): [valore di "categoria", nome del filtro, riga sotto, nome nella scheda].
+  // "altro" resta il quarto: è quello delle feste senza categoria.
+  var CATEGORIE = [["discoteca","Discoteche","Club e pista fino all'alba","Discoteca"], ["villa","Ville & simili","Ville, tenute e castelli","Villa"],
+                   ["hotel","Hotel","Cenone e camera per la notte","Hotel"], ["altro","Altri locali","Cena e musica nello stesso posto","Locale"],
+                   ["parco","Parco divertimenti","La festa dentro il parco","Parco divertimenti"]];
   function catDi(e){ for(var i = 0; i < CATEGORIE.length; i++) if(CATEGORIE[i][0] === e.categoria) return CATEGORIE[i]; return CATEGORIE[3]; }
 
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }

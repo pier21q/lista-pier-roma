@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-11",
+  "aggiornato": "2026-12-16",
   "eventi": [
     {
       "id": "room-26",
@@ -541,7 +541,7 @@
               "nome": "Primi piatti",
               "piatti": [
                 "Squisita calamarata di Gragnano con vongole veraci, cozze, mazzancolle e tris di gustosi pomodorini",
-                "Soffici chicche di patate con zucchine romanesche, pesce spada, menta e lime"
+                "Deliziosa millefoglie croccante con pesce spada, menta, zucchine e lime"
               ]
             },
             {
@@ -641,14 +641,14 @@
             {
               "nome": "Primi piatti",
               "piatti": [
-                "Prelibata mezza manica al gustoso ragù di carne",
-                "Soffici chicche con zucca e gorgonzola DOP"
+                "Prelibata mezza manica al gustoso ragù di mare",
+                "Millefoglie croccante con zucca e gorgonzola DOP"
               ]
             },
             {
               "nome": "Secondi piatti",
               "piatti": [
-                "Deliziose polpettine ai funghi sfumate allo Chardonnay",
+                "Delizioso brasato di gran cinta senese con mele al timo",
                 "Tappeto di cicoria ripassata",
                 "Gustosissime patate al forno dorate"
               ]
@@ -692,7 +692,7 @@
       "particolarita": [
         "Un castello con terrazza e piscina a Maccarese, fuori Roma",
         "Fuochi d'artificio a mezzanotte",
-        "Cenone tutto di pesce con spettacolo dal vivo"
+        "Cenone con menu di pesce o di carne e spettacolo dal vivo"
       ],
       "nota": "Prezzi in prevendita. Parcheggio privato per chi prenota la cena; pernottamento su richiesta.",
       "locandina": "media/castello-miramare.jpg",
@@ -715,7 +715,7 @@
         {
           "tipo": "cena",
           "nome": "Cena Platinum",
-          "include": "Dalle 20:30. Cena di gala di pesce con spettacolo dal vivo, vino (1 bottiglia ogni 3), brindisi con champagne, cotechino e lenticchie, buffet di dolci. Tavolo privato tutta la notte",
+          "include": "Dalle 20:30. Cena di gala (menu di pesce o di carne, qui sotto) con spettacolo dal vivo, vino (1 bottiglia ogni 3), brindisi con champagne, cotechino e lenticchie, buffet di dolci. Tavolo privato tutta la notte",
           "prezzo": 180,
           "prezzoNota": "a persona"
         },
@@ -799,9 +799,38 @@
               ]
             }
           ]
+        },
+        {
+          "titolo": "Menu di carne del cenone",
+          "portate": [
+            {
+              "nome": "Antipasto",
+              "piatti": [
+                "Battuta di manzo al coltello, crema di Parmigiano Reggiano 30 mesi, carciofo croccante, tuorlo marinato e olio al tartufo"
+              ]
+            },
+            {
+              "nome": "Primo",
+              "piatti": [
+                "Gnocchi di patate fatti a mano, crema di porcini, fonduta di Castelmagno, speck croccante e polvere di nocciole tostate"
+              ]
+            },
+            {
+              "nome": "Secondo",
+              "piatti": [
+                "Filetto di manzo in crosta di erbe aromatiche, riduzione al vino rosso, salsa al fondo bruno e timo fresco"
+              ]
+            },
+            {
+              "nome": "Contorni",
+              "piatti": [
+                "Patate fondenti al burro chiarificato, carotine glassate al miele, timo fresco e sale Maldon"
+              ]
+            }
+          ]
         }
       ],
-      "categoria": "altro"
+      "categoria": "villa"
     },
     {
       "id": "hotel-mercure",
@@ -1321,66 +1350,90 @@
       "locale": "Lanificio",
       "categoria": "discoteca",
       "zona": "Pietralata",
-      "titolo": "Due sale e open bar per tutta la notte",
+      "titolo": "Tre sale e open bar per tutta la notte",
       "eta": "19+",
       "indirizzo": "Via di Pietralata 159",
       "particolarita": [
-        "Due sale: House e Commerciale nella Sala Lanificio, Urban e Reggaeton nella Sala Tappezzerie",
-        "Open bar di vino e birra compreso in ogni formula, anche per chi entra solo in pista",
+        "Tre sale: House e Commerciale nella Sala Lanificio, Urban e Reggaeton nella Sala Tappezzerie, Hits e Commerciale nella Sala River Loft",
+        "Open bar compreso in ogni formula: vino e birra a cena, vino, birra e long drink dopo cena",
         "Spazio industriale, con i tavoli sui palchi (Primo Palco e Palco Console)"
       ],
       "orari": "Cena dalle 20:30, pista dalle 23:00 o dalle 00:30",
-      "musica": "House e Commerciale (Sala Lanificio), Urban e Reggaeton (Sala Tappezzerie)",
+      "musica": "House e Commerciale (Sala Lanificio), Urban e Reggaeton (Sala Tappezzerie), Hits e Commerciale (Sala River Loft)",
       "dressCode": "Curato ed elegante",
       "nota": "Selezione all'ingresso. I tavoli sono da 10 persone: i gruppi più piccoli vengono messi insieme ad altri.",
       "stato": "disponibile",
       "formule": [
         {
           "tipo": "cena",
-          "nome": "Cena a buffet Early Bird",
-          "include": "Dalle 20:30. Buffet con antipasto, 2 mezzi primi, secondo, contorno e dolci, open bar vino e birra, brindisi di mezzanotte con spumante, cotechino e lenticchie, dopocena in entrambe le sale",
+          "nome": "Cena a buffet, primi 90 posti",
+          "include": "Dalle 20:30. Buffet con antipasto, 2 mezzi primi, secondo, contorno e dolci, open bar vino e birra, brindisi di mezzanotte con spumante, cotechino e lenticchie, dopocena in tutte le sale",
           "prezzo": 59,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "cena",
-          "nome": "Cena a buffet",
-          "include": "Dalle 20:30. Buffet con antipasto, 2 mezzi primi, secondo, contorno e dolci, open bar vino e birra, brindisi di mezzanotte con spumante, cotechino e lenticchie, dopocena in entrambe le sale",
+          "nome": "Cena a buffet, ultimi 90 posti",
+          "include": "Dalle 20:30. Buffet con antipasto, 2 mezzi primi, secondo, contorno e dolci, open bar vino e birra, brindisi di mezzanotte con spumante, cotechino e lenticchie, dopocena in tutte le sale",
           "prezzo": 69,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "tavolo",
           "nome": "Tavolo cena + dopocena, Primo Palco",
-          "include": "Dalle 20:30. Tavolo riservato tutta la notte in zona Primo Palco, cena a buffet (antipasto, 2 mezzi primi, secondo, contorno e dolci), open bar vino e birra, brindisi di mezzanotte con spumante, 60 € a persona di consumazione in alcolici, cotechino e lenticchie, dopocena in entrambe le sale",
+          "include": "Dalle 20:30. Tavolo riservato tutta la notte in zona Primo Palco, cena a buffet (antipasto, 2 mezzi primi, secondo, contorno e dolci), open bar vino e birra, brindisi di mezzanotte con spumante, 60 € a persona di consumazione, cotechino e lenticchie, dopocena in tutte le sale",
           "prezzo": 119,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "tavolo",
           "nome": "Tavolo cena + dopocena, Palco Console",
-          "include": "Dalle 20:30. Tavolo riservato tutta la notte in zona Palco Console, cena a buffet (antipasto, 2 mezzi primi, secondo, contorno e dolci), open bar vino e birra, brindisi di mezzanotte con spumante, 80 € a persona di consumazione in alcolici, cotechino e lenticchie, dopocena in entrambe le sale",
+          "include": "Dalle 20:30. Tavolo riservato tutta la notte in zona Palco Console, cena a buffet (antipasto, 2 mezzi primi, secondo, contorno e dolci), open bar vino e birra, brindisi di mezzanotte con spumante, 80 € a persona di consumazione, cotechino e lenticchie, dopocena in tutte le sale",
           "prezzo": 139,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "tavolo",
           "nome": "Tavolo cena + dopocena, Palco Console Fronte",
-          "include": "Dalle 20:30. Tavolo riservato tutta la notte in zona Palco Console Fronte, cena a buffet (antipasto, 2 mezzi primi, secondo, contorno e dolci), open bar vino e birra, brindisi di mezzanotte con spumante, 100 € a persona di consumazione in alcolici, cotechino e lenticchie, dopocena in entrambe le sale",
+          "include": "Dalle 20:30. Tavolo riservato tutta la notte in zona Palco Console Fronte, cena a buffet (antipasto, 2 mezzi primi, secondo, contorno e dolci), open bar vino e birra, brindisi di mezzanotte con spumante, 100 € a persona di consumazione, cotechino e lenticchie, dopocena in tutte le sale",
           "prezzo": 159,
           "prezzoNota": "a persona"
         },
         {
+          "tipo": "tavolo",
+          "nome": "Tavolo dopocena, Primo Palco",
+          "include": "Dopo cena, solo se i tavoli non sono finiti a cena. Tavolo in zona Primo Palco",
+          "prezzo": 700,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo dopocena, Palco Console",
+          "include": "Dopo cena, solo se i tavoli non sono finiti a cena. Tavolo in zona Palco Console",
+          "prezzo": 900,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo dopocena, Palco Console Fronte",
+          "include": "Dopo cena, solo se i tavoli non sono finiti a cena. Tavolo in zona Palco Console Fronte",
+          "prezzo": 1200,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
+        },
+        {
           "tipo": "serata",
           "nome": "Ingresso dalle 23:00",
-          "include": "Open bar vino e birra, DJ set",
+          "include": "Brindisi di mezzanotte con spumante, open bar vino, birra e long drink, DJ set in tutte le sale",
           "prezzo": 45,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "serata",
           "nome": "Ingresso dalle 00:30",
-          "include": "Open bar vino e birra, DJ set",
+          "include": "Open bar vino, birra e long drink, DJ set in tutte le sale",
           "prezzo": 35,
           "prezzoNota": "a persona"
         }
@@ -1392,46 +1445,80 @@
       "categoria": "hotel",
       "zona": "Gianicolo",
       "titolo": "The Art of Wonder: cenone di gala e DJ set",
-      "eta": "21+",
+      "eta": "Donne 25+, uomini 30+",
       "indirizzo": "Via del Gianicolo 3",
       "particolarita": [
         "Hotel 5 stelle lusso (Villa Agrippina) ai piedi del Gianicolo, con vista su San Pietro, Castel Sant'Angelo e il Tevere",
         "A mezzanotte i fuochi d'artificio sui tetti di Roma",
-        "Cenone di gala con spettacoli dal vivo, poi DJ set fino a tardi"
+        "Cena di gala con spettacoli dal vivo, poi party dopo la mezzanotte"
       ],
-      "orari": "Cena dalle 20:30, disco dalle 23:30",
+      "orari": "Accoglienza dalle 20:00, cena dalle 20:30, party dalle 23:30",
       "musica": "Spettacoli dal vivo durante la cena, poi DJ set",
-      "dressCode": "Abito scuro",
+      "dressCode": "Elegante",
       "nota": "Evento a numero chiuso, solo su prenotazione. Le prenotazioni non si possono annullare né rimborsare, ma si possono cedere a un'altra persona.",
       "stato": "disponibile",
       "formule": [
         {
           "tipo": "cena",
-          "nome": "Gala Dinner Platinum",
-          "include": "Dalle 20:30. Cena servita, tavolo privato riservato tutta la notte, brindisi di mezzanotte con champagne, DJ set tutta la notte",
+          "nome": "Gran Gala Premium",
+          "include": "Dalle 20:30. Cena di gala (il menu è qui sotto), spettacoli, party e tavolo riservato per tutta la notte. Con 30 € in più a persona il brindisi di mezzanotte è con champagne (minimo 6 persone).",
           "prezzo": 249,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "cena",
-          "nome": "Gala Dinner Gold",
-          "include": "Dalle 20:30. Cena servita, tavolo privato riservato fino alle 00:15, brindisi di mezzanotte con spumante, DJ set tutta la notte",
+          "nome": "Gran Gala",
+          "include": "Dalle 20:30. Cena di gala (il menu è qui sotto), spettacoli, party e tavolo riservato fino alle 00:30. Con 30 € in più a persona il brindisi di mezzanotte è con champagne (minimo 6 persone).",
           "prezzo": 219,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "serata",
-          "nome": "Ingresso disco dalle 23:30",
-          "include": "Brindisi di mezzanotte, 1 drink, DJ set tutta la notte",
+          "nome": "Party Experience",
+          "include": "Ingresso dalle 23:30 con un drink",
           "prezzo": 50,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "tavolo",
-          "nome": "Privé disco Gold dalle 23:30",
-          "include": "Tavolo riservato, 4 kit superalcolici, DJ set tutta la notte",
-          "prezzo": 75,
-          "prezzoNota": "a persona, minimo 8 persone"
+          "nome": "Privé Experience",
+          "include": "Dalle 23:30. Tavolo privé riservato con 4 bottiglie di superalcolici e gli ingressi compresi",
+          "prezzo": 600,
+          "prezzoNota": "a tavolo, massimo 8 persone",
+          "persone": 8
+        }
+      ],
+      "menu": [
+        {
+          "titolo": "Menu della cena di gala",
+          "portate": [
+            {
+              "nome": "Il cenone",
+              "piatti": [
+                "Carpaccio di branzino, caviale, lampone fermentato e limone nero",
+                "Risotto, burro acido, zafferano e calamaretti",
+                "Riccioli di pasta alla genovese di tonno e mentuccia",
+                "Guancia di manzo, crema di sedano rapa e tartufo nero pregiato",
+                "Bavarese di cioccolato fermentato alla banana, caramello e pinoli"
+              ]
+            },
+            {
+              "nome": "A mezzanotte",
+              "piatti": [
+                "Cotechino e lenticchie",
+                "Brindisi di mezzanotte"
+              ]
+            },
+            {
+              "nome": "Vini",
+              "piatti": [
+                "1 bottiglia a scelta tra bianco e rosso ogni 4 persone",
+                "Chardonnay, Villa Cordevigo",
+                "Merlot, Il Vigneto Poggio Mandorlo",
+                "Brindisi con Prosecco Extra Dry"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1610,6 +1697,110 @@
           "prezzo": 90,
           "prezzoNota": "a persona"
         }
+      ],
+      "menu": [
+        {
+          "titolo": "Menu della cena servita",
+          "portate": [
+            {
+              "nome": "Entrée",
+              "piatti": [
+                "Battuto di manzo, stracciatella di burrata e tartufo nero"
+              ]
+            },
+            {
+              "nome": "Antipasti",
+              "piatti": [
+                "Pan brioche con mousse di carciofi e caprino con croccante di Pata Negra",
+                "Spiedino di maialino nero dei Nebrodi glassato al kumquat"
+              ]
+            },
+            {
+              "nome": "Primi",
+              "piatti": [
+                "Cannelloni ripieni di brasato di manzo con fonduta di Castelmagno e riduzione di balsamico",
+                "Risotto Acquerello con porcini e granella di nocciola"
+              ]
+            },
+            {
+              "nome": "Secondo",
+              "piatti": [
+                "Guancia di manzo brasata con salsa di melograno arrosto e purea di topinambur"
+              ]
+            },
+            {
+              "nome": "Dolce",
+              "piatti": [
+                "Oro di mezzanotte: financier al pistacchio, cuore di amarena e peperoncino, glassato al pistacchio"
+              ]
+            },
+            {
+              "nome": "A mezzanotte",
+              "piatti": [
+                "Cotechino con lenticchie"
+              ]
+            }
+          ]
+        },
+        {
+          "titolo": "Menu del buffet",
+          "portate": [
+            {
+              "nome": "Antipasti",
+              "piatti": [
+                "Fritti vegetali di stagione",
+                "Alghe fritte",
+                "Insalata di orzo con pomodorini, pesto e mozzarella",
+                "Focaccia ripiena di mortadella",
+                "Gateau di patate fritto",
+                "Frittatine miste"
+              ]
+            },
+            {
+              "nome": "Primi",
+              "piatti": [
+                "Lasagna ai carciofi e provola",
+                "Risotto Acquerello con porcini e granella di nocciola",
+                "Mezze maniche all'amatriciana"
+              ]
+            },
+            {
+              "nome": "Secondi",
+              "piatti": [
+                "Rollè di vitella con salsa ai carciofi",
+                "Spalla di maiale con demi-glace alla birra",
+                "Roast beef di manzo con insalatina di puntarelle e melograno"
+              ]
+            },
+            {
+              "nome": "Contorni",
+              "piatti": [
+                "Patate al forno",
+                "Patatine fritte",
+                "Verdure grigliate",
+                "Verdure ripassate",
+                "Finocchi gratinati"
+              ]
+            },
+            {
+              "nome": "Dolci",
+              "piatti": [
+                "Panettone",
+                "Pandoro",
+                "Crema al mascarpone",
+                "Crema al cioccolato fondente",
+                "Salsa ai frutti rossi",
+                "Torrone"
+              ]
+            },
+            {
+              "nome": "A mezzanotte",
+              "piatti": [
+                "Cotechino con lenticchie"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -1664,6 +1855,51 @@
           "prezzo": 80,
           "prezzoNota": "a persona, minimo 10 persone"
         }
+      ],
+      "menu": [
+        {
+          "titolo": "Menu della cena servita",
+          "portate": [
+            {
+              "nome": "Entrée",
+              "piatti": [
+                "Tartelletta con crema di robiola, asparago selvatico e riduzione di frutti rossi"
+              ]
+            },
+            {
+              "nome": "Antipasti",
+              "piatti": [
+                "Bresaola di picanha marinata, maionese fumé e carciofi sott'olio Agnoni",
+                "Polpettine di bollito con insalatina di puntarelle e maionese alla salsa verde"
+              ]
+            },
+            {
+              "nome": "Primi",
+              "piatti": [
+                "Cannelloni ripieni di brasato di manzo con crema di carciofi e menta",
+                "Risotto Acquerello con porcini e granella di nocciola"
+              ]
+            },
+            {
+              "nome": "Secondo",
+              "piatti": [
+                "Guancia di manzo brasata all'Amarone con schiacciatina di patate al timo"
+              ]
+            },
+            {
+              "nome": "Dolce",
+              "piatti": [
+                "Panettone e pandoro"
+              ]
+            },
+            {
+              "nome": "A mezzanotte",
+              "piatti": [
+                "Cotechino con lenticchie"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -1695,6 +1931,686 @@
           "nome": "Full Access dopo la mezzanotte",
           "include": "1 drink e ingresso nei tre locali (Meloncini, Qvinto e Blume) per tutta la notte, DJ set dopo la mezzanotte",
           "prezzo": 60,
+          "prezzoNota": "a persona"
+        }
+      ],
+      "menu": [
+        {
+          "titolo": "Menu della cena servita",
+          "portate": [
+            {
+              "nome": "Antipasti",
+              "piatti": [
+                "Calamaro gratinato su vellutata di zucca con gamberi e castagne",
+                "Polenta fritta con baccalà alla vicentina e fili di porro croccante",
+                "Tartare di filetto di manzo con caprino e ragù di fragole e zenzero",
+                "Involtino di radicchio, pere e cuore di taleggio"
+              ]
+            },
+            {
+              "nome": "Primi",
+              "piatti": [
+                "Raviolone di cernia con crema di gamberi rosa e bottarga di muggine",
+                "Fettuccine al ragù di ossobuco e zafferano, burrata e chips di carciofi"
+              ]
+            },
+            {
+              "nome": "Intermezzo",
+              "piatti": [
+                "Sorbetto al pompelmo rosso"
+              ]
+            },
+            {
+              "nome": "Secondi",
+              "piatti": [
+                "Filetto di branzino in padella con gamberi e finocchi al profumo di curcuma",
+                "Medaglione di controfiletto di Angus con lardo, purè di patate, funghi porcini e rosmarino"
+              ]
+            },
+            {
+              "nome": "Contorno",
+              "piatti": [
+                "Insalata fresca di finocchi e mela verde"
+              ]
+            },
+            {
+              "nome": "Dolce",
+              "piatti": [
+                "Tortina al cacao con bagna profumata, cremoso al marron glacé e mousse al mascarpone con mirtilli e marroni canditi"
+              ]
+            },
+            {
+              "nome": "A mezzanotte",
+              "piatti": [
+                "Cotechino con lenticchie"
+              ]
+            },
+            {
+              "nome": "Compresi",
+              "piatti": [
+                "Acqua, caffè e prosecco finale"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vinile",
+      "locale": "Vinile",
+      "categoria": "discoteca",
+      "zona": "Ostiense",
+      "titolo": "Les Jeux Sont Faits: cenone, privé e pista",
+      "indirizzo": "Via Giuseppe Libetta 19",
+      "eta": "18+",
+      "orari": "Dalle 20:00 alle 04:00",
+      "particolarita": [
+        "Una festa sola dalle 20:00 alle 4 del mattino, dal cenone alla pista",
+        "Privé accanto alla consolle o sulla pista, con i superalcolici compresi",
+        "Prezzo early bird più basso per il cenone e per le formule cena + privé"
+      ],
+      "locandina": "media/vinile.jpg",
+      "stato": "disponibile",
+      "formule": [
+        {
+          "tipo": "cena",
+          "nome": "Gran Cenone",
+          "include": "Cena (il menu è qui sotto) e tavolo fino alle 00:30. Prezzo early bird: 140 €",
+          "prezzo": 160,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Cena + Privé",
+          "include": "Cena e privé, 1 bottiglia di superalcolico ogni 5 persone. Prezzo early bird: 200 €",
+          "prezzo": 220,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Cena + Privé Consolle",
+          "include": "Cena e privé vicino alla consolle, 1 bottiglia di superalcolico ogni 5 persone. Prezzo early bird: 210 €",
+          "prezzo": 230,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Privé Consolle",
+          "include": "Privé vicino alla consolle, 2 superalcolici",
+          "prezzo": 70,
+          "prezzoNota": "a persona, minimo 10 persone"
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Privé Pista",
+          "include": "Privé sulla pista, 2 superalcolici",
+          "prezzo": 60,
+          "prezzoNota": "a persona, minimo 10 persone"
+        },
+        {
+          "tipo": "serata",
+          "nome": "Pista",
+          "include": "Ingresso in pista con 1 drink",
+          "prezzo": 40,
+          "prezzoNota": "a persona"
+        }
+      ],
+      "menu": [
+        {
+          "titolo": "Menu del cenone",
+          "portate": [
+            {
+              "nome": "Antipasti",
+              "piatti": [
+                "Tartare di salmone affumicato in casa con panna stabilizzata, limone e caviale Asetra",
+                "Carpaccio di picanha ai cardoncelli con maionese al timo serpillo"
+              ]
+            },
+            {
+              "nome": "Primi piatti",
+              "piatti": [
+                "Riso croccante ai pistilli di zafferano, gamberi e salsa alla ricotta affumicata",
+                "Agnolotti di vitello, salsa ristretta al ginepro e tartufo nero pregiato"
+              ]
+            },
+            {
+              "nome": "Secondi piatti",
+              "piatti": [
+                "Spigoletta infornata ai datterini confit all'origano secco e topinambur",
+                "Stracotto di manzo al Chianti Classico Gran Riserva con castagne mantecate al profumo di alloro"
+              ]
+            },
+            {
+              "nome": "Dessert",
+              "piatti": [
+                "Spumone al cacao farcito alla frutta esotica e arance al naturale con croccantino alle mandorle tostate"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kalaya",
+      "locale": "Kalaya",
+      "categoria": "discoteca",
+      "zona": "Appia Nuova",
+      "titolo": "New Year's Eve Indoor Edition: cena, musica dal vivo e DJ set",
+      "indirizzo": "Via Appia Nuova 1220",
+      "eta": "18+",
+      "orari": "Cena dalle 20:30, ingresso dalle 23:00",
+      "musica": "Musica dal vivo durante la cena, poi DJ set",
+      "particolarita": [
+        "La festa è al coperto, nella serra tropicale del Kalaya Bamboo Experience",
+        "Musica dal vivo durante la cena, poi DJ set fino alle prime luci del 2027",
+        "Cotechino e lenticchie a mezzanotte con tutte e due le cene"
+      ],
+      "locandina": "media/kalaya.jpg",
+      "stato": "disponibile",
+      "formule": [
+        {
+          "tipo": "cena",
+          "nome": "Cena di Gala",
+          "include": "Dalle 20:30. Cena di gala (il menu è qui sotto), open bar di vino fino alle 23:30, brindisi di mezzanotte, cotechino e lenticchie",
+          "prezzo": 120,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "cena",
+          "nome": "Cena a buffet",
+          "include": "Dalle 20:30. Cena a buffet, open bar di vino fino alle 23:30, brindisi di mezzanotte, cotechino e lenticchie",
+          "prezzo": 70,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "serata",
+          "nome": "Ingresso dalle 23:00",
+          "include": "Un drink, brindisi di mezzanotte e dolci natalizi",
+          "prezzo": 30,
+          "prezzoNota": "a persona"
+        }
+      ],
+      "menu": [
+        {
+          "titolo": "Menu della cena di gala",
+          "portate": [
+            {
+              "nome": "Antipasti",
+              "piatti": [
+                "Ricottina di bufala con miele e pinoli tostati",
+                "Flan di carciofi, menta e fonduta di pecorino",
+                "Involtino di speck con radicchio stufato e taleggio",
+                "Ovolina di bufala campana",
+                "Culatta di Zibello"
+              ]
+            },
+            {
+              "nome": "Primi",
+              "piatti": [
+                "Cannelloncino di brasato col suo fondo con fonduta di gorgonzola",
+                "Gnocchetti porcini e tartufo"
+              ]
+            },
+            {
+              "nome": "Secondo",
+              "piatti": [
+                "Guancetta di manzo brasato al Chianti con contorno di patate arrosto"
+              ]
+            },
+            {
+              "nome": "Dessert",
+              "piatti": [
+                "Pandoro, panettone e torrone accompagnati da crema al tiramisù"
+              ]
+            },
+            {
+              "nome": "A mezzanotte",
+              "piatti": [
+                "Cotechino di Modena IGP e lenticchie di Castelluccio di Norcia",
+                "Brindisi di mezzanotte"
+              ]
+            },
+            {
+              "nome": "Bevande",
+              "piatti": [
+                "Open bar di vino fino alle 23:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "villa-brasini",
+      "locale": "Villa Brasini",
+      "categoria": "villa",
+      "zona": "Ponte Milvio",
+      "titolo": "Capodanno a Palazzo: cena a buffet, discoteca e open bar",
+      "eta": "18+",
+      "orari": "Cena dalle 20:30, discoteca dalle 22:45",
+      "particolarita": [
+        "Villa storica a Ponte Milvio: la festa è nella Sala dei Levrieri, nella Sala delle Colonne, nella Sala delle Carrozze e nel dehors",
+        "Open bar e guardaroba compresi in tutte e due le formule",
+        "Evento privato: si entra solo con il nome in lista"
+      ],
+      "nota": "Posti limitati: le prenotazioni possono chiudere prima, quando la villa è piena.",
+      "locandina": "media/villa-brasini.jpg",
+      "stato": "disponibile",
+      "foto": [
+        {
+          "src": "media/foto/villa-brasini-1.jpg",
+          "alt": "Il salone con il soffitto affrescato e i lampadari"
+        },
+        {
+          "src": "media/foto/villa-brasini-2.jpg",
+          "alt": "Il cortile con le statue e i divani"
+        },
+        {
+          "src": "media/foto/villa-brasini-3.jpg",
+          "alt": "La sala con le colonne"
+        },
+        {
+          "src": "media/foto/villa-brasini-4.jpg",
+          "alt": "Il viale d'ingresso con il tappeto rosso"
+        }
+      ],
+      "formule": [
+        {
+          "tipo": "cena",
+          "nome": "Formula Dinner",
+          "include": "Ingresso alle 20:30. Aperitivo di benvenuto, cena a buffet (il menu è qui sotto), brindisi di mezzanotte, discoteca, open bar e guardaroba",
+          "prezzo": 130,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "serata",
+          "nome": "Formula Disco",
+          "include": "Ingresso alle 22:45. Brindisi di mezzanotte, discoteca, open bar e guardaroba",
+          "prezzo": 80,
+          "prezzoNota": "a persona"
+        }
+      ],
+      "menu": [
+        {
+          "titolo": "Menu della cena a buffet",
+          "portate": [
+            {
+              "nome": "Entrée",
+              "piatti": [
+                "Mini bignè con mousse di mortadella e pistacchio",
+                "Involtini di verdure in salsa agrodolce",
+                "Cialda al formaggio con uova di Tobiko"
+              ]
+            },
+            {
+              "nome": "Antipasto",
+              "piatti": [
+                "Cous cous con pollo e verdure",
+                "Riso Venere con gamberi e pomodorini semi-dry",
+                "Polpettine al tartufo",
+                "Maritozzetti salati con salmone e alga wakame",
+                "Quiche al radicchio, gorgonzola e salsa teriyaki",
+                "Cestino di panzerottini, frittelline e supplì",
+                "Cubotti di focaccia con speck e mousse alle erbe",
+                "Bao con pulled pork e cavolo viola marinato",
+                "Panelle croccanti con maionese al lime",
+                "Ciliegine di mozzarella di bufala con pomodorini confit"
+              ]
+            },
+            {
+              "nome": "Primo",
+              "piatti": [
+                "Mezzi paccheri al ragù di polpo",
+                "Risotto al gin e funghi porcini"
+              ]
+            },
+            {
+              "nome": "Secondo",
+              "piatti": [
+                "Arista al vino con frutta secca",
+                "Carpaccio di bufalo in salsa tonnata",
+                "Gambero in tempura su passatina di ceci"
+              ]
+            },
+            {
+              "nome": "Dolci",
+              "piatti": [
+                "Dolci natalizi"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hotel-hilton",
+      "locale": "Hotel Hilton",
+      "categoria": "hotel",
+      "zona": "EUR (La Lama)",
+      "titolo": "Gran Cenone di gala con vini in abbinamento",
+      "eta": "18+",
+      "orari": "Ingresso dopocena dalle 22:30 o dopo la mezzanotte",
+      "particolarita": [
+        "L'Hilton Rome Eur La Lama, in un edificio disegnato da Massimiliano Fuksas",
+        "Gran Cenone con un vino scelto dal sommelier per ogni portata",
+        "Chi arriva alle 22:30 ha il buffet natalizio e il brindisi di mezzanotte"
+      ],
+      "locandina": "media/hotel-hilton.jpg",
+      "stato": "disponibile",
+      "formule": [
+        {
+          "tipo": "cena",
+          "nome": "Gran Cenone, Cena di Gala",
+          "include": "Percorso di cena con un vino in abbinamento a ogni portata (il menu è qui sotto), acqua e caffè",
+          "prezzo": 190,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "serata",
+          "nome": "Ingresso dalle 22:30",
+          "include": "Un drink, brindisi di mezzanotte e buffet natalizio",
+          "prezzo": 40,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "serata",
+          "nome": "Ingresso dopo la mezzanotte",
+          "include": "Un drink",
+          "prezzo": 30,
+          "prezzoNota": "a persona"
+        }
+      ],
+      "menu": [
+        {
+          "titolo": "Menu del Gran Cenone",
+          "portate": [
+            {
+              "nome": "Benvenuto",
+              "piatti": [
+                "Bollicine e aperitivo dello chef"
+              ]
+            },
+            {
+              "nome": "Antipasto",
+              "piatti": [
+                "Rosa di capasanta, rapa e caviale"
+              ]
+            },
+            {
+              "nome": "Primi",
+              "piatti": [
+                "Gnocchetto alla genovese di tonno e pecorino affumicato",
+                "Minestra di tubetti, ceci, baccalà e bottarga"
+              ]
+            },
+            {
+              "nome": "Secondi",
+              "piatti": [
+                "Capasanta arrostita in zuppetta di cozze e cannellini della Tuscia",
+                "Bavetta alla brace e cardoncello al miso"
+              ]
+            },
+            {
+              "nome": "Dolce",
+              "piatti": [
+                "Babà affumicato e spuma di panettone",
+                "Coccole finali natalizie"
+              ]
+            },
+            {
+              "nome": "Bevande",
+              "piatti": [
+                "Vino in abbinamento scelto dal sommelier",
+                "Acqua e caffè"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gus",
+      "locale": "Gus",
+      "categoria": "altro",
+      "zona": "Prati",
+      "titolo": "Dinner & Club: cenone e poi club",
+      "indirizzo": "Via dei Cosmati 3",
+      "eta": "18+",
+      "orari": "Cenone, poi pista dopo la mezzanotte",
+      "particolarita": [
+        "Cenone con menu di terra o di mare, a scelta",
+        "Dopo cena il locale diventa club",
+        "Tavoli privé per gruppi fino a 10/12 persone"
+      ],
+      "locandina": "media/gus.jpg",
+      "stato": "disponibile",
+      "formule": [
+        {
+          "tipo": "cena",
+          "nome": "Cenone di Capodanno",
+          "include": "Menu a scelta tra terra e mare (li trovi qui sotto), 1 bottiglia di vino ogni 4 persone, acqua, pane e servizio",
+          "prezzo": 100,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo privé",
+          "include": "Dopocena. Il prezzo va da 600 € a 1.000 € secondo la posizione e alcune posizioni potrebbero andare all'asta. Tavoli misti",
+          "prezzo": 600,
+          "prezzoNota": "a tavolo, massimo 10/12 persone",
+          "persone": 10,
+          "prezzoDa": true
+        },
+        {
+          "tipo": "serata",
+          "nome": "Ingresso in pista",
+          "include": "Dopo la mezzanotte",
+          "prezzo": 40,
+          "prezzoNota": "a persona"
+        }
+      ],
+      "menu": [
+        {
+          "titolo": "Menu di terra",
+          "portate": [
+            {
+              "nome": "Antipasti",
+              "piatti": [
+                "Polpettine di bollito con salsa verde",
+                "Carciofo alla romana ripieno di ricotta pepata"
+              ]
+            },
+            {
+              "nome": "Primo",
+              "piatti": [
+                "Lasagna boscaiola con funghi, salsiccia e Provolone del Monaco"
+              ]
+            },
+            {
+              "nome": "Secondo",
+              "piatti": [
+                "Brasato al vino rosso su letto di purè con verdure croccanti"
+              ]
+            },
+            {
+              "nome": "Dolce",
+              "piatti": [
+                "Pandoro con zabaione e cioccolato"
+              ]
+            },
+            {
+              "nome": "Bevande",
+              "piatti": [
+                "1 bottiglia di vino ogni 4 persone",
+                "Acqua, pane e servizio"
+              ]
+            }
+          ]
+        },
+        {
+          "titolo": "Menu di mare",
+          "portate": [
+            {
+              "nome": "Antipasti",
+              "piatti": [
+                "Frittelle di pesce ghiaccio con salsa fresca allo yogurt",
+                "Insalatina di mare con carciofi e note agrumate di pompelmo"
+              ]
+            },
+            {
+              "nome": "Primo",
+              "piatti": [
+                "Calamarata fresca con gamberi, pomodorini e basilico fresco"
+              ]
+            },
+            {
+              "nome": "Secondo",
+              "piatti": [
+                "Calamaro ripieno alla mediterranea con verdure croccanti"
+              ]
+            },
+            {
+              "nome": "Dolce",
+              "piatti": [
+                "Pandoro con crema al limone"
+              ]
+            },
+            {
+              "nome": "Bevande",
+              "piatti": [
+                "1 bottiglia di vino ogni 4 persone",
+                "Acqua, pane e servizio"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vista",
+      "locale": "Vista Club",
+      "categoria": "altro",
+      "zona": "Castel Gandolfo",
+      "titolo": "Gran Cenone sul lago, tutto incluso, e DJ set fino al mattino",
+      "indirizzo": "Via Spiaggia del Lago 2, Castel Gandolfo",
+      "eta": "18+",
+      "musica": "A cena pianobar e karaoke, cantante e percussioni o cantante e pianobar (secondo la sala), poi DJ set",
+      "particolarita": [
+        "Sul lago di Castel Gandolfo",
+        "Tre sale con musica diversa a cena: pianobar e karaoke nel Roof, cantante e percussioni nella Sala Vista, cantante e pianobar nella Sala Gala",
+        "Tutto incluso: acqua, vino, bevande, caffè, distillati e amari, poi DJ set fino al mattino"
+      ],
+      "locandina": "media/vista.jpg",
+      "stato": "disponibile",
+      "formule": [
+        {
+          "tipo": "cena",
+          "nome": "Cenone in Sala Roof",
+          "include": "Pianobar e karaoke. Cenone di gala (il menu è qui sotto), acqua, vino, bevande, caffè, distillati e amari; a mezzanotte brindisi con spumante, cotechino e lenticchie; DJ set",
+          "prezzo": 100,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "cena",
+          "nome": "Cenone in Sala Vista",
+          "include": "Cantante e percussioni. Cenone di gala (il menu è qui sotto), acqua, vino, bevande, caffè, distillati e amari; a mezzanotte brindisi con spumante, cotechino e lenticchie; DJ set",
+          "prezzo": 110,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "cena",
+          "nome": "Cenone in Sala Gala",
+          "include": "Cantante e pianobar. Cenone di gala (il menu è qui sotto), acqua, vino, bevande, caffè, distillati e amari; a mezzanotte brindisi con spumante, cotechino e lenticchie; DJ set",
+          "prezzo": 120,
+          "prezzoNota": "a persona"
+        }
+      ],
+      "menu": [
+        {
+          "titolo": "Menu di Capodanno",
+          "portate": [
+            {
+              "nome": "Antipasto misto mare",
+              "piatti": [
+                "Polpo e patate",
+                "Insalata di mare",
+                "Baccalà in olio cottura su hummus di ceci al lime e curcuma con cipolla rossa agrodolce",
+                "Trancio di spada scottato glassato al nero di seppia su crescenza e granella di pistacchio",
+                "Carpaccio di salmone su stracciatella con arancia candita, gel all'arancia e granella di anacardi"
+              ]
+            },
+            {
+              "nome": "Primi piatti",
+              "piatti": [
+                "Risotto alla crema di scampi",
+                "Calamarata alla siciliana con battuta di pesce bianco e olive taggiasche"
+              ]
+            },
+            {
+              "nome": "Secondo",
+              "piatti": [
+                "Filetto in crosta di patate con gamberoni alla griglia"
+              ]
+            },
+            {
+              "nome": "Contorni",
+              "piatti": [
+                "Insalata mista, patate al forno"
+              ]
+            },
+            {
+              "nome": "Dolce",
+              "piatti": [
+                "Pandoro scomposto con crema chantilly e cioccolato fondente"
+              ]
+            },
+            {
+              "nome": "Compresi",
+              "piatti": [
+                "Acqua, vino, bevande, caffè, distillati e amari"
+              ]
+            },
+            {
+              "nome": "A mezzanotte",
+              "piatti": [
+                "Brindisi con spumante, cotechino e lenticchie"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cinecitta-world",
+      "locale": "Cinecittà World",
+      "categoria": "parco",
+      "zona": "Castel Romano",
+      "titolo": "NYE Festival 2027: 12 ore di festival e 5 stage nel parco",
+      "indirizzo": "Via di Castel Romano 200",
+      "eta": "18+",
+      "orari": "Dalle 18:00 alle 06:00",
+      "musica": "Cinque stage: showcase dal vivo, house, tech house e afro house, anni 2000, latino e reggaeton, urban e commerciale",
+      "particolarita": [
+        "Tutto il parco aperto: roller coaster, Volarium, Inferno e area stunt fino alle 23:00",
+        "Cinque stage di musica, dalle 18:00 alle 06:00",
+        "A mezzanotte fuochi d'artificio e brindisi nel parco"
+      ],
+      "nota": "Parcheggio al parco.",
+      "locandina": "media/cinecitta-world.jpg",
+      "stato": "disponibile",
+      "formule": [
+        {
+          "tipo": "serata",
+          "nome": "Parco + Multistage + Main Stage",
+          "include": "Ingresso al parco e a tutti gli stage, compresi i due Main Stage (Teatro 1 e Terminal 1)",
+          "prezzo": 50,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "serata",
+          "nome": "Privée Zone",
+          "include": "Tutto il biglietto da 50 € più l'area privée/backstage del Main Stage",
+          "prezzo": 90,
           "prezzoNota": "a persona"
         }
       ]
