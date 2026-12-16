@@ -1104,6 +1104,30 @@ body.lb-open{overflow:hidden}
   $("consiglia").addEventListener("click", function(){ $("locale").value = ""; riempiFormule(); update(); });
   // Il PDF riassuntivo si crea con .claude/pdf-capodanno.py; si contano i download dai due pulsanti.
   document.addEventListener("click", function(ev){ var a = ev.target.closest && ev.target.closest("#scaricapdf, #pdflista, #scaricafile, #filelista"); if(a) track("capodanno-pdf-" + a.id); });
+  // "Scarica" (Pier, 16/12/2026: su iPhone in Safari il download non partiva): Safari sa mostrare i PDF e spesso ignora
+  // l'attributo download. Il file si prende con fetch e si passa come documento generico (octet-stream), che Safari
+  // non può mostrare e quindi scarica. Se qualcosa va storto si apre il PDF, come "Apri il PDF".
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest && ev.target.closest("#scaricafile, #filelista");
+    if(!a || !window.fetch || !window.Blob || !window.URL || a.dataset.lavoro) return;
+    ev.preventDefault();
+    var testo = a.lastChild, prima = testo.textContent;
+    a.dataset.lavoro = "1"; testo.textContent = "Preparo il file…";
+    fetch(a.getAttribute("href"), {cache: "no-store"}).then(function(r){
+      if(!r.ok) throw new Error("PDF: " + r.status);
+      return r.blob();
+    }).then(function(b){
+      var url = URL.createObjectURL(new Blob([b], {type: "application/octet-stream"}));
+      var l = document.createElement("a");
+      l.href = url; l.download = a.getAttribute("download"); l.style.display = "none";
+      document.body.appendChild(l); l.click(); l.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+      testo.textContent = prima;
+    }).catch(function(err){
+      console.error(err); testo.textContent = prima;
+      location.href = a.getAttribute("href");
+    }).then(function(){ delete a.dataset.lavoro; });
+  });
   [$("send"), $("stickysend"), $("footerwa"), $("avvisami"), $("errwa")].forEach(function(a){
     a.addEventListener("click", function(){ track("capodanno-whatsapp-" + a.id + "-" + ($("locale").value || "nessun-locale")); });
   });
