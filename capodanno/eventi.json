@@ -378,6 +378,14 @@
           "prezzo": 1400,
           "prezzoNota": "a tavolo, massimo 10 persone",
           "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo da 1.800 €",
+          "include": "Posizionamento 800 € più 1.000 € da spendere in bottiglie. È il divano grigio in Loggia (sulla piantina)",
+          "prezzo": 1800,
+          "prezzoNota": "a tavolo, massimo 10 persone",
+          "persone": 10
         }
       ],
       "menu": [
@@ -418,7 +426,7 @@
       "zona": "Aurelia",
       "titolo": "Red Carpet Exclusive NYE 2027",
       "indirizzo": "Via degli Aldobrandeschi 223",
-      "eta": "25+",
+      "eta": "24+",
       "orari": "Cena di gala dalle 20:00, buffet dalle 21:00, DJ set fino al mattino",
       "musica": "Commerciale, house, reggaeton e revival 70/80/90 in più sale; musica dal vivo a cena",
       "dressCode": "Elegante",
@@ -831,195 +839,6 @@
         }
       ],
       "categoria": "villa"
-    },
-    {
-      "id": "hotel-mercure",
-      "locale": "Hotel Mercure",
-      "zona": "Spinaceto (EUR)",
-      "titolo": "Gran Capodanno 2027 Gold Edition",
-      "eta": "18+",
-      "indirizzo": "Viale Eroi di Cefalonia 301",
-      "orari": "Cena dalle 20:30, poi DJ set in sala disco",
-      "musica": "Commerciale, house e happy revival su due piani; musica dal vivo a cena",
-      "particolarita": [
-        "Si dorme in hotel: camera con colazione e check-out alle 14:00",
-        "Due piani: musica dal vivo sopra, DJ set sotto",
-        "Parcheggio custodito all'interno"
-      ],
-      "locandina": "media/hotel-mercure.jpg",
-      "stato": "disponibile",
-      "foto": [
-        {
-          "src": "media/foto/hotel-mercure-1.jpg",
-          "alt": "La tavola della cena di gala"
-        },
-        {
-          "src": "media/foto/hotel-mercure-2.jpg",
-          "alt": "La pista con i coriandoli"
-        }
-      ],
-      "formule": [
-        {
-          "tipo": "cena",
-          "nome": "Cena Diamond",
-          "include": "Dalle 20:30. Cena servita al ristorante del piano superiore con tavolo privato e musica dal vivo, vino (1 bottiglia ogni 3), cotechino e lenticchie. Accesso a tutte le aree: dal vivo sopra, DJ set sotto",
-          "prezzo": 155,
-          "prezzoNota": "a persona"
-        },
-        {
-          "tipo": "cena",
-          "nome": "Cena Platinum",
-          "include": "Dalle 20:30. Cena spettacolo servita al piano inferiore, tavolo da 10 in sala disco riservato tutta la notte, vino (1 bottiglia ogni 3), cotechino e lenticchie",
-          "prezzo": 150,
-          "prezzoNota": "a persona"
-        },
-        {
-          "tipo": "cena",
-          "nome": "Cena Gold",
-          "include": "Dalle 20:30. Cena servita al piano inferiore, tavolo da 10 in sala disco riservato tutta la notte, vino (1 bottiglia ogni 3), cotechino e lenticchie",
-          "prezzo": 135,
-          "prezzoNota": "a persona"
-        },
-        {
-          "tipo": "camera",
-          "nome": "Camera doppia",
-          "include": "Colazione continentale fino alle 12:00, parcheggio gratuito finché c'è posto. Check-in dalle 14:00 del 31, check-out entro le 14:00 del 1° gennaio",
-          "prezzo": 200,
-          "prezzoNota": "a camera"
-        },
-        {
-          "tipo": "camera",
-          "nome": "Camera tripla",
-          "include": "Colazione continentale fino alle 12:00, parcheggio gratuito finché c'è posto. Check-in dalle 14:00 del 31, check-out entro le 14:00 del 1° gennaio",
-          "prezzo": 250,
-          "prezzoNota": "a camera"
-        },
-        {
-          "tipo": "camera",
-          "nome": "Pacchetto Diamond: camera e cena",
-          "include": "Camera doppia per la notte del 31 con colazione e parcheggio, più la Cena Diamond per due persone (la trovi qui sopra). Con la camera tripla e la cena per tre: 715 €",
-          "prezzo": 510,
-          "prezzoNota": "a camera, cena compresa"
-        },
-        {
-          "tipo": "camera",
-          "nome": "Pacchetto Platinum: camera e cena",
-          "include": "Camera doppia per la notte del 31 con colazione e parcheggio, più la Cena Platinum per due persone (la trovi qui sopra). Con la camera tripla e la cena per tre: 700 €",
-          "prezzo": 500,
-          "prezzoNota": "a camera, cena compresa"
-        },
-        {
-          "tipo": "camera",
-          "nome": "Pacchetto Gold: camera e cena",
-          "include": "Camera doppia per la notte del 31 con colazione e parcheggio, più la Cena Gold per due persone (la trovi qui sopra). Con la camera tripla e la cena per tre: 655 €",
-          "prezzo": 470,
-          "prezzoNota": "a camera, cena compresa"
-        }
-      ],
-      "menu": [
-        {
-          "titolo": "Menu di carne",
-          "portate": [
-            {
-              "nome": "Antipasto",
-              "piatti": [
-                "Carpaccio di punta d'anca con flan di topinambur e patate di Colfiorito, tartufo, guanciale croccante e fonduta di formaggi"
-              ]
-            },
-            {
-              "nome": "Primo piatto",
-              "piatti": [
-                "Ravioli ai sapori del bosco con porcini, pomodorini, burrata di Andria e gel di basilico"
-              ]
-            },
-            {
-              "nome": "Sorbetto",
-              "piatti": []
-            },
-            {
-              "nome": "Secondo piatto",
-              "piatti": [
-                "Manzo di razza marchigiana brasato lentamente al Cesanese"
-              ]
-            },
-            {
-              "nome": "Contorno",
-              "piatti": [
-                "Patate novelle al burro nocciola e cardoncelli, salvia e rosmarino"
-              ]
-            },
-            {
-              "nome": "Dessert",
-              "piatti": [
-                "Gran panettone e pandoro artigianale con crema homemade"
-              ]
-            },
-            {
-              "nome": "A mezzanotte",
-              "piatti": [
-                "Spumante per il brindisi",
-                "Lenticchie di Castelluccio e cotechino modenese"
-              ]
-            },
-            {
-              "nome": "Dalla cantina",
-              "piatti": [
-                "Vino bianco e rosso della cantina Mercure",
-                "Acqua naturale e minerale"
-              ]
-            }
-          ]
-        },
-        {
-          "titolo": "Menu di pesce",
-          "portate": [
-            {
-              "nome": "Antipasto",
-              "piatti": [
-                "Catalana di mare, mango e agrumi: gamberi, seppia e salmone marinato profumati agli agrumi, cipolla rossa in carpione, patate e gel al mango"
-              ]
-            },
-            {
-              "nome": "Primo piatto",
-              "piatti": [
-                "Pacchero al ragù di rana pescatrice, emulsione al rosmarino e polvere di olive nere"
-              ]
-            },
-            {
-              "nome": "Sorbetto",
-              "piatti": []
-            },
-            {
-              "nome": "Contorno",
-              "piatti": [
-                "Patate novelle al burro nocciola e cardoncelli, salvia e rosmarino"
-              ]
-            },
-            {
-              "nome": "Dessert",
-              "piatti": [
-                "Gran panettone e pandoro artigianale con crema homemade"
-              ]
-            },
-            {
-              "nome": "A mezzanotte",
-              "piatti": [
-                "Spumante per il brindisi",
-                "Lenticchie di Castelluccio e cotechino modenese"
-              ]
-            },
-            {
-              "nome": "Dalla cantina",
-              "piatti": [
-                "Vino bianco e rosso della cantina Mercure",
-                "Acqua naturale e minerale"
-              ]
-            }
-          ]
-        }
-      ],
-      "categoria": "hotel",
-      "nota": "Per chi dorme in hotel c'è la tassa di soggiorno di 7,50 € a persona per notte, da pagare sul posto."
     },
     {
       "id": "residenza-castelverde",
@@ -2002,7 +1821,6 @@
       "zona": "Ostiense",
       "titolo": "Les Jeux Sont Faits: cenone, privé e pista",
       "indirizzo": "Via Giuseppe Libetta 19",
-      "eta": "18+",
       "orari": "Dalle 20:00 alle 04:00",
       "particolarita": [
         "Una festa sola dalle 20:00 alle 4 del mattino, dal cenone alla pista",
@@ -2097,7 +1915,6 @@
       "zona": "Appia Nuova",
       "titolo": "New Year's Eve Indoor Edition: cena, musica dal vivo e DJ set",
       "indirizzo": "Via Appia Nuova 1220",
-      "eta": "18+",
       "orari": "Cena dalle 20:30, ingresso dalle 23:00",
       "musica": "Musica dal vivo durante la cena, poi DJ set",
       "particolarita": [
@@ -2118,7 +1935,7 @@
         {
           "tipo": "cena",
           "nome": "Cena a buffet",
-          "include": "Dalle 20:30. Cena a buffet, open bar di vino fino alle 23:30, brindisi di mezzanotte, cotechino e lenticchie",
+          "include": "Dalle 20:30. Cena a buffet (il menu è qui sotto), open bar di vino fino alle 23:30, brindisi di mezzanotte, cotechino e lenticchie",
           "prezzo": 70,
           "prezzoNota": "a persona"
         },
@@ -2127,6 +1944,13 @@
           "nome": "Ingresso dalle 23:00",
           "include": "Un drink, brindisi di mezzanotte e dolci natalizi",
           "prezzo": 30,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo privé",
+          "include": "Tavolo nell'area privé",
+          "prezzo": 50,
           "prezzoNota": "a persona"
         }
       ],
@@ -2177,6 +2001,59 @@
               ]
             }
           ]
+        },
+        {
+          "titolo": "Menu della cena a buffet",
+          "portate": [
+            {
+              "nome": "Antipasti",
+              "piatti": [
+                "Mini panini con mousse di mortadella e granella di pistacchio",
+                "Delicatezze in sfoglia, mini parmigiane di melanzane e caponatina di verdure in agrodolce",
+                "Rose di prosciutto crudo, selezione di formaggi con miele e confetture",
+                "Perle di bufala e ricotta di bufala infornata profumata agli agrumi",
+                "Pane cotto a pietra, mini supplì e mini panzerotti"
+              ]
+            },
+            {
+              "nome": "Primi",
+              "piatti": [
+                "Lasagna alla bolognese",
+                "Crêpes alla norcina con funghi, salsiccia e tartufo"
+              ]
+            },
+            {
+              "nome": "Secondo",
+              "piatti": [
+                "Pepite di manzo alla Guinness"
+              ]
+            },
+            {
+              "nome": "Contorno",
+              "piatti": [
+                "Insalata agli agrumi"
+              ]
+            },
+            {
+              "nome": "Dessert",
+              "piatti": [
+                "Pandoro e torroni"
+              ]
+            },
+            {
+              "nome": "A mezzanotte",
+              "piatti": [
+                "Cotechino di Modena IGP e lenticchie di Castelluccio di Norcia",
+                "Brindisi di mezzanotte"
+              ]
+            },
+            {
+              "nome": "Bevande",
+              "piatti": [
+                "Open bar di vino fino alle 23:30"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2186,7 +2063,6 @@
       "categoria": "villa",
       "zona": "Ponte Milvio",
       "titolo": "Capodanno a Palazzo: cena a buffet, discoteca e open bar",
-      "eta": "18+",
       "orari": "Cena dalle 20:30, discoteca dalle 22:45",
       "particolarita": [
         "Villa storica a Ponte Milvio: la festa è nella Sala dei Levrieri, nella Sala delle Colonne, nella Sala delle Carrozze e nel dehors",
@@ -2288,7 +2164,6 @@
       "categoria": "hotel",
       "zona": "EUR (La Lama)",
       "titolo": "Gran Cenone di gala con vini in abbinamento",
-      "eta": "18+",
       "orari": "Ingresso dopocena dalle 22:30 o dopo la mezzanotte",
       "particolarita": [
         "L'Hilton Rome Eur La Lama, in un edificio disegnato da Massimiliano Fuksas",
@@ -2375,7 +2250,6 @@
       "zona": "Prati",
       "titolo": "Dinner & Club: cenone e poi club",
       "indirizzo": "Via dei Cosmati 3",
-      "eta": "18+",
       "orari": "Cenone, poi pista dopo la mezzanotte",
       "particolarita": [
         "Cenone con menu di terra o di mare, a scelta",
@@ -2395,7 +2269,7 @@
         {
           "tipo": "tavolo",
           "nome": "Tavolo privé",
-          "include": "Dopocena. Il prezzo va da 600 € a 1.000 € secondo la posizione e alcune posizioni potrebbero andare all'asta. Tavoli misti",
+          "include": "Dopocena. Il prezzo va da 600 € a 1.000 € secondo la posizione. Tavoli misti",
           "prezzo": 600,
           "prezzoNota": "a tavolo, massimo 10/12 persone",
           "persone": 10,
@@ -2493,7 +2367,6 @@
       "zona": "Castel Gandolfo",
       "titolo": "Gran Cenone sul lago, tutto incluso, e DJ set fino al mattino",
       "indirizzo": "Via Spiaggia del Lago 2, Castel Gandolfo",
-      "eta": "18+",
       "musica": "A cena pianobar e karaoke, cantante e percussioni o cantante e pianobar (secondo la sala), poi DJ set",
       "particolarita": [
         "Sul lago di Castel Gandolfo",
@@ -2585,15 +2458,14 @@
       "locale": "Cinecittà World",
       "categoria": "parco",
       "zona": "Castel Romano",
-      "titolo": "NYE Festival 2027: 12 ore di festival e 5 stage nel parco",
+      "titolo": "NYE Festival 2027: Tony Effe, 5 stage e tutto il parco",
       "indirizzo": "Via di Castel Romano 200",
-      "eta": "18+",
       "orari": "Dalle 18:00 alle 06:00",
-      "musica": "Cinque stage: showcase dal vivo, house, tech house e afro house, anni 2000, latino e reggaeton, urban e commerciale",
+      "musica": "Tony Effe in showcase al Teatro 1; negli altri stage house, tech house e afro house, anni 2000, latino e reggaeton, urban e commerciale",
       "particolarita": [
+        "Tony Effe in showcase al Teatro 1",
         "Tutto il parco aperto: roller coaster, Volarium, Inferno e area stunt fino alle 23:00",
-        "Cinque stage di musica, dalle 18:00 alle 06:00",
-        "A mezzanotte fuochi d'artificio e brindisi nel parco"
+        "Cinque stage di musica dalle 18:00 alle 06:00, a mezzanotte fuochi d'artificio e brindisi nel parco"
       ],
       "nota": "Parcheggio al parco.",
       "locandina": "media/cinecitta-world.jpg",
@@ -2602,7 +2474,7 @@
         {
           "tipo": "serata",
           "nome": "Parco + Multistage + Main Stage",
-          "include": "Ingresso al parco e a tutti gli stage, compresi i due Main Stage (Teatro 1 e Terminal 1)",
+          "include": "Ingresso al parco e a tutti gli stage, compresi i due Main Stage: Tony Effe al Teatro 1 e il Terminal 1 dopo la mezzanotte",
           "prezzo": 50,
           "prezzoNota": "a persona"
         },
@@ -2639,7 +2511,7 @@
     },
     {
       "d": "Si può dormire lì?",
-      "r": "All'Hotel Roma Aurelia Antica e all'Hotel Mercure sì: le camere sono in fondo alla scheda, sotto «Camere», con il prezzo a camera. Al Castello Miramare il pernottamento è su richiesta."
+      "r": "All'Hotel Roma Aurelia Antica sì: le camere sono in fondo alla scheda, sotto «Camere», con il prezzo a camera. Al Castello Miramare il pernottamento è su richiesta."
     },
     {
       "d": "Serve il documento?",
