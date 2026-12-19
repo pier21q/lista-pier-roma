@@ -113,14 +113,14 @@ a{color:inherit}
   font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
   color:var(--cream);
 }
-.dot{width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon)}
 
 h1.title{
-  margin:26px 0 0;
+  margin:0;
   font-size:clamp(48px,8.4vw,104px);
   line-height:.9;
   letter-spacing:-.015em;
 }
+html.evento h1.title{margin-top:26px}
 h1.title em{font-style:italic;color:var(--neon-soft)}
 
 .lede{
@@ -159,7 +159,7 @@ h1.title em{font-style:italic;color:var(--neon-soft)}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   font-family:'Archivo',sans-serif;font-size:13px;font-weight:700;
-  letter-spacing:.12em;text-transform:uppercase;
+  letter-spacing:.12em;text-transform:uppercase;line-height:1.5;
   padding:15px 26px;border-radius:100px;border:1px solid transparent;
   cursor:pointer;text-decoration:none;
   transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
@@ -196,23 +196,11 @@ h1.title em{font-style:italic;color:var(--neon-soft)}
 .marquee span b{color:var(--cream);font-weight:400}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* ---------- STRIP ---------- */
-.strip{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  border-bottom:1px solid var(--line);
-}
-.strip div{padding:26px var(--gutter);border-right:1px solid var(--line)}
-.strip div:last-child{border-right:0}
-.strip strong{
-  display:block;font-family:'Bodoni Moda',serif;font-size:30px;font-weight:400;
-  font-variant-numeric:tabular-nums;line-height:1.1;
-}
-.strip p{margin:4px 0 0;font-size:13px;color:var(--muted);text-wrap:pretty}
-
 /* ---------- SECTIONS ---------- */
 section{padding:82px 0}
 .sec-head{margin-bottom:40px}
-.sec-head h2{font-size:clamp(32px,5.4vw,54px);line-height:1.02;margin-top:12px}
+.sec-head h2{font-size:clamp(32px,5.4vw,54px);line-height:1.02}
+.eyebrow + h2{margin-top:12px}
 .sec-head p{color:var(--muted);max-width:56ch;margin:14px 0 0}
 .sec-head .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
 .stamp{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -226,7 +214,7 @@ section{padding:82px 0}
 .day-head b{font-family:'Bodoni Moda',serif;font-weight:400;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
 .day-head span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--neon-soft);font-weight:700}
 .night{display:flex;flex-direction:column;gap:4px}
-.night .t{font-family:'Bodoni Moda',serif;font-weight:600;font-size:30px;line-height:1.05;color:var(--neon-soft);text-shadow:0 0 18px rgba(246,201,118,.3)}
+.night .t{font-family:'Bodoni Moda',serif;font-weight:600;font-size:30px;line-height:1.05;color:var(--neon-soft)}
 .night .v{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);font-weight:600;line-height:1.35}
 .wk-actions{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .btn-wa{border-color:rgba(255,170,102,.45);color:var(--cream)}
@@ -234,6 +222,14 @@ section{padding:82px 0}
 .btn-wa svg{width:16px;height:16px;flex:0 0 auto}
 .night .i{font-size:13.5px;color:var(--body)}
 .night .btn{align-self:flex-start;margin-top:6px}
+/* ogni serata è divisa dalla successiva; se la colonna è larga il pulsante va a destra, come sul telefono */
+.day{container-type:inline-size}
+.night + .night{border-top:1px solid var(--line);padding-top:16px}
+@container (min-width:360px){
+  .night{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t b" "v b" "i b";column-gap:18px;align-items:center}
+  .night .t{grid-area:t}.night .v{grid-area:v}.night .i{grid-area:i}
+  .night .btn{grid-area:b;align-self:center;margin-top:0}
+}
 .coming{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.02)}
 .coming .t{font-family:'Bodoni Moda',serif;font-size:20px}
 .coming .i{font-size:13.5px;color:var(--body)}
@@ -285,29 +281,16 @@ section{padding:82px 0}
 .camp-card{
   display:flex;flex-direction:column;min-width:0;
   border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;
-  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
 }
-@media (hover:hover) and (pointer:fine){.camp-card:hover{transform:translateY(-5px);border-color:var(--line-strong);box-shadow:0 22px 50px rgba(0,0,0,.55)}}
 .camp-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
-/* la foto respira piano (zoom lento) e al passaggio del mouse ci scorre sopra un riflesso */
-.camp-img img{width:100%;height:100%;object-fit:cover;display:block;animation:lento 18s ease-in-out infinite alternate}
-.camp-card:nth-child(2) .camp-img img{animation-delay:-6s}
-.camp-card:nth-child(3) .camp-img img{animation-delay:-12s}
-@keyframes lento{from{transform:scale(1)}to{transform:scale(1.08)}}
-.camp-img::before{
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);
-  transform:translateX(-120%);transition:transform .9s ease;
-}
-@media (hover:hover) and (pointer:fine){.camp-card:hover .camp-img::before{transform:translateX(120%)}}
-.camp-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,8,6,.45),transparent 26%,transparent 72%,rgba(21,16,34,.92))}
+.camp-img img{width:100%;height:100%;object-fit:cover;display:block}
+.camp-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,8,6,.45),transparent 26%,transparent 72%,rgba(24,17,11,.92))}
 .camp-tag{
   position:absolute;left:14px;top:14px;z-index:2;
   font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
   background:rgba(12,8,6,.72);border:1px solid rgba(255,255,255,.16);
   padding:5px 10px;border-radius:100px;backdrop-filter:blur(6px);
 }
-.camp-n{position:absolute;right:14px;bottom:8px;z-index:2;font-family:'Bodoni Moda',serif;font-style:italic;font-size:44px;line-height:1;color:var(--cream)}
 .camp-body{display:flex;flex-direction:column;gap:10px;flex:1;padding:20px 22px 22px}
 .camp-body h3{font-size:27px;line-height:1.05}
 .camp-body p{margin:0;font-size:14.5px;color:var(--body)}
@@ -336,7 +319,7 @@ section{padding:82px 0}
 .banner p{color:var(--soft);max-width:46ch;margin:14px 0 0}
 /* banner.jpg è verticale (506×900): sugli schermi larghi resta a destra alla sua misura invece di essere ingrandita */
 @media (min-width:761px){
-  .banner img{left:auto;width:min(506px,46%);opacity:.7;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+  .banner img{object-position:center 88%;left:auto;width:min(506px,46%);opacity:.7;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
   .banner::after{background:linear-gradient(90deg,rgba(12,8,6,.6),rgba(12,8,6,0) 70%,rgba(12,8,6,.5))}
 }
 
@@ -376,17 +359,14 @@ section{padding:82px 0}
 
 .venue-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .venue h3{font-size:32px;line-height:1}
-.venue .zone{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--neon-soft);font-weight:600}
+.venue .zone{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--neon-soft);font-weight:600}
 .venue p{margin:0;font-size:14.5px;color:var(--body);line-height:1.62}
 
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:6px}
-.chip{
-  font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
-  border:1px solid var(--line);border-radius:100px;padding:5px 11px;color:var(--muted);
-}
+.venue .musica{font-size:14.5px;color:var(--cream)}
+.venue .musica b{font-weight:400;color:var(--muted);margin-right:6px}
 /* "Prenota qui": mette il locale nel modulo e porta lì; toccare il resto della scheda lo seleziona senza spostare la pagina */
 .pick{
-  align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;padding:0 20px;
+  align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:auto;padding:0 20px;
   background:rgba(255,255,255,.02);border:1px solid var(--line-strong);border-radius:100px;cursor:pointer;
   font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
   color:var(--cream);
@@ -477,14 +457,13 @@ section{padding:82px 0}
 /* ---------- GALLERY ---------- */
 .gal-top{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .gal-top .shot{aspect-ratio:4/5}
-.gal-top .shot.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;border-color:rgba(255,122,182,.45)}
+.gal-top .shot.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 .gal-top .shot.big img{position:absolute;inset:0}
 .gal-top .shot figcaption{font-size:18px;left:16px;right:16px;bottom:14px}
 .gal-top .shot.big figcaption{font-size:30px;left:24px;right:24px;bottom:22px}
 
 .gal-more{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
-.gal-more .shot{aspect-ratio:1/1;opacity:.72;filter:saturate(.85)}
-.gal-more .shot:hover{opacity:1;filter:none}
+.gal-more .shot{aspect-ratio:1/1}
 .gal-more figcaption{font-size:14px}
 .gal-more.due{grid-template-columns:repeat(2,1fr)}
 .gal-more.due .shot{aspect-ratio:2/1}
@@ -494,10 +473,8 @@ section{padding:82px 0}
   position:relative;overflow:hidden;
   border:1px solid var(--line);border-radius:3px;
   background:radial-gradient(80% 70% at 50% 40%,#2A1D12,var(--surface));
-  transition:opacity .3s ease,filter .3s ease;
 }
-.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-@media (hover:hover) and (pointer:fine){.shot:hover img{transform:scale(1.05)}}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(12,8,6,.9));pointer-events:none}
 .shot figcaption{
   position:absolute;left:14px;right:14px;bottom:12px;z-index:2;
@@ -520,11 +497,11 @@ section{padding:82px 0}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .field.full{grid-column:1/-1}
-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+label{font-size:14.5px;color:var(--soft);font-weight:500}
 input,select,textarea{
   font-family:'Archivo',sans-serif;font-size:16px;color:var(--cream);
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  padding:14px 15px;width:100%;min-width:0;
+  padding:14px 15px;width:100%;min-width:0;min-height:52px;
 }
 input::placeholder,textarea::placeholder{color:var(--faint)}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:40px}
@@ -611,14 +588,8 @@ body.lb-open{overflow:hidden}
   .day:last-child{border-bottom:0}
 }
 @media (max-width:760px){
-  /* le tre statistiche restano affiancate, più piccole */
-  .strip div{padding:18px 12px}
-  .strip div:first-child{padding-left:var(--gutter)}
-  .strip div:last-child{padding-right:var(--gutter)}
-  .strip strong{font-size:22px}
-  .strip p{font-size:12px;line-height:1.35}
   /* la scritta al neon della foto non deve leggersi dietro il testo */
-  .banner img{opacity:.32}
+  .banner img{object-position:center top;opacity:.5}
   html{scroll-padding-bottom:90px}
   .step{border-right:0;border-bottom:1px solid var(--line)}
   .step:last-child{border-bottom:0}
@@ -634,7 +605,6 @@ body.lb-open{overflow:hidden}
   .gal-top .shot figcaption{font-size:15px;left:10px;right:10px;bottom:10px}
   .gal-top .shot.big figcaption{font-size:23px;left:14px;right:14px;bottom:14px}
   .gal-more{gap:10px;margin-top:10px}
-  .gal-more .shot{opacity:.85;filter:none}
   .shot figcaption{font-size:14px;left:10px;right:10px}
   .venue{padding:22px 20px 18px}
   .venue h3{font-size:28px}
@@ -681,8 +651,6 @@ html.natale .hero::before{
 }
 html.natale .phone{box-shadow:0 26px 70px rgba(0,0,0,.65), 0 0 0 1px rgba(244,203,124,.22)}
 html.natale .btn-wa{border-color:rgba(91,224,163,.45)}
-html.natale .night .t{text-shadow:0 0 18px rgba(244,203,124,.3)}
-html.natale .gal-top .shot.big{border-color:rgba(244,203,124,.45)}
 /* "PR Roma" in foglia d'oro, con un riflesso che scorre */
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   html.natale h1.title em{
@@ -835,6 +803,7 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
   html{scroll-behavior:auto}
   .btn-capo i{opacity:.9}
   .capo-luce::before{display:none}
+  .marquee{overflow-x:auto;scrollbar-width:none}
   .btn-capo::after{opacity:.6}
   .lst[open]{animation:lst-bd .15s ease-out!important}
   .btn:active,.pick:active,.lst-x:active,.lst-open:active,.clip:active,.btn-capo:active{transform:none}
@@ -871,9 +840,7 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
   <div class="neve xm-only" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap hero-inner">
     <div>
-      <span class="badge ev-hide xm-hide"><span class="dot"></span> Liste &amp; tavoli — Roma</span>
-      <span class="badge ev-hide xm-only"><span class="dot"></span> Liste &amp; tavoli — Natale a Roma</span>
-      <span class="badge ev-only"><span class="dot"></span> <span data-ev="titolo"></span></span>
+      <span class="badge ev-only" data-ev="titolo"></span>
       <h1 class="title">Pier<br><em>PR Roma</em></h1>
       <p class="lede">Liste, ingressi ridotti e tavoli nei club di Roma. Scegli il locale, dimmi quante persone siete e ti confermo su WhatsApp, di solito in pochi minuti.</p>
       <div class="hero-actions">
@@ -932,7 +899,6 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
     <div class="sec-head">
       <div class="row">
         <div>
-          <span class="eyebrow">Il programma</span>
           <h2>Questo weekend.</h2>
           <p>Le serate confermate dai locali. Tocca Prenota e il modulo si compila con locale e data, oppure gira il programma a chi viene con te.</p>
         </div>
@@ -949,19 +915,11 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
   </div>
 </section>
 
-<div class="strip">
-  <div><strong id="venuecount">7</strong><p>Locali seguiti in tutta Roma</p></div>
-  <div><strong>Ven / Sab</strong><p>Le serate principali, più aperture infrasettimanali</p></div>
-  <div><strong>&lt; 10 min</strong><p>Tempo medio di risposta su WhatsApp</p></div>
-</div>
-
 <!-- CAMPAGNA TAVOLI: tre foto diverse tra loro (media/tavolo-*.jpg, 720×900), mai le stesse della galleria. "Prenota il tavolo" è un .book-it:
      mette nel modulo il tipo (data-tipo) e, se c'è, il locale (data-venue). Niente prezzi: il preventivo arriva in chat. -->
 <section class="camp" id="tavoli">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow xm-hide">I tavoli</span>
-      <span class="eyebrow xm-only">I tavoli delle feste</span>
       <h2>Arrivi, ed è <em>già tutto pronto</em>.</h2>
       <p>Bottiglie in ghiaccio, bicchieri e mixer sul tavolo prima che tu entri. Dimmi quanti siete e che serata volete: il preventivo ti arriva su WhatsApp.</p>
     </div>
@@ -970,7 +928,7 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
     <article class="camp-card" data-camp="champagne" data-tipo="Tavolo" data-venue="Opus Club">
       <div class="camp-img">
         <picture><source srcset="media/tavolo-moet.avif" type="image/avif"><img src="media/tavolo-moet.jpg" width="720" height="900" alt="Una bottiglia di Moët &amp; Chandon Ice Impérial Rosé sopra il secchiello del ghiaccio con i calici dell'Opus Club" loading="lazy"></picture>
-        <span class="camp-tag">Opus Club</span><span class="camp-n">01</span>
+        <span class="camp-tag">Opus Club</span>
       </div>
       <div class="camp-body">
         <h3>Champagne in ghiaccio.</h3>
@@ -981,7 +939,6 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
     <article class="camp-card" data-camp="mix" data-tipo="Tavolo">
       <div class="camp-img">
         <picture><source srcset="media/tavolo-mix.avif" type="image/avif"><img src="media/tavolo-mix.jpg" width="720" height="900" alt="Una bottiglia di Moët &amp; Chandon, una di Johnnie Walker Red Label e una Grey Goose da 1,5 litri nello stesso secchiello" loading="lazy"></picture>
-        <span class="camp-tag">Il mix</span><span class="camp-n">02</span>
       </div>
       <div class="camp-body">
         <h3>Champagne, whisky e vodka.</h3>
@@ -992,7 +949,7 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
     <article class="camp-card" data-camp="gruppo" data-tipo="Tavolo">
       <div class="camp-img">
         <picture><source srcset="media/tavolo-gruppo.avif" type="image/avif"><img src="media/tavolo-gruppo.jpg" width="720" height="900" alt="Tre bottiglie di Moët &amp; Chandon e due di Beluga nel ghiaccio" loading="lazy"></picture>
-        <span class="camp-tag">Tavolo grande</span><span class="camp-n">03</span>
+        <span class="camp-tag">Tavolo grande</span>
       </div>
       <div class="camp-body">
         <h3>Bollicine o vodka, scegli tu.</h3>
@@ -1008,7 +965,6 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
     <div class="sec-head">
       <div class="row">
         <div>
-          <span class="eyebrow">Gli spot</span>
           <h2>Le nostre serate</h2>
         </div>
         <span class="reel-hint">Scorri →</span>
@@ -1031,10 +987,8 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
   <img src="media/banner.jpg" alt="Insegna al neon in discoteca: Fate loves the fearless" loading="lazy" decoding="async">
   <div class="luci xm-only" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
-    <span class="eyebrow xm-hide">Fate loves the fearless</span>
     <h2 class="xm-hide">La lista si chiude presto.</h2>
     <p class="xm-hide">Il venerdì e il sabato i posti migliori vanno via nel pomeriggio. Scrivimi prima, non all'ingresso.</p>
-    <span class="eyebrow xm-only">Le feste a Roma</span>
     <h2 class="xm-only">Sotto le feste si prenota prima.</h2>
     <p class="xm-only">Tra Natale e Capodanno i tavoli vanno via con giorni di anticipo. Le serate delle feste arrivano qui appena i locali le confermano: intanto scrivimi.</p>
     <div style="margin-top:26px"><a class="btn btn-primary" href="#prenota">Mettimi in lista</a></div>
@@ -1046,7 +1000,6 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
     <div class="sec-head">
       <div class="row">
         <div>
-          <span class="eyebrow">I locali</span>
           <h2>Scegli dove passi<br>la serata.</h2>
           <p>Tocca "Prenota qui" e il locale finisce direttamente nel messaggio di prenotazione.</p>
         </div>
@@ -1060,15 +1013,14 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
         <span class="status" data-state="ask">Chiedi disponibilità</span>
         <div class="venue-top"><h3>Nice</h3><span class="zone">Saxa Rubra</span></div>
         <p>Il club estivo all'aperto di Roma Nord, a pochi minuti da Ponte Milvio: reggaeton, commerciale e afro house sotto le stelle. D'inverno la festa si sposta all'Opus. Dress code curato e selezione all'ingresso.</p>
-        <div class="chips"><span class="chip">Reggaeton</span><span class="chip">Commerciale / afro house</span><span class="chip">Età minima nella serata</span></div>
         <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
       <article class="venue" data-venue="Teatro Centrale">
         <span class="status" data-state="ask">Chiedi disponibilità</span>
         <div class="venue-top"><h3>Teatro Centrale</h3><span class="zone">Centro storico</span></div>
-        <p>Un teatro d'epoca dietro Piazza del Gesù trasformato in club: affreschi, velluti e la pista dove c'era la platea. Un posto unico nel centro di Roma, con le serate universitarie e i weekend più eleganti.</p>
-        <div class="chips"><span class="chip">Commerciale / reggaeton</span><span class="chip">Location storica</span><span class="chip">Pista in platea</span></div>
+        <p>Un teatro d'epoca dietro Piazza del Gesù trasformato in club: affreschi, velluti e la pista dove c'era la platea. Serate universitarie e weekend più eleganti.</p>
+        <p class="musica"><b>Musica</b> Commerciale e reggaeton</p>
         <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
@@ -1076,15 +1028,15 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
         <span class="status" data-state="ask">Chiedi disponibilità</span>
         <div class="venue-top"><h3>Opus Club</h3><span class="zone">Flaminio</span></div>
         <p>L'ex cinema Capitol a Piazza Mancini, con i palchi affacciati sulla pista. Impianto pesante e privé lungo il perimetro. È la casa invernale del Nice, da ottobre alla primavera.</p>
-        <div class="chips"><span class="chip">Hip hop / reggaeton</span><span class="chip">Tavoli &amp; privé</span><span class="chip">Età minima nella serata</span></div>
+        <p class="musica"><b>Musica</b> Hip hop e reggaeton</p>
         <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
       <article class="venue" data-venue="Art Café">
         <span class="status" data-state="ask">Chiedi disponibilità</span>
         <div class="venue-top"><h3>Art Café</h3><span class="zone">Villa Borghese</span></div>
-        <p>A Villa Borghese dal 2001: il classico del centro che non delude mai. Pubblico misto e look richiesto. Si entra dalle 23:30 e per le serate più attese i tavoli vanno via in anticipo.</p>
-        <div class="chips"><span class="chip">Commerciale</span><span class="chip">House</span><span class="chip">Prenota in anticipo</span></div>
+        <p>A Villa Borghese dal 2001: il classico del centro. Pubblico misto e look richiesto. Si entra dalle 23:30 e per le serate più attese i tavoli vanno via in anticipo.</p>
+        <p class="musica"><b>Musica</b> Commerciale e house</p>
         <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
@@ -1092,7 +1044,7 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
         <span class="status" data-state="ask">Chiedi disponibilità</span>
         <div class="venue-top"><h3>Room 26</h3><span class="zone">EUR · Piazza Marconi</span></div>
         <p>Il club dell'EUR, sotto Spazio 900: hip hop, R&amp;B e reggaeton durante la settimana, il sabato un ospite internazionale in console.</p>
-        <div class="chips"><span class="chip">Tech house</span><span class="chip">Urban / hip hop</span><span class="chip">Guest internazionali</span></div>
+        <p class="musica"><b>Musica</b> Tech house, urban e hip hop</p>
         <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
@@ -1100,7 +1052,6 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
         <span class="status" data-state="ask">Chiedi disponibilità</span>
         <div class="venue-top"><h3>Villa Sublime</h3><span class="zone">Fleming · Ponte Milvio</span></div>
         <p>Una villa vera sulla collina Fleming, con giardino e sale interne: si parte con aperitivo o cena e si passa in discoteca senza cambiare posto. Ambiente raccolto, ideale per gruppi che vogliono parlare prima di ballare.</p>
-        <div class="chips"><span class="chip">Cena + disco</span><span class="chip">Giardino</span><span class="chip">Gruppi &amp; feste</span></div>
         <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
@@ -1108,7 +1059,6 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
         <span class="status" data-state="ask">Chiedi disponibilità</span>
         <div class="venue-top"><h3>Gus</h3><span class="zone">Prati</span></div>
         <p>Cocktail bar, cucina e dj set nella stessa serata, a un passo da Castel Sant'Angelo. Formato intimo e curato: si beve bene, si mangia e verso mezzanotte diventa club.</p>
-        <div class="chips"><span class="chip">Cocktail &amp; cena</span><span class="chip">Dj set</span><span class="chip">Formato intimo</span></div>
         <button type="button" class="pick">Prenota qui <span aria-hidden="true">→</span></button>
       </article>
 
@@ -1119,9 +1069,8 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
 <section id="gallery" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Dai tavoli</span>
       <h2>Quello che trovi<br>quando arrivi.</h2>
-      <p>Foto delle ultime serate. Nessun render, nessuno stock: sono i tavoli che ho seguito io.</p>
+      <p>Foto delle ultime serate, dai tavoli che ho seguito io.</p>
     </div>
 
     <div class="gal-top">
@@ -1142,7 +1091,6 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
 <section style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Come funziona</span>
       <h2>Tre passaggi, niente file.</h2>
     </div>
     <div class="steps">
@@ -1168,7 +1116,6 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
 <section class="book" id="prenota">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Prenotazione</span>
       <h2>Mandami i dettagli.</h2>
       <p>Compila e apri la chat: il messaggio è già scritto, devi solo premere invio.</p>
     </div>
@@ -1231,7 +1178,7 @@ body.lb-open .camp-row *,body.lb-open .banner *{animation-play-state:paused!impo
         <span class="send-note" id="status" aria-live="polite">Scrivo a <strong>+39 320 422 6887</strong></span>
       </div>
       <div class="rescue" id="rescue">
-        <div class="qr"><svg viewBox="0 0 29 29" role="img" aria-label="QR code per aprire la chat WhatsApp con Pier"><path fill="#efe6d9" d="M0 0h29v29h-29z"/><path stroke="#0a0710" d="M2 2.5h7m1 0h4m1 0h1m2 0h1m1 0h7m-25 1h1m5 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h3m1 0h2m3 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h1m5 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h2m1 0h1m5 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h1m1 0h1m1 0h2m-15 1h1m2 0h6m1 0h1m6 0h1m2 0h1m1 0h3m-25 1h1m2 0h3m1 0h3m5 0h2m2 0h5m-24 1h2m1 0h1m1 0h2m2 0h4m2 0h5m1 0h1m2 0h1m-24 1h5m4 0h2m3 0h2m1 0h2m1 0h4m-24 1h1m1 0h1m2 0h1m2 0h4m1 0h2m1 0h2m5 0h1m-25 1h1m7 0h1m1 0h1m1 0h2m1 0h1m4 0h1m2 0h1m-24 1h2m3 0h4m1 0h1m4 0h1m1 0h1m2 0h5m-25 1h1m1 0h2m1 0h1m1 0h2m1 0h2m2 0h2m3 0h1m1 0h2m1 0h1m-25 1h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h5m1 0h2m-16 1h1m3 0h1m1 0h1m1 0h1m3 0h1m1 0h2m-24 1h7m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h3m1 0h3m1 0h1m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h4m3 0h6m-21 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h4m4 0h2m-25 1h1m1 0h3m1 0h1m4 0h3m3 0h1m2 0h5m-25 1h1m5 0h1m2 0h1m1 0h2m6 0h2m1 0h3m-25 1h7m1 0h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1"/></svg></div>
+        <div class="qr"><svg viewBox="0 0 29 29" role="img" aria-label="QR code per aprire la chat WhatsApp con Pier"><path fill="#F7ECD8" d="M0 0h29v29h-29z"/><path stroke="#0a0710" d="M2 2.5h7m1 0h4m1 0h1m2 0h1m1 0h7m-25 1h1m5 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h3m1 0h2m3 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h1m5 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h2m1 0h1m5 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h1m1 0h1m1 0h2m-15 1h1m2 0h6m1 0h1m6 0h1m2 0h1m1 0h3m-25 1h1m2 0h3m1 0h3m5 0h2m2 0h5m-24 1h2m1 0h1m1 0h2m2 0h4m2 0h5m1 0h1m2 0h1m-24 1h5m4 0h2m3 0h2m1 0h2m1 0h4m-24 1h1m1 0h1m2 0h1m2 0h4m1 0h2m1 0h2m5 0h1m-25 1h1m7 0h1m1 0h1m1 0h2m1 0h1m4 0h1m2 0h1m-24 1h2m3 0h4m1 0h1m4 0h1m1 0h1m2 0h5m-25 1h1m1 0h2m1 0h1m1 0h2m1 0h2m2 0h2m3 0h1m1 0h2m1 0h1m-25 1h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h5m1 0h2m-16 1h1m3 0h1m1 0h1m1 0h1m3 0h1m1 0h2m-24 1h7m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h3m1 0h3m1 0h1m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h4m3 0h6m-21 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h4m4 0h2m-25 1h1m1 0h3m1 0h1m4 0h3m3 0h1m2 0h5m-25 1h1m5 0h1m2 0h1m1 0h2m6 0h2m1 0h3m-25 1h7m1 0h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1"/></svg></div>
         <div>
           <span class="eyebrow">Non si apre WhatsApp?</span>
           <div class="num">+39 320 422 6887</div>
@@ -1376,7 +1323,6 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
       });
       if(off && $("locale").value === card.dataset.venue){ $("locale").value = ""; update(); }
     });
-    $("venuecount").textContent = String(cards.filter(function(c){ return !c.classList.contains("is-off"); }).length);
   }
   function nightHtml(s){
     return '<div class="night" data-venue="' + esc(s.locale) + '"><span class="t">' + esc(s.locale) + '</span>' +
@@ -1440,7 +1386,7 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
       return !el.classList.contains("rv") && el.getBoundingClientRect().top >= h;
     }).forEach(function(el){ el.classList.add("rv"); revealer.observe(el); });
   }
-  reveal(".sec-head, .strip div, .camp-card, .banner .wrap, .venue, .shot, .step, .form-grid, .preview, .send-row, .rescue");
+  reveal(".camp-card, .venue, .shot");
 
   /* ---- Natale: neve e scintille dorate nell'hero, disegnate su canvas; ferme quando l'hero non si vede
           o quando è aperto il listino o un video (neve.stop / neve.start) ---- */
@@ -1588,7 +1534,7 @@ var MEDIA = {"v1":"media/v1.mp4","v2":"media/v2.mp4","v3":"media/v3.mp4","v4":"m
 
   fetch("programma.json?v=" + Date.now(), {cache:"no-store"})
     .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function(p){ applyStatus(p.locali); renderWeekend(p); reveal("#days .day, #coming .coming"); })
+    .then(function(p){ applyStatus(p.locali); renderWeekend(p); })
     .catch(function(err){
       // rete giù, JSON rotto o errore nel disegnare: un messaggio diverso da "il programma esce il mercoledì"
       if(window.console) console.error("Programma non caricato", err);
