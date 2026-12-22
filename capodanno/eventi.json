@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-16",
+  "aggiornato": "2026-12-22",
   "eventi": [
     {
       "id": "room-26",
@@ -841,6 +841,188 @@
       "categoria": "villa"
     },
     {
+      "id": "hotel-mercure",
+      "locale": "Hotel Mercure",
+      "zona": "Spinaceto (EUR)",
+      "titolo": "Gran Capodanno 2027 Gold Edition",
+      "eta": "18+",
+      "indirizzo": "Viale Eroi di Cefalonia 301",
+      "orari": "Cena dalle 20:30, poi DJ set in sala disco. Ingresso in pista dalle 23:30 o dalle 00:30",
+      "musica": "Commerciale, house e happy revival su due piani; musica dal vivo a cena",
+      "particolarita": [
+        "Si dorme in hotel: camera con colazione e check-out alle 14:00",
+        "Due piani: musica dal vivo sopra, DJ set sotto",
+        "Parcheggio custodito all'interno"
+      ],
+      "locandina": "media/hotel-mercure.jpg",
+      "stato": "disponibile",
+      "foto": [
+        {
+          "src": "media/foto/hotel-mercure-1.jpg",
+          "alt": "La tavola della cena di gala"
+        },
+        {
+          "src": "media/foto/hotel-mercure-2.jpg",
+          "alt": "La pista con i coriandoli"
+        }
+      ],
+      "formule": [
+        {
+          "tipo": "cena",
+          "nome": "Cena Diamond",
+          "include": "Dalle 20:30. Cena servita al ristorante del piano superiore con tavolo privato e musica dal vivo, vino (1 bottiglia ogni 3), cotechino e lenticchie. Accesso a tutte le aree: dal vivo sopra, DJ set sotto",
+          "prezzo": 155,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "cena",
+          "nome": "Cena Platinum",
+          "include": "Dalle 20:30. Cena spettacolo servita al piano inferiore, tavolo da 10 in sala disco riservato tutta la notte, vino (1 bottiglia ogni 3), cotechino e lenticchie",
+          "prezzo": 150,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "cena",
+          "nome": "Cena Gold",
+          "include": "Dalle 20:30. Cena servita al piano inferiore, tavolo da 10 in sala disco riservato tutta la notte, vino (1 bottiglia ogni 3), cotechino e lenticchie",
+          "prezzo": 135,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "serata",
+          "nome": "Ingresso Disco dalle 23:30",
+          "include": "Brindisi di mezzanotte, 1 drink e DJ set",
+          "prezzo": 50,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "serata",
+          "nome": "Ingresso Disco dalle 00:30",
+          "include": "1 drink e DJ set",
+          "prezzo": 35,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "camera",
+          "nome": "Camera doppia",
+          "include": "Colazione continentale fino alle 12:00, parcheggio gratuito finché c'è posto. Check-in dalle 14:00 del 31, check-out entro le 14:00 del 1° gennaio",
+          "prezzo": 200,
+          "prezzoNota": "a camera"
+        },
+        {
+          "tipo": "camera",
+          "nome": "Camera tripla",
+          "include": "Colazione continentale fino alle 12:00, parcheggio gratuito finché c'è posto. Check-in dalle 14:00 del 31, check-out entro le 14:00 del 1° gennaio",
+          "prezzo": 250,
+          "prezzoNota": "a camera"
+        }
+      ],
+      "menu": [
+        {
+          "titolo": "Menu di carne",
+          "portate": [
+            {
+              "nome": "Antipasto",
+              "piatti": [
+                "Carpaccio di punta d'anca con flan di topinambur e patate di Colfiorito, tartufo, guanciale croccante e fonduta di formaggi"
+              ]
+            },
+            {
+              "nome": "Primo piatto",
+              "piatti": [
+                "Ravioli ai sapori del bosco con porcini, pomodorini, burrata di Andria e gel di basilico"
+              ]
+            },
+            {
+              "nome": "Sorbetto",
+              "piatti": []
+            },
+            {
+              "nome": "Secondo piatto",
+              "piatti": [
+                "Manzo di razza marchigiana brasato lentamente al Cesanese"
+              ]
+            },
+            {
+              "nome": "Contorno",
+              "piatti": [
+                "Patate novelle al burro nocciola e cardoncelli, salvia e rosmarino"
+              ]
+            },
+            {
+              "nome": "Dessert",
+              "piatti": [
+                "Gran panettone e pandoro artigianale con crema homemade"
+              ]
+            },
+            {
+              "nome": "A mezzanotte",
+              "piatti": [
+                "Spumante per il brindisi",
+                "Lenticchie di Castelluccio e cotechino modenese"
+              ]
+            },
+            {
+              "nome": "Dalla cantina",
+              "piatti": [
+                "Vino bianco e rosso della cantina Mercure",
+                "Acqua naturale e minerale"
+              ]
+            }
+          ]
+        },
+        {
+          "titolo": "Menu di pesce",
+          "portate": [
+            {
+              "nome": "Antipasto",
+              "piatti": [
+                "Catalana di mare, mango e agrumi: gamberi, seppia e salmone marinato profumati agli agrumi, cipolla rossa in carpione, patate e gel al mango"
+              ]
+            },
+            {
+              "nome": "Primo piatto",
+              "piatti": [
+                "Pacchero al ragù di rana pescatrice, emulsione al rosmarino e polvere di olive nere"
+              ]
+            },
+            {
+              "nome": "Sorbetto",
+              "piatti": []
+            },
+            {
+              "nome": "Contorno",
+              "piatti": [
+                "Patate novelle al burro nocciola e cardoncelli, salvia e rosmarino"
+              ]
+            },
+            {
+              "nome": "Dessert",
+              "piatti": [
+                "Gran panettone e pandoro artigianale con crema homemade"
+              ]
+            },
+            {
+              "nome": "A mezzanotte",
+              "piatti": [
+                "Spumante per il brindisi",
+                "Lenticchie di Castelluccio e cotechino modenese"
+              ]
+            },
+            {
+              "nome": "Dalla cantina",
+              "piatti": [
+                "Vino bianco e rosso della cantina Mercure",
+                "Acqua naturale e minerale"
+              ]
+            }
+          ]
+        }
+      ],
+      "categoria": "hotel",
+      "nota": "Per chi dorme in hotel c'è la tassa di soggiorno di 7,50 € a persona per notte, da pagare sul posto."
+    },
+    {
       "id": "residenza-castelverde",
       "locale": "Residenza Castelverde",
       "zona": "Castelverde (Roma Est)",
@@ -1644,7 +1826,8 @@
           "nome": "Cena servita",
           "include": "Cena servita, tavolo riservato fino alle 00:00, 1 bottiglia di vino ogni 4 persone, brindisi di mezzanotte, cotechino e lenticchie",
           "prezzo": 130,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "serata",
@@ -2511,7 +2694,7 @@
     },
     {
       "d": "Si può dormire lì?",
-      "r": "All'Hotel Roma Aurelia Antica sì: le camere sono in fondo alla scheda, sotto «Camere», con il prezzo a camera. Al Castello Miramare il pernottamento è su richiesta."
+      "r": "All'Hotel Roma Aurelia Antica e all'Hotel Mercure sì: le camere sono in fondo alla scheda, sotto «Camere», con il prezzo a camera. Al Castello Miramare il pernottamento è su richiesta."
     },
     {
       "d": "Serve il documento?",

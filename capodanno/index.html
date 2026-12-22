@@ -193,6 +193,7 @@ a.riga .r-zona,a.riga .r-eta{color:var(--body)}
 .riga .r-da .unita{display:block;margin-top:1px;font-size:12.5px;font-weight:400;color:var(--muted)}
 .riga.testa .r-da{font-size:13px;font-weight:400;color:var(--muted)}
 .riga.is-out .r-nome,.riga.is-out .r-da{color:var(--muted)}
+.riga .r-da .finita{font-size:14px;font-weight:600;color:var(--muted)}
 
 .stato{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--ok)}
 .stato::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
@@ -368,6 +369,50 @@ body.lb-open{overflow:hidden}
 .lb.pianta{backdrop-filter:none;background:#060606}
 .lb.pianta .lb-cap{top:0;bottom:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 76px 12px 20px;text-align:left;background:rgba(4,4,4,.92)}
 
+/* "Consigliami tu" (Pier, 22/12/2026): poche domande, poi due o tre feste. Foglio dal basso sul telefono, finestra al centro da computer */
+.guida{position:fixed;inset:0;z-index:50;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:rgba(4,4,4,.82);color:var(--cream);align-items:center;justify-content:center}
+.guida[open]{display:flex}
+.guida::backdrop{background:transparent}
+.g-box{position:relative;display:flex;flex-direction:column;width:100%;max-width:640px;max-height:min(100%,860px);border:1px solid var(--line-strong);border-radius:6px;background:var(--ground-2);overflow:hidden;animation:g-su .3s cubic-bezier(.22,1,.36,1)}
+@keyframes g-su{from{opacity:0;transform:translateY(24px)}}
+.g-scorri{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:26px 28px 24px}
+.g-chiudi{position:absolute;top:14px;right:14px;z-index:1;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--cream);font-size:17px;line-height:1;cursor:pointer}
+.g-box h2{padding-right:52px;font-size:clamp(24px,3.4vw,30px);line-height:1.12}
+.g-box h2:focus{outline:none}
+.g-sotto{margin-top:8px;font-size:15.5px;color:var(--body)}
+.guida fieldset{min-width:0;margin:22px 0 0;padding:0;border:0}
+.guida legend,.g-num label{padding:0;margin-bottom:10px;font-size:16px;font-weight:600;line-height:1.3;color:var(--cream)}
+.guida legend small{font-size:13.5px;font-weight:400;color:var(--muted)}
+.g-scelte{display:flex;flex-wrap:wrap;gap:8px}
+.g-scelte label{position:relative;display:inline-flex;cursor:pointer}
+.g-scelte input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.g-scelte span{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border:1px solid var(--line-strong);border-radius:4px;font-size:15px;font-weight:500;line-height:1.2;color:var(--body);transition:border-color .16s,background-color .16s,color .16s}
+.g-scelte input:checked + span{border-color:var(--gold);background:rgba(240,197,107,.14);box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold)}
+.g-scelte input:focus-visible + span{outline:2px solid var(--gold);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.g-scelte label:hover span{border-color:var(--gold)}}
+.g-num{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;align-items:end}
+.g-num label{display:block}
+.g-num input{font:400 16px/1.4 var(--sans);color:var(--cream);background:var(--surface);border:1px solid var(--line-strong);border-radius:3px;padding:11px 14px;width:100%;min-width:0;min-height:48px}
+.g-num input::placeholder{color:var(--muted);opacity:1}
+.g-fondo{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:10px;padding:14px 28px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--ground-2)}
+.g-fondo .btn{flex:1 1 auto}
+.g-lista{list-style:none;margin:18px 0 0;padding:0}
+.g-lista li.g-festa{padding:20px 0;border-top:1px solid var(--line)}
+.g-gruppo{margin-top:22px;font-size:15px;font-weight:600;color:var(--gold)}
+.g-gruppo + .g-lista{margin-top:10px}
+.g-festa h3{font-size:22px;line-height:1.15}
+.g-dove{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.g-si{margin-top:10px;font-size:15px;line-height:1.5;color:var(--cream)}
+.g-no{margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--body)}
+.g-prezzi{list-style:none;margin:12px 0 0;padding:0}
+.g-prezzi li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px dotted var(--line-strong);font-size:15px;line-height:1.35;color:var(--body)}
+.g-prezzi b{flex:0 0 auto;max-width:50%;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums}
+.g-prezzi small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.g-azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.g-azioni .btn{min-height:44px}
+.g-nota{padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.g-link{align-self:flex-start;padding:8px 0;border:0;background:none;font:500 14.5px/1.3 var(--sans);color:var(--gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
 /* "Torna in cima" (Pier, 06/12/2026): compare dopo il primo schermo, in basso a destra; sul telefono sta sopra la barra WhatsApp */
 .su{
   position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:19;
@@ -415,6 +460,10 @@ body.lb-open{overflow:hidden}
   .posti-g span{display:none}
   .feste{padding-top:40px}
   .fo-nome{font-size:17px}
+  .guida{padding:0;align-items:flex-end}
+  .g-box{max-height:92dvh;border-width:1px 0 0;border-radius:12px 12px 0 0}
+  .g-scorri{padding:22px 18px 20px}
+  .g-fondo{padding-inline:18px}
   .fo-prezzo{font-size:20px}
   .fo-sotto .btn{min-height:44px}
   .form-grid{grid-template-columns:1fr}
@@ -529,7 +578,7 @@ body.lb-open{overflow:hidden}
         <div class="form-grid">
           <div class="field"><label for="nome">Nome e cognome</label><input id="nome" type="text" placeholder="Marco Rossi" autocomplete="name"></div>
           <div class="field"><label for="persone">Quante persone</label><input id="persone" type="number" inputmode="numeric" min="1" max="80" placeholder="4"></div>
-          <div class="field"><label for="locale">Locale</label><select id="locale"><option value="">Non ho deciso, consigliami tu</option></select></div>
+          <div class="field"><label for="locale">Locale</label><select id="locale"><option value="">Non ho deciso, consigliami tu</option></select><button type="button" class="g-link" id="guidaform">Non sai quale? Te la trovo con sei domande</button></div>
           <div class="field"><label for="formula">Formula</label><select id="formula"><option value="">Da decidere</option></select></div>
           <div class="field full"><label for="note">Note (facoltativo)</label><textarea id="note" placeholder="Siamo 6 ragazzi e 4 ragazze, vorremmo un tavolo vicino alla pista…"></textarea></div>
         </div>
@@ -581,6 +630,48 @@ body.lb-open{overflow:hidden}
   <p class="lb-cap" id="lbcap" hidden></p>
 </dialog>
 
+<dialog class="guida" id="guida" aria-labelledby="guida-t">
+  <div class="g-box">
+    <button type="button" class="g-chiudi" id="gchiudi" aria-label="Chiudi">✕</button>
+    <form id="gform" style="display:contents" novalidate>
+      <div class="g-scorri">
+        <h2 id="guida-t" tabindex="-1">Ti consiglio la festa</h2>
+        <p class="g-sotto">Rispondi solo a quello che ti interessa: ti propongo le feste più adatte.</p>
+        <fieldset><legend>Budget a persona</legend><div class="g-scelte">
+          <label><input type="radio" name="budget" value="50"><span>Fino a 50 €</span></label>
+          <label><input type="radio" name="budget" value="100"><span>Fino a 100 €</span></label>
+          <label><input type="radio" name="budget" value="150"><span>Fino a 150 €</span></label>
+          <label><input type="radio" name="budget" value="" checked><span>Anche di più</span></label>
+        </div></fieldset>
+        <div class="g-num">
+          <div><label for="gpersone">Quanti siete</label><input id="gpersone" type="number" inputmode="numeric" min="1" max="80" placeholder="6"></div>
+          <div><label for="geta">Età del più giovane</label><input id="geta" type="number" inputmode="numeric" min="14" max="99" placeholder="22"></div>
+        </div>
+        <fieldset><legend>Che posto cerchi <small>(anche più di uno)</small></legend><div class="g-scelte" id="gposti"></div></fieldset>
+        <fieldset><legend>Che musica vuoi <small>(anche più di una)</small></legend><div class="g-scelte" id="gmusica"></div></fieldset>
+        <fieldset><legend>Età media che cerchi nel locale</legend><div class="g-scelte">
+          <label><input type="radio" name="fascia" value="18-25"><span>18–25</span></label>
+          <label><input type="radio" name="fascia" value="25-35"><span>25–35</span></label>
+          <label><input type="radio" name="fascia" value="35+"><span>Dai 35 in su</span></label>
+          <label><input type="radio" name="fascia" value="" checked><span>Non importa</span></label>
+        </div></fieldset>
+      </div>
+      <div class="g-fondo"><button type="submit" class="btn btn-primary">Trova la mia festa</button></div>
+    </form>
+    <div id="gesito" style="display:contents" hidden>
+      <div class="g-scorri" id="gscorri">
+        <h2 id="gtit" tabindex="-1"></h2>
+        <p class="g-sotto" id="gsotto"></p>
+        <div id="glista"></div>
+      </div>
+      <div class="g-fondo">
+        <button type="button" class="btn btn-ghost" id="gcambia">Cambia risposte</button>
+        <a class="btn btn-ghost" id="gwa" href="https://wa.me/393204226887" target="_blank" rel="noopener">Chiedi a me</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <button type="button" class="su" id="su" aria-label="Torna in cima alla pagina"><span aria-hidden="true">↑</span> Torna in cima</button>
 
 <script>
@@ -595,6 +686,8 @@ body.lb-open{overflow:hidden}
         "eta": "20+ donne, 22+ uomini", vuoto = "Chiedimi in chat"
         "indirizzo": "Via …, 10",       facoltativo: esce nella riga "Dove"
         "particolarita": ["…", "…"],    facoltativo: 2-3 cose che ha solo questa festa, in evidenza sotto il nome
+        "etaMedia": ["18-25","25-35"],  facoltativo: l'età media di chi ci va ("18-25", "25-35", "35+"), per "Consigliami tu". La dice Pier;
+                                        senza, "Consigliami tu" si regola con l'età minima e non scrive nessuna età media
         "orari": "…", "musica": "…", "dressCode": "…", "nota": "…",   facoltativi
         "locandina": "media/opus.jpg",  facoltativa, 720px di larghezza, dentro capodanno/media/
         "foto": [ { "src": "media/foto/opus-1.jpg", "alt": "La sala" } ],   facoltative: la sezione "Foto" della scheda, al massimo 1000px
@@ -741,16 +834,21 @@ body.lb-open{overflow:hidden}
     return out;
   }
   function statoDi(e){ return STATI[e.stato] ? e.stato : "disponibile"; }
+  // tutte le formule di un tipo esaurite (es. le cene del Blume): nel colpo d'occhio quel tipo non si propone più
+  function finito(e, tipo){
+    var fs = e.formule.filter(function(f){ return f.tipo === tipo; });
+    return !!tipo && fs.length > 0 && fs.every(function(f){ return f.stato === "soldout"; });
+  }
 
   function visibili(){
     var out = EVENTI.filter(function(e){
       return (!filtro.cat || catDi(e)[0] === filtro.cat) &&
              (!filtro.zona || e.zona === filtro.zona) &&
              (!filtro.tipo || e.formule.some(function(f){ return f.tipo === filtro.tipo; })) &&
-             (!filtro.posti || statoDi(e) !== "soldout");
+             (!filtro.posti || (statoDi(e) !== "soldout" && !finito(e, filtro.tipo)));
     });
     var peso = function(e){ return (statoDi(e) === "soldout" ? 2 : e.inEvidenza ? 0 : 1); };
-    var out2 = function(e){ return statoDi(e) === "soldout" ? 1 : 0; };
+    var out2 = function(e){ return statoDi(e) === "soldout" || finito(e, filtro.tipo) ? 1 : 0; };
     out.sort(function(a, b){
       // i sold out stanno sempre in fondo, qualunque sia l'ordine scelto
       if(out2(a) !== out2(b)) return out2(a) - out2(b);
@@ -771,10 +869,10 @@ body.lb-open{overflow:hidden}
   function rigaHtml(e){
     var st = statoDi(e), min = minimo(e, filtro.tipo);
     return '<a class="riga' + (st === "soldout" ? " is-out" : "") + '" href="#' + esc(e.id) + '">' +
-      '<span class="r-nome">' + esc(e.locale) + '<small>' + [catDi(e)[3]].concat(gruppi(e).map(function(g){ return g.breve; })).join(" · ") + '</small></span>' +
+      '<span class="r-nome">' + esc(e.locale) + '<small>' + [catDi(e)[3]].concat(gruppi(e).filter(function(g){ return !finito(e, g.tipo); }).map(function(g){ return g.breve; })).join(" · ") + '</small></span>' +
       '<span class="r-zona">' + esc(e.zona) + '</span>' +
       '<span class="r-eta">' + (e.eta ? esc(e.eta) : "Età: chiedimi") + '</span>' +
-      '<span class="r-da">' + (min ? '<small>da</small> ' + euro(min.prezzo) + (min.unita ? '<span class="unita">a ' + min.unita + '</span>' : "") : '<small>chiedimi</small>') + '</span>' +
+      '<span class="r-da">' + (st !== "soldout" && finito(e, filtro.tipo) ? '<span class="finita">Esaurita</span>' : min ? '<small>da</small> ' + euro(min.prezzo) + (min.unita ? '<span class="unita">a ' + min.unita + '</span>' : "") : '<small>chiedimi</small>') + '</span>' +
       (st === "disponibile" ? (conStati() ? "<span></span>" : "") : '<span class="stato" data-s="' + st + '">' + STATI[st] + '</span>') + '</a>';
   }
   function infoHtml(label, val, vuoto){
@@ -929,6 +1027,7 @@ body.lb-open{overflow:hidden}
     var nome = $("nome").value.trim(), note = $("note").value.trim(), n = persone(), l = ["Ciao Pier! Capodanno 🥂", ""];
     if(nome) l.push("Nome: " + nome);
     l.push("Locale: " + (e ? e.locale : "da decidere, consigliami tu"));
+    if(!e) l = l.concat(risposteTxt());
     if(f){ var p = prezzoTxt(f); l.push("Formula: " + (f.nome || TIPI[f.tipo]) + (p ? ", " + p + (f.prezzoNota ? " " + f.prezzoNota : "") : "")); }
     if(e && statoDi(e) === "soldout") l.push("Richiesta: lista d'attesa");
     if(n) l.push("Persone: " + n);
@@ -956,6 +1055,154 @@ body.lb-open{overflow:hidden}
     $("prenota").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
   }
 
+  /* ---- "Consigliami tu" (Pier, 22/12/2026) ----
+     Budget, età, quanti siete, tipo di posto, musica ed età media: tutte facoltative. Si usano solo i dati di eventi.json.
+     Non si scavalcano mai: sold out, età minima e numero minimo di persone di un tavolo. Budget e tipo di posto si allargano
+     solo se le feste giuste sono meno di due, e allora la scheda lo dice. Musica ed età media servono a ordinare:
+     se di una festa non si sanno, si scrive, non si indovina. */
+  var MUSICHE = [
+    ["commerciale", "Commerciale e hit", /commerciale|\bhits?\b/i],
+    ["house", "House", /house/i],
+    ["latina", "Reggaeton e latina", /reggaeton|latin/i],
+    ["urban", "Trap e urban", /\btrap\b|urban/i],
+    ["revival", "Anni 70, 80, 90 e 2000", /revival|vintage|\b70\/80|anni (70|80|90|2000)/i],
+    ["live", "Musica dal vivo", /dal vivo|\blive\b|piano ?bar|karaoke|cantante/i]
+  ];
+  var FASCE = {"18-25":"18–25", "25-35":"25–35", "35+":"dai 35 in su"};
+  var RISP = null;   // le ultime risposte, finiscono anche nel messaggio WhatsApp
+  function musicheDi(e){ return MUSICHE.filter(function(m){ return m[2].test(e.musica || ""); }).map(function(m){ return m[0]; }); }
+  function nomeMusica(k){ return MUSICHE.filter(function(m){ return m[0] === k; })[0][1]; }
+  // l'età minima più bassa e più alta scritte nella scheda ("Donne 19+, uomini 21+" → 19 e 21); null se non c'è
+  function etaDi(e){ var n = (String(e.eta || "").match(/\d+/g) || []).map(Number); return n.length ? {min:Math.min.apply(null, n), max:Math.max.apply(null, n)} : null; }
+  // l'età media data da Pier; senza, ciò che si può dire dall'età minima (chi entra dai 30 non cerca i ventenni). [] = non si sa
+  function fasceDi(e){
+    if(e.etaMedia) return [].concat(e.etaMedia);
+    var a = etaDi(e);
+    if(!a || a.max < 22) return [];
+    return a.max >= 30 ? ["25-35", "35+"] : a.max >= 24 ? ["25-35"] : ["18-25", "25-35"];
+  }
+  // quanto costa a testa una formula per n persone; null se è esaurita, è una camera o in quanti siete non si può prendere
+  function aTesta(f, n){
+    var u = unitaDi(f), m = /(?:minimo|tavoli da) (\d+)/.exec(f.prezzoNota || ""), min = m ? +m[1] : 0;
+    if(!haPrezzo(f) || f.stato === "soldout" || f.tipo === "camera" || (n && n < min)) return null;
+    if(u === "persona") return f.prezzo;
+    if(u === "tavolo" && f.persone > 0) return min || !n ? f.prezzo / f.persone : Math.ceil(n / f.persone) * f.prezzo / n;
+    return null;
+  }
+  // per ogni gruppo (cena, pista, tavoli) la formula che costa meno a testa entro il budget
+  function proposte(e, n, budget){
+    return gruppi(e).map(function(g){
+      var best = null;
+      g.formule.forEach(function(x){ var c = aTesta(x[0], n); if(c != null && c <= budget && (!best || c < best.costo)) best = {f:x[0], costo:c, gruppo:g.nome}; });
+      return best;
+    }).filter(Boolean);
+  }
+  function consiglia(r){
+    var budget = r.budget || Infinity;
+    var tutte = EVENTI.filter(function(e){
+      var a = etaDi(e);
+      return statoDi(e) !== "soldout" && !(r.eta && a && r.eta < a.min) && proposte(e, r.persone, Infinity).length;
+    }).map(function(e){
+      var x = {e:e, si:[], no:[], punti:0}, a = etaDi(e), mus = musicheDi(e), fas = fasceDi(e);
+      x.formule = proposte(e, r.persone, budget);
+      x.fuoriBudget = !x.formule.length;
+      if(x.fuoriBudget) x.formule = proposte(e, r.persone, Infinity).sort(function(p, q){ return p.costo - q.costo; }).slice(0, 1);
+      x.fuoriPosto = r.posti.length > 0 && r.posti.indexOf(catDi(e)[0]) < 0;
+      if(r.budget && !x.fuoriBudget) x.si.push("nel tuo budget");
+      if(r.posti.length && !x.fuoriPosto) x.si.push(catDi(e)[0] === "altro" ? "il tipo di posto che cerchi" : catDi(e)[3].toLowerCase());
+      if(x.fuoriBudget) x.no.push("Costa più del tuo budget");
+      if(x.fuoriPosto) x.no.push("È un altro tipo di posto: " + catDi(e)[3].toLowerCase());
+      if(r.musica.length){
+        var ok = r.musica.filter(function(k){ return mus.indexOf(k) >= 0; });
+        if(ok.length){ x.punti += 2 + ok.length; x.si.push(ok.map(nomeMusica).join(", ").toLowerCase()); }
+        else if(mus.length){ x.punti -= 2; x.no.push("Musica diversa: " + e.musica); }
+        else x.no.push("Musica: " + (e.musica ? e.musica + ", il genere te lo dico in chat" : "te la dico in chat"));
+      }
+      if(r.fascia){
+        if(fas.indexOf(r.fascia) >= 0){ x.punti += 2; if(e.etaMedia) x.si.push("età media " + fas.map(function(k){ return FASCE[k]; }).join(" e ")); }
+        else if(fas.length) x.punti -= 3;
+      }
+      if(!a){ x.punti -= 1; x.no.push("Età minima: te la confermo in chat"); }
+      else if(r.eta && r.eta < a.max) x.no.push("Attenzione all'età minima: " + e.eta.charAt(0).toLowerCase() + e.eta.slice(1));
+      if(e.inEvidenza) x.punti += .5;
+      // a parità, meglio chi usa bene il budget che la formula più povera
+      if(r.budget && !x.fuoriBudget) x.punti += Math.max.apply(null, x.formule.map(function(p){ return p.costo; })) / r.budget;
+      x.min = Math.min.apply(null, x.formule.map(function(p){ return p.costo; }));
+      return x;
+    });
+    var giuste = tutte.filter(function(x){ return !x.fuoriBudget && !x.fuoriPosto; }).sort(function(a, b){ return b.punti - a.punti || a.e._i - b.e._i; }).slice(0, 3);
+    var vicine = giuste.length > 1 ? [] : tutte.filter(function(x){ return x.fuoriBudget !== x.fuoriPosto; }).sort(function(a, b){
+      // prima quelle nel budget ma in un altro tipo di posto, poi le meno care tra quelle fuori budget
+      return (a.fuoriBudget - b.fuoriBudget) || (a.fuoriBudget ? a.min - b.min : b.punti - a.punti) || a.e._i - b.e._i;
+    }).slice(0, 3 - giuste.length);
+    return {giuste:giuste, vicine:vicine};
+  }
+  function risposteTxt(){
+    var r = RISP, l = [];
+    if(!r) return l;
+    if(r.budget) l.push("Budget: fino a " + euro(r.budget) + " a persona");
+    if(r.eta) l.push("Il più giovane ha " + r.eta + " anni");
+    if(r.posti.length) l.push("Posto: " + CATEGORIE.filter(function(c){ return r.posti.indexOf(c[0]) >= 0; }).map(function(c){ return c[1].toLowerCase(); }).join(", "));
+    if(r.musica.length) l.push("Musica: " + r.musica.map(nomeMusica).join(", ").toLowerCase());
+    if(r.fascia) l.push("Età media che cerco: " + FASCE[r.fascia]);
+    return l;
+  }
+  function propostaHtml(x, n){
+    var e = x.e, si = x.si.join(" · ");
+    return '<li class="g-festa"><h3>' + esc(e.locale) + '</h3><p class="g-dove">' + esc(catDi(e)[3]) + " · " + esc(e.zona) + " · " + (e.eta ? "Età " + esc(e.eta.charAt(0).toLowerCase() + e.eta.slice(1)) : "Età: chiedimi") + '</p>' +
+      (si ? '<p class="g-si">Va bene per te: ' + esc(si) + '</p>' : "") +
+      x.no.map(function(t){ return '<p class="g-no">' + esc(t) + '</p>'; }).join("") +
+      '<ul class="g-prezzi">' + x.formule.map(function(p){
+        var testa = unitaDi(p.f) === "tavolo" ? ", circa " + euro(Math.round(p.costo)) + " a testa" + (n && !/minimo/.test(p.f.prezzoNota) ? " in " + n : "") : "";
+        return '<li><span>' + esc(p.f.nome) + '<small>' + p.gruppo + '</small></span><b>' + unito(prezzoTxt(p.f)) + '<small>' + unito((p.f.prezzoNota || "") + testa) + '</small></b></li>';
+      }).join("") + '</ul>' +
+      '<div class="g-azioni"><button type="button" class="btn btn-primary btn-small" data-book="' + esc(e.id) + '">Prenota</button><button type="button" class="btn btn-ghost btn-small" data-gvedi="' + esc(e.id) + '">Vedi la festa</button></div></li>';
+  }
+  function leggiRisposte(){
+    var val = function(n){ var x = $("gform").querySelector('[name="' + n + '"]:checked'); return x ? x.value : ""; };
+    var piu = function(n){ return Array.prototype.map.call($("gform").querySelectorAll('[name="' + n + '"]:checked'), function(x){ return x.value; }); };
+    var num = function(id){ var n = parseInt($(id).value, 10); return n > 0 ? n : 0; };
+    return {budget:+val("budget") || 0, persone:Math.min(80, num("gpersone")), eta:num("geta"), posti:piu("gposto"), musica:piu("gmus"), fascia:val("fascia")};
+  }
+  function mostraGuida(esito){
+    $("gform").hidden = esito; $("gesito").hidden = !esito;
+    $("guida").setAttribute("aria-labelledby", esito ? "gtit" : "guida-t");
+  }
+  function mostraEsito(){
+    var r = RISP = leggiRisposte(), x = consiglia(r), n = x.giuste.length, minorenne = r.eta && r.eta < 18;
+    if(minorenne){ x = {giuste:[], vicine:[]}; n = 0; }
+    $("gtit").textContent = minorenne ? "Si entra dai 18 anni" : n > 1 ? "Queste fanno per te" : n ? "Questa fa per te" : x.vicine.length ? "Nessuna ha proprio tutto" : "Nessuna festa va bene";
+    $("gsotto").textContent = minorenne ? "Serve il documento originale, per tutte le feste della lista." :
+      n && !r.persone && !risposteTxt().length ? "Non hai scelto niente, quindi parto dalle prime della lista. Con qualche risposta in più scelgo meglio." :
+      n ? "Scelte con le tue risposte. Se vuoi un parere, scrivimi." : x.vicine.length ? "Queste sono le più vicine a quello che cerchi." : "Prova a cambiare qualche risposta, oppure scrivimi: vedo io cosa si può fare.";
+    var html = n ? '<ul class="g-lista">' + x.giuste.map(function(y){ return propostaHtml(y, r.persone); }).join("") + '</ul>' : "";
+    if(x.vicine.length) html += (n ? '<p class="g-gruppo">Vicine a quello che cerchi</p>' : "") + '<ul class="g-lista">' + x.vicine.map(function(y){ return propostaHtml(y, r.persone); }).join("") + '</ul>';
+    if(r.fascia && (n || x.vicine.length) && x.giuste.concat(x.vicine).some(function(y){ return !y.e.etaMedia; }))
+      html += '<p class="g-nota">Dove l\'età media non è scritta mi sono regolato con l\'età minima. Se vuoi sapere che gente c\'è di solito, scrivimi.</p>';
+    $("glista").innerHTML = html;
+    var l = ["Ciao Pier! Mi consigli una festa per Capodanno? 🥂", ""].concat(r.persone ? ["Persone: " + r.persone] : [], risposteTxt());
+    $("gwa").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(l.join("\n").trim());
+    if(r.persone) $("persone").value = r.persone;
+    update();
+    mostraGuida(true); $("gscorri").scrollTop = 0; $("gtit").focus({preventScroll:true});
+    track("capodanno-consiglia-" + (n ? "trovate" : x.vicine.length ? "vicine" : "nessuna"));
+  }
+  var gPrima = null;
+  function apriGuida(){
+    gPrima = document.activeElement; mostraGuida(false);
+    var g = $("guida");
+    if(g.showModal) g.showModal(); else g.setAttribute("open", "");
+    document.body.classList.add("lb-open"); $("guida-t").focus({preventScroll:true});
+    track("capodanno-consiglia-apri");
+  }
+  // guidaChiusa subito, senza aspettare l'evento "close": la pagina deve poter scorrere già nello stesso clic
+  function chiudiGuida(){ var g = $("guida"); if(g.close) g.close(); else g.removeAttribute("open"); guidaChiusa(); }
+  function guidaChiusa(){
+    document.body.classList.remove("lb-open");
+    if(gPrima && gPrima.focus) gPrima.focus({preventScroll:true});
+    gPrima = null;
+  }
+
   function avvia(p){
     EVENTI = ((p && p.eventi) || []).filter(function(e){ return e && e.locale && e.zona; });
     EVENTI.forEach(function(e, i){
@@ -972,6 +1219,10 @@ body.lb-open{overflow:hidden}
     $("postig").innerHTML = '<button type="button" data-cat="" aria-pressed="true"><strong>Tutti</strong><span>Tutte le feste</span></button>' +
       cats.map(function(c){ return '<button type="button" data-cat="' + c[0] + '" aria-pressed="false"><strong>' + c[1] + '</strong><span>' + c[2] + '</span></button>'; }).join("");
     $("posti").hidden = cats.length < 2;
+    $("gposti").innerHTML = cats.map(function(c){ return '<label><input type="checkbox" name="gposto" value="' + c[0] + '"><span>' + c[1] + '</span></label>'; }).join("");
+    // solo i generi che almeno una festa ha
+    $("gmusica").innerHTML = MUSICHE.filter(function(m){ return EVENTI.some(function(e){ return musicheDi(e).indexOf(m[0]) >= 0; }); })
+      .map(function(m){ return '<label><input type="checkbox" name="gmus" value="' + m[0] + '"><span>' + m[1] + '</span></label>'; }).join("");
     $("locale").innerHTML = '<option value="">Non ho deciso, consigliami tu</option>' + EVENTI.map(function(e){
       return '<option value="' + esc(e.id) + '">' + esc(e.locale) + (statoDi(e) === "soldout" ? " (sold out, lista d'attesa)" : "") + '</option>';
     }).join("");
@@ -1116,7 +1367,28 @@ body.lb-open{overflow:hidden}
   $("locale").addEventListener("change", function(){ riempiFormule(); update(); });
   ["nome","formula","persone","note"].forEach(function(id){ $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
   $("form").addEventListener("submit", function(ev){ ev.preventDefault(); });
-  $("consiglia").addEventListener("click", function(){ $("locale").value = ""; riempiFormule(); update(); });
+  // senza feste caricate il pulsante resta il link al modulo
+  $("consiglia").addEventListener("click", function(ev){
+    if(EVENTI.length){ ev.preventDefault(); apriGuida(); }
+    else { $("locale").value = ""; riempiFormule(); update(); }
+  });
+  $("guidaform").addEventListener("click", function(){ if(EVENTI.length) apriGuida(); });
+  $("gform").addEventListener("submit", function(ev){ ev.preventDefault(); mostraEsito(); });
+  $("gcambia").addEventListener("click", function(){ mostraGuida(false); $("guida-t").focus({preventScroll:true}); });
+  $("gchiudi").addEventListener("click", chiudiGuida);
+  $("guida").addEventListener("close", guidaChiusa);
+  $("gwa").addEventListener("click", function(){ track("capodanno-whatsapp-consiglia"); });
+  $("guida").addEventListener("click", function(ev){
+    if(ev.target === $("guida")){ chiudiGuida(); return; }
+    // "Prenota" lo gestisce il clic generale della pagina: qui si chiude solo la finestra, prima che la pagina scorra al modulo
+    if(ev.target.closest("[data-book]")){ gPrima = null; chiudiGuida(); return; }
+    var v = ev.target.closest("[data-gvedi]");
+    if(!v) return;
+    gPrima = null; chiudiGuida();
+    var el = document.getElementById(v.dataset.gvedi);
+    if(!el){ $("azzera").click(); el = document.getElementById(v.dataset.gvedi); }   // era nascosta da un filtro
+    if(el){ el.scrollIntoView({behavior: reduce ? "auto" : "smooth"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); history.replaceState(null, "", "#" + el.id); }
+  });
   // Il PDF riassuntivo si crea con .claude/pdf-capodanno.py; si contano i download dai due pulsanti.
   document.addEventListener("click", function(ev){ var a = ev.target.closest && ev.target.closest("#scaricapdf, #pdflista, #scaricafile, #filelista"); if(a) track("capodanno-pdf-" + a.id); });
   // "Scarica" (Pier, 16/12/2026: su iPhone in Safari il download non partiva): Safari sa mostrare i PDF e spesso ignora
