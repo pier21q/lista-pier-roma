@@ -943,7 +943,7 @@ body.lb-open{overflow:hidden}
     return gs.map(function(g){
       return '<section class="fo-gruppo' + (filtro.tipo && g.tipo !== filtro.tipo ? " dim" : "") + '"><h4>' + g.nome + '</h4><ul class="formule">' +
         g.formule.map(function(x){ return formulaHtml(e, x[0], x[1], so); }).join("") + '</ul>' +
-        (g.tipo === "tavolo" && piante(e).length ? '<button type="button" class="pianta-btn" data-pianta="' + esc(e.id) + '">' +
+        (g.tipo === "tavolo" && piante(e).length && !so && !finito(e, "tavolo") ? '<button type="button" class="pianta-btn" data-pianta="' + esc(e.id) + '">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>' +
           'Guarda la piantina e scegli il tavolo</button>' : "") + '</section>';
     }).join("");

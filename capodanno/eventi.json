@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-22",
+  "aggiornato": "2026-12-27",
   "eventi": [
     {
       "id": "room-26",
@@ -45,7 +45,8 @@
           "include": "Prime file 120 €, zona M 100 €, zona L 90 €, bis 80 €",
           "prezzo": 80,
           "prezzoDa": true,
-          "prezzoNota": "a persona, tavoli da 15 persone"
+          "prezzoNota": "a persona, tavoli da 15 persone",
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
@@ -53,7 +54,8 @@
           "include": "Prime file 120 €, fascia intermedia 100 €, bis 80 €",
           "prezzo": 80,
           "prezzoDa": true,
-          "prezzoNota": "a persona, tavoli da 15 persone"
+          "prezzoNota": "a persona, tavoli da 15 persone",
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
@@ -61,7 +63,8 @@
           "include": "Da 10 a 15/18 persone. Secondo il tavolo: 60, 80, 100 o 120 €",
           "prezzo": 60,
           "prezzoDa": true,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         }
       ],
       "categoria": "discoteca"
@@ -237,11 +240,9 @@
       "titolo": "The Art of Midnight",
       "indirizzo": "Viale del Galoppatoio, Villa Borghese",
       "particolarita": [
-        "Il club dentro Villa Borghese, con tante sale e tavoli intorno alle due console",
-        "Tavoli da 1.000 € a 6.000 €: la parte più grande del prezzo è da spendere in bottiglie",
+        "Il club dentro Villa Borghese, con tante sale e due console",
         "Buffet con sushi, tempura, risotto ai porcini e dolci natalizi"
       ],
-      "nota": "Ogni tavolo è al massimo da 10 persone. Il tavolo è prenotato quando la direzione accetta la prenotazione completa dei nomi e dell'età di tutti.",
       "stato": "disponibile",
       "formule": [
         {
@@ -257,7 +258,8 @@
           "include": "Posizionamento 400 € più 600 € da spendere in bottiglie",
           "prezzo": 1000,
           "prezzoNota": "a tavolo, massimo 10 persone",
-          "persone": 10
+          "persone": 10,
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
@@ -265,7 +267,8 @@
           "include": "Posizionamento 500 € più 700 € da spendere in bottiglie",
           "prezzo": 1200,
           "prezzoNota": "a tavolo, massimo 10 persone",
-          "persone": 10
+          "persone": 10,
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
@@ -273,7 +276,8 @@
           "include": "Posizionamento 600 € più 800 € da spendere in bottiglie",
           "prezzo": 1400,
           "prezzoNota": "a tavolo, massimo 10 persone",
-          "persone": 10
+          "persone": 10,
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
@@ -281,7 +285,8 @@
           "include": "Posizionamento 800 € più 1.000 € da spendere in bottiglie",
           "prezzo": 1800,
           "prezzoNota": "a tavolo, massimo 10 persone",
-          "persone": 10
+          "persone": 10,
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
@@ -289,7 +294,8 @@
           "include": "Posizionamento 1.000 € più 1.500 € da spendere in bottiglie",
           "prezzo": 2500,
           "prezzoNota": "a tavolo, massimo 10 persone",
-          "persone": 10
+          "persone": 10,
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
@@ -297,7 +303,8 @@
           "include": "Posizionamento 2.000 € più 4.000 € da spendere in bottiglie",
           "prezzo": 6000,
           "prezzoNota": "a tavolo, massimo 10 persone",
-          "persone": 10
+          "persone": 10,
+          "stato": "soldout"
         }
       ],
       "menu": [
@@ -1352,91 +1359,82 @@
       "categoria": "discoteca",
       "zona": "Pietralata",
       "titolo": "Tre sale e open bar per tutta la notte",
-      "eta": "19+",
+      "eta": "18+",
       "indirizzo": "Via di Pietralata 159",
       "particolarita": [
         "Tre sale: House e Commerciale nella Sala Lanificio, Urban e Reggaeton nella Sala Tappezzerie, Hits e Commerciale nella Sala River Loft",
         "Open bar compreso in ogni formula: vino e birra a cena, vino, birra e long drink dopo cena",
         "Spazio industriale, con i tavoli sui palchi (Primo Palco e Palco Console)"
       ],
-      "orari": "Cena dalle 20:30, pista dalle 23:00 o dalle 00:30",
+      "orari": "Ingresso dopo la mezzanotte",
       "musica": "House e Commerciale (Sala Lanificio), Urban e Reggaeton (Sala Tappezzerie), Hits e Commerciale (Sala River Loft)",
       "dressCode": "Curato ed elegante",
-      "nota": "Selezione all'ingresso. I tavoli sono da 10 persone: i gruppi più piccoli vengono messi insieme ad altri.",
-      "stato": "disponibile",
+      "nota": "Selezione all'ingresso.",
+      "stato": "ultimi",
       "formule": [
         {
           "tipo": "cena",
           "nome": "Cena a buffet, primi 90 posti",
           "include": "Dalle 20:30. Buffet con antipasto, 2 mezzi primi, secondo, contorno e dolci, open bar vino e birra, brindisi di mezzanotte con spumante, cotechino e lenticchie, dopocena in tutte le sale",
           "prezzo": 59,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "cena",
           "nome": "Cena a buffet, ultimi 90 posti",
           "include": "Dalle 20:30. Buffet con antipasto, 2 mezzi primi, secondo, contorno e dolci, open bar vino e birra, brindisi di mezzanotte con spumante, cotechino e lenticchie, dopocena in tutte le sale",
           "prezzo": 69,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
           "nome": "Tavolo cena + dopocena, Primo Palco",
           "include": "Dalle 20:30. Tavolo riservato tutta la notte in zona Primo Palco, cena a buffet (antipasto, 2 mezzi primi, secondo, contorno e dolci), open bar vino e birra, brindisi di mezzanotte con spumante, 60 € a persona di consumazione, cotechino e lenticchie, dopocena in tutte le sale",
           "prezzo": 119,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
           "nome": "Tavolo cena + dopocena, Palco Console",
           "include": "Dalle 20:30. Tavolo riservato tutta la notte in zona Palco Console, cena a buffet (antipasto, 2 mezzi primi, secondo, contorno e dolci), open bar vino e birra, brindisi di mezzanotte con spumante, 80 € a persona di consumazione, cotechino e lenticchie, dopocena in tutte le sale",
           "prezzo": 139,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
           "nome": "Tavolo cena + dopocena, Palco Console Fronte",
           "include": "Dalle 20:30. Tavolo riservato tutta la notte in zona Palco Console Fronte, cena a buffet (antipasto, 2 mezzi primi, secondo, contorno e dolci), open bar vino e birra, brindisi di mezzanotte con spumante, 100 € a persona di consumazione, cotechino e lenticchie, dopocena in tutte le sale",
           "prezzo": 159,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
-          "tipo": "tavolo",
-          "nome": "Tavolo dopocena, Primo Palco",
-          "include": "Dopo cena, solo se i tavoli non sono finiti a cena. Tavolo in zona Primo Palco",
-          "prezzo": 700,
-          "prezzoNota": "a tavolo, massimo 10 persone",
-          "persone": 10
-        },
-        {
-          "tipo": "tavolo",
-          "nome": "Tavolo dopocena, Palco Console",
-          "include": "Dopo cena, solo se i tavoli non sono finiti a cena. Tavolo in zona Palco Console",
-          "prezzo": 900,
-          "prezzoNota": "a tavolo, massimo 10 persone",
-          "persone": 10
-        },
-        {
-          "tipo": "tavolo",
-          "nome": "Tavolo dopocena, Palco Console Fronte",
-          "include": "Dopo cena, solo se i tavoli non sono finiti a cena. Tavolo in zona Palco Console Fronte",
-          "prezzo": 1200,
-          "prezzoNota": "a tavolo, massimo 10 persone",
-          "persone": 10
+          "tipo": "serata",
+          "nome": "Ingresso dopo la mezzanotte",
+          "include": "Open bar, DJ set in tutte le sale",
+          "prezzo": 55,
+          "prezzoNota": "a persona",
+          "stato": "ultimi"
         },
         {
           "tipo": "serata",
           "nome": "Ingresso dalle 23:00",
           "include": "Brindisi di mezzanotte con spumante, open bar vino, birra e long drink, DJ set in tutte le sale",
           "prezzo": 45,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "serata",
           "nome": "Ingresso dalle 00:30",
           "include": "Open bar vino, birra e long drink, DJ set in tutte le sale",
           "prezzo": 35,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         }
       ]
     },
@@ -1654,21 +1652,24 @@
           "nome": "Cena servita sul rooftop",
           "include": "Dalle 20:30. Cena servita, tavolo riservato tutta la notte, 1 bottiglia di vino ogni 4 persone, brindisi di mezzanotte, 50 € a persona di credito da spendere in bottiglie, DJ set",
           "prezzo": 210,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "cena",
           "nome": "Cena servita",
           "include": "Dalle 20:30. Cena servita, tavolo riservato fino alle 00:00, 1 bottiglia di vino ogni 4 persone, brindisi di mezzanotte, DJ set",
           "prezzo": 160,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "cena",
           "nome": "Cena a buffet",
           "include": "Dalle 20:30. Buffet, 1 drink, brindisi di mezzanotte, DJ set",
           "prezzo": 80,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "serata",
@@ -2354,28 +2355,31 @@
         "Chi arriva alle 22:30 ha il buffet natalizio e il brindisi di mezzanotte"
       ],
       "locandina": "media/hotel-hilton.jpg",
-      "stato": "disponibile",
+      "stato": "soldout",
       "formule": [
         {
           "tipo": "cena",
           "nome": "Gran Cenone, Cena di Gala",
           "include": "Percorso di cena con un vino in abbinamento a ogni portata (il menu è qui sotto), acqua e caffè",
           "prezzo": 190,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "serata",
           "nome": "Ingresso dalle 22:30",
           "include": "Un drink, brindisi di mezzanotte e buffet natalizio",
           "prezzo": 40,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "serata",
           "nome": "Ingresso dopo la mezzanotte",
           "include": "Un drink",
           "prezzo": 30,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         }
       ],
       "menu": [
