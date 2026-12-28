@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-27",
+  "aggiornato": "2026-12-28",
   "eventi": [
     {
       "id": "room-26",
@@ -425,6 +425,71 @@
       "piantina": {
         "src": "media/piantine/teatro-yugen.jpg",
         "alt": "Piantina dei tavoli del Teatro Yugen: i colori dicono il prezzo, la legenda è in basso a destra"
+      }
+    },
+    {
+      "id": "jolie",
+      "locale": "Jolie Club",
+      "categoria": "discoteca",
+      "zona": "Piazza Fiume",
+      "titolo": "New Year's Eve 2027",
+      "indirizzo": "Via Velletri 13",
+      "orari": "Dalle 23:00",
+      "particolarita": [
+        "Il club di Via Velletri, in centro, a due passi da Piazza Fiume",
+        "Tre consolle, una nella Saletta",
+        "Donne: ingresso e accesso al privé a 50 €"
+      ],
+      "locandina": "media/jolie.jpg",
+      "stato": "disponibile",
+      "formule": [
+        {
+          "tipo": "serata",
+          "nome": "Ingresso dalle 23:00",
+          "include": "Brindisi di mezzanotte e un drink",
+          "prezzo": 50,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "serata",
+          "nome": "Ingresso dalle 00:30",
+          "include": "Un drink",
+          "prezzo": 40,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "serata",
+          "nome": "Donne: ingresso e accesso al privé",
+          "include": "Bracciale privé e un drink",
+          "prezzo": 50,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo privé da 1.500 €",
+          "include": "Tavoli da G14 a G19 (con 15 bis e 16 bis), B5 bis, B6 bis e Saletta da S1 a S6. Per gruppi misti, uomini e donne, 20+",
+          "prezzo": 1500,
+          "prezzoNota": "a tavolo, per 10 persone",
+          "persone": 10
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo da 2.000 €",
+          "include": "Tavoli G6, G7, G12, G13, B3 e B8",
+          "prezzo": 2000,
+          "prezzoNota": "a tavolo"
+        },
+        {
+          "tipo": "tavolo",
+          "nome": "Tavolo da 2.500 €",
+          "include": "Tavoli da G1 a G5, da G8 a G11 e da B4 a B7",
+          "prezzo": 2500,
+          "prezzoNota": "a tavolo"
+        }
+      ],
+      "piantina": {
+        "src": "media/piantine/jolie.jpg",
+        "alt": "Piantina dei tavoli del Jolie Club: i colori dicono il prezzo, la legenda è in alto a destra"
       }
     },
     {
