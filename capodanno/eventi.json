@@ -450,22 +450,22 @@
         "Tre consolle, una nella Saletta",
         "Donne: ingresso e accesso al privé a 50 €"
       ],
-      "nota": "Il prezzo del tavolo è tutto da spendere in bottiglie, con un listino maggiorato per la serata.",
+      "nota": "Il prezzo del tavolo è tutto da spendere in bottiglie. Per la serata c'è un sovrapprezzo di 50 € su tutto il listino.",
       "locandina": "media/jolie.jpg",
       "stato": "disponibile",
       "formule": [
         {
           "tipo": "serata",
-          "nome": "Ingresso dalle 23:00",
-          "include": "Brindisi di mezzanotte e un drink",
-          "prezzo": 50,
+          "nome": "Ingresso prima di mezzanotte",
+          "include": "Dalle 23:00. Brindisi di mezzanotte e un drink",
+          "prezzo": 40,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "serata",
-          "nome": "Ingresso dalle 00:30",
-          "include": "Un drink",
-          "prezzo": 40,
+          "nome": "Ingresso dopo mezzanotte",
+          "include": "Dalle 00:30. Un drink",
+          "prezzo": 50,
           "prezzoNota": "a persona"
         },
         {
