@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-28",
+  "aggiornato": "2026-12-29",
   "eventi": [
     {
       "id": "room-26",
@@ -193,7 +193,8 @@
           "include": "120 € a persona · 750 € da spendere in bottiglie · fino a 19 persone",
           "prezzo": 1800,
           "prezzoNota": "a tavolo, minimo 15 persone",
-          "persone": 15
+          "persone": 15,
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
@@ -243,6 +244,7 @@
         "Il club dentro Villa Borghese, con tante sale e due console",
         "Buffet con sushi, tempura, risotto ai porcini e dolci natalizi"
       ],
+      "nota": "Ogni tavolo è al massimo da 10 persone. Il tavolo è prenotato quando la direzione accetta la prenotazione completa dei nomi e dell'età di tutti.",
       "stato": "disponibile",
       "formule": [
         {
@@ -250,6 +252,13 @@
           "nome": "Buffet The Art of Midnight",
           "include": "Buffet (il menu è qui sotto), flute per il brindisi e un cocktail a scelta",
           "prezzo": 80,
+          "prezzoNota": "a persona"
+        },
+        {
+          "tipo": "serata",
+          "nome": "Ingresso in pista",
+          "include": "Per l'orario d'ingresso chiedimi in chat",
+          "prezzo": 60,
           "prezzoNota": "a persona"
         },
         {
@@ -291,11 +300,11 @@
         {
           "tipo": "tavolo",
           "nome": "Tavolo da 2.500 €",
-          "include": "Posizionamento 1.000 € più 1.500 € da spendere in bottiglie",
+          "include": "Posizionamento 1.000 € più 1.500 € da spendere in bottiglie. Ne è rimasto uno",
           "prezzo": 2500,
           "prezzoNota": "a tavolo, massimo 10 persone",
           "persone": 10,
-          "stato": "soldout"
+          "stato": "ultimi"
         },
         {
           "tipo": "tavolo",
@@ -441,6 +450,7 @@
         "Tre consolle, una nella Saletta",
         "Donne: ingresso e accesso al privé a 50 €"
       ],
+      "nota": "Il prezzo del tavolo è tutto da spendere in bottiglie, con un listino maggiorato per la serata.",
       "locandina": "media/jolie.jpg",
       "stato": "disponibile",
       "formule": [
@@ -1135,7 +1145,8 @@
           "nome": "Cena Platinum",
           "include": "Dalle 20:30. Cena servita, tavolo tutta la notte e open bar",
           "prezzo": 139,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "cena",
@@ -1640,15 +1651,14 @@
       "locale": "Profumo",
       "categoria": "altro",
       "zona": "Corso Francia",
-      "titolo": "Cena di gala, piano bar e DJ set",
+      "titolo": "Piano bar e DJ set",
       "indirizzo": "Via di Villa Lauchli 1",
       "eta": "30+",
       "particolarita": [
         "Due sale con il DJ set e il pianoforte dal vivo",
-        "Cena servita o a buffet, anche con il tavolo per tutta la notte",
-        "Si può arrivare per la cena, per il dopocena o dopo la mezzanotte"
+        "Si può arrivare prima di mezzanotte per il brindisi oppure dopo"
       ],
-      "orari": "Cena alle 21:00, ingresso dalle 23:00, tavoli disco dalle 23:30",
+      "orari": "Ingresso dalle 23:00",
       "musica": "Piano bar e DJ set",
       "stato": "disponibile",
       "formule": [
@@ -1657,34 +1667,38 @@
           "nome": "Cena servita",
           "include": "Alle 21:00. Menu servito, acqua, vino al tavolo (1 bottiglia ogni 4 persone), tavolo riservato fino alle 00:00, brindisi di mezzanotte, cotechino e lenticchie, piano bar e DJ set",
           "prezzo": 160,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "cena",
           "nome": "Cena a buffet",
           "include": "Alle 21:00. Buffet, acqua e open wine fino alle 22:30, drink e brindisi di mezzanotte, cotechino e lenticchie, piano bar e DJ set. I tavoli del buffet sono nel dehors coperto e riscaldato, non tutti all'interno; punti d'appoggio con sedute non garantite",
           "prezzo": 80,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
           "nome": "Cena servita + tavolo tutta la notte",
           "include": "Alle 21:00. Menu servito, acqua, vino al tavolo (1 bottiglia ogni 4 persone), tavolo riservato tutta la notte, brindisi di mezzanotte con champagne o superalcolico ogni 4 persone, cotechino e lenticchie, piano bar e DJ set. Nel dopocena sedute garantite al 50%",
           "prezzo": 210,
-          "prezzoNota": "a persona, minimo 4 persone"
+          "prezzoNota": "a persona, minimo 4 persone",
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
           "nome": "Cena a buffet + tavolo tutta la notte",
           "include": "Alle 21:00. Buffet, acqua e open wine fino alle 22:30, tavolo riservato tutta la notte, brindisi di mezzanotte con champagne o superalcolico ogni 4 persone, cotechino e lenticchie, piano bar e DJ set. Nel dopocena sedute garantite al 50%",
           "prezzo": 130,
-          "prezzoNota": "a persona, minimo 4 persone"
+          "prezzoNota": "a persona, minimo 4 persone",
+          "stato": "soldout"
         },
         {
           "tipo": "serata",
           "nome": "Ingresso dalle 23:00",
           "include": "1 drink, brindisi di mezzanotte (solo entrando prima di mezzanotte), piano bar e DJ set",
-          "prezzo": 50,
+          "prezzo": 60,
           "prezzoNota": "a persona"
         },
         {
@@ -1692,7 +1706,8 @@
           "nome": "Tavolo disco dalle 23:30",
           "include": "Tavolo riservato tutta la notte, 1 bottiglia di superalcolico o champagne ogni 3 persone. Ogni persona in più al tavolo 90 €",
           "prezzo": 90,
-          "prezzoNota": "a persona, minimo 3 persone"
+          "prezzoNota": "a persona, minimo 3 persone",
+          "stato": "soldout"
         }
       ]
     },
@@ -2075,7 +2090,7 @@
       "particolarita": [
         "Una festa sola dalle 20:00 alle 4 del mattino, dal cenone alla pista",
         "Privé accanto alla consolle o sulla pista, con i superalcolici compresi",
-        "Prezzo early bird più basso per il cenone e per le formule cena + privé"
+        "Prezzo early bird più basso per le formule cena + privé"
       ],
       "locandina": "media/vinile.jpg",
       "stato": "disponibile",
@@ -2085,7 +2100,8 @@
           "nome": "Gran Cenone",
           "include": "Cena (il menu è qui sotto) e tavolo fino alle 00:30. Prezzo early bird: 140 €",
           "prezzo": 160,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
@@ -2120,7 +2136,8 @@
           "nome": "Pista",
           "include": "Ingresso in pista con 1 drink",
           "prezzo": 40,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         }
       ],
       "menu": [
@@ -2163,14 +2180,14 @@
       "locale": "Kalaya",
       "categoria": "discoteca",
       "zona": "Appia Nuova",
+      "eta": "Donne 18+, uomini 20+",
       "titolo": "New Year's Eve Indoor Edition: cena, musica dal vivo e DJ set",
       "indirizzo": "Via Appia Nuova 1220",
       "orari": "Cena dalle 20:30, ingresso dalle 23:00",
       "musica": "Musica dal vivo durante la cena, poi DJ set",
       "particolarita": [
         "La festa è al coperto, nella serra tropicale del Kalaya Bamboo Experience",
-        "Musica dal vivo durante la cena, poi DJ set fino alle prime luci del 2027",
-        "Cotechino e lenticchie a mezzanotte con tutte e due le cene"
+        "Musica dal vivo durante la cena, poi DJ set fino alle prime luci del 2027"
       ],
       "locandina": "media/kalaya.jpg",
       "stato": "disponibile",
@@ -2180,21 +2197,24 @@
           "nome": "Cena di Gala",
           "include": "Dalle 20:30. Cena di gala (il menu è qui sotto), open bar di vino fino alle 23:30, brindisi di mezzanotte, cotechino e lenticchie",
           "prezzo": 120,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "cena",
           "nome": "Cena a buffet",
           "include": "Dalle 20:30. Cena a buffet (il menu è qui sotto), open bar di vino fino alle 23:30, brindisi di mezzanotte, cotechino e lenticchie",
           "prezzo": 70,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "serata",
           "nome": "Ingresso dalle 23:00",
           "include": "Un drink, brindisi di mezzanotte e dolci natalizi",
           "prezzo": 30,
-          "prezzoNota": "a persona"
+          "prezzoNota": "a persona",
+          "stato": "soldout"
         },
         {
           "tipo": "tavolo",
