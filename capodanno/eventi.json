@@ -1112,7 +1112,7 @@
       "titolo": "Cenone, DJ set e open bar tutta la notte",
       "eta": "18+",
       "indirizzo": "Via Bolognano 24",
-      "orari": "Cena dalle 20:30, dopocena dalle 23:00",
+      "orari": "Cena dalle 20:00, ingresso in pista dalle 23:00",
       "musica": "Commerciale, house e reggaeton su tre piste; musica dal vivo a cena",
       "particolarita": [
         "Open bar compreso in tutte le formule",
@@ -1143,7 +1143,7 @@
         {
           "tipo": "cena",
           "nome": "Cena Platinum",
-          "include": "Dalle 20:30. Cena servita, tavolo tutta la notte e open bar",
+          "include": "Dalle 20:00. Cena servita, tavolo tutta la notte, acqua e vino fino a mezzanotte, poi open bar completo; brindisi e DJ set",
           "prezzo": 139,
           "prezzoNota": "a persona",
           "stato": "soldout"
@@ -1151,14 +1151,14 @@
         {
           "tipo": "cena",
           "nome": "Cena Gold",
-          "include": "Dalle 20:45. Cena servita, tavolo riservato fino alle 00:15 e open bar",
+          "include": "Dalle 20:30. Cena servita, tavolo fino alle 00:15, acqua e vino fino a mezzanotte, poi open bar completo; brindisi e DJ set",
           "prezzo": 125,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "serata",
           "nome": "Ingresso dalle 23:00",
-          "include": "Buffet di dolci, brindisi di mezzanotte e open bar",
+          "include": "Brindisi di mezzanotte, open bar completo dopo mezzanotte e DJ set",
           "prezzo": 49,
           "prezzoNota": "a persona"
         }
@@ -1210,7 +1210,8 @@
           ]
         }
       ],
-      "categoria": "villa"
+      "categoria": "villa",
+      "nota": "Le due cene sono in sale diverse. I tavoli sono da 6, 8 o 10 persone: chi è in meno di 6 viene messo insieme ad altri."
     },
     {
       "id": "villa-grant",
@@ -1595,54 +1596,6 @@
               ]
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "tenuta-nibea",
-      "locale": "Tenuta Nibea",
-      "categoria": "villa",
-      "zona": "Lunghezza (Roma Est)",
-      "titolo": "Cena di gala, dinner show e DJ set",
-      "indirizzo": "Via di Lunghezzina 95",
-      "particolarita": [
-        "Cena di gala servita al tavolo con dinner show",
-        "A mezzanotte brindisi con spumante, cotechino e lenticchie",
-        "Ingresso in pista dalle 23:00 a partire da 30 €"
-      ],
-      "orari": "Cena dalle 20:30, pista dalle 23:00",
-      "musica": "Dinner show, poi DJ set House e Commerciale",
-      "dressCode": "Curato, meglio se elegante",
-      "nota": "Gli ingressi dalle 23:00 sono a scaglioni: finiti i posti di un prezzo si passa al successivo.",
-      "stato": "disponibile",
-      "formule": [
-        {
-          "tipo": "cena",
-          "nome": "Cena di gala",
-          "include": "Dalle 20:30. Cena servita al tavolo, 1 bottiglia di vino ogni 3 persone, dinner show, brindisi di mezzanotte con spumante, cotechino e lenticchie, DJ set House e Commerciale",
-          "prezzo": 135,
-          "prezzoNota": "a persona"
-        },
-        {
-          "tipo": "serata",
-          "nome": "Ingresso Early dalle 23:00",
-          "include": "Brindisi di mezzanotte con spumante, 1 drink, DJ set",
-          "prezzo": 30,
-          "prezzoNota": "a persona"
-        },
-        {
-          "tipo": "serata",
-          "nome": "Ingresso Standard dalle 23:00",
-          "include": "Brindisi di mezzanotte con spumante, 1 drink, DJ set",
-          "prezzo": 40,
-          "prezzoNota": "a persona"
-        },
-        {
-          "tipo": "serata",
-          "nome": "Ingresso Last dalle 23:00",
-          "include": "Brindisi di mezzanotte con spumante, 1 drink, DJ set",
-          "prezzo": 50,
-          "prezzoNota": "a persona"
         }
       ]
     },
@@ -2748,13 +2701,13 @@
           "tipo": "serata",
           "nome": "Parco + Multistage + Main Stage",
           "include": "Ingresso al parco e a tutti gli stage, compresi i due Main Stage: Tony Effe al Teatro 1 e il Terminal 1 dopo la mezzanotte",
-          "prezzo": 50,
+          "prezzo": 60,
           "prezzoNota": "a persona"
         },
         {
           "tipo": "serata",
           "nome": "Privée Zone",
-          "include": "Tutto il biglietto da 50 € più l'area privée/backstage del Main Stage",
+          "include": "Tutto il biglietto da 60 € più l'area privée/backstage del Main Stage",
           "prezzo": 90,
           "prezzoNota": "a persona"
         }
