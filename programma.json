@@ -1,44 +1,50 @@
 {
-  "aggiornato": "2026-12-23",
+  "aggiornato": "2026-12-30",
   "serate": [
-    {"data": "2026-12-25", "locale": "Room 26", "titolo": "Milkshake Christmas Edition", "info": "Hip-hop, R&B, dancehall, reggaeton, afrobeats · dalle 22"},
-    {"data": "2026-12-25", "locale": "Teatro Centrale", "titolo": "All I Want for Christmas Is a Party", "info": "Dalle 23:30"},
-    {"data": "2026-12-25", "locale": "Gus", "titolo": "Special guest Grinch", "info": "Latin house, reggaeton · dalle 23:30"},
-    {"data": "2026-12-26", "locale": "Opus Club", "titolo": "Saturday Night Xmas Edition", "info": "Afrohouse, reggaeton · 20+ donne, 22+ uomini"},
-    {"data": "2026-12-26", "locale": "Room 26", "titolo": "100% Room26", "info": "Tech house, house · dalle 22"},
-    {"data": "2026-12-26", "locale": "Teatro Centrale", "titolo": "Don't Tell Mama", "info": "Dalle 23:30"},
-    {"data": "2026-12-26", "locale": "Villa Sublime", "titolo": "Ritmo", "info": "Dalle 21 cena spettacolo Sabato Italiano, club dalle 23:30"},
-    {"data": "2026-12-27", "locale": "Room 26", "titolo": "Báilame opening", "info": "Hip-hop, R&B, reggaeton, afrobeats · dalle 22"},
-    {"data": "2026-12-27", "locale": "Teatro Centrale", "titolo": "BeKind w/ Ali Gee", "info": "Afro house, hip-hop, amapiano · dalle 23:30"},
-    {"data": "2026-12-27", "locale": "Gus", "titolo": "Domenica Italiana", "info": "Cena spettacolo dalle 21, poi club"}
+    {"data": "2026-12-31", "locale": "Opus Club", "titolo": "Capodanno con Bresh", "info": "NYE 2027"},
+    {"data": "2026-12-31", "locale": "Art Café", "titolo": "The Art of Midnight", "info": "Capodanno 2027 · dalle 20:30"},
+    {"data": "2026-12-31", "locale": "Room 26", "titolo": "Trilogy NYE 2027", "info": "Tre sale, tre format: Shout, Drip, Báilame"},
+    {"data": "2026-12-31", "locale": "Teatro Centrale", "titolo": "NYE 2027", "info": "Dalle 23"},
+    {"data": "2026-12-31", "locale": "Villa Sublime", "titolo": "NYE Social Club", "info": "Dalle 22 · 19+ donne, 21+ uomini"},
+    {"data": "2026-12-31", "locale": "Gus", "titolo": "Cenone e party di Capodanno", "info": "Cena, brindisi di mezzanotte e party"},
+    {"data": "2027-01-01", "locale": "Teatro Centrale", "titolo": "Not Over Yet", "info": "Dalle 23:30"},
+    {"data": "2027-01-02", "locale": "Opus Club", "titolo": "Saturday Night", "info": "Afrohouse, reggaeton · dalle 23:30 · 20+ donne, 22+ uomini"},
+    {"data": "2027-01-02", "locale": "Art Café", "titolo": "Serata del sabato", "info": "Dalle 23:30"},
+    {"data": "2027-01-02", "locale": "Teatro Centrale", "titolo": "Don't Tell Mama", "info": "Dalle 23:30"},
+    {"data": "2027-01-02", "locale": "Villa Sublime", "titolo": "Ritmo", "info": "Dalle 21 cena spettacolo Sabato Italiano, club dalle 23:30"},
+    {"data": "2027-01-02", "locale": "Gus", "titolo": "Serata del sabato", "info": ""},
+    {"data": "2027-01-03", "locale": "Teatro Centrale", "titolo": "BeKind w/ Presto", "info": "Dalle 23:30"},
+    {"data": "2027-01-03", "locale": "Gus", "titolo": "Serata della domenica", "info": ""}
   ],
   "inArrivo": [
-    {"data": "2026-12-31", "locale": "Opus Club", "titolo": "Opus Club · Capodanno con Bresh", "info": "NYE 2027"},
-    {"data": "2026-12-31", "locale": "Room 26", "titolo": "Room 26 · Trilogy NYE 2027", "info": "Tre sale, tre format: Shout, Drip, Báilame"},
-    {"data": "2027-01-01", "locale": "Teatro Centrale", "titolo": "Teatro Centrale · Not Over Yet", "info": "La notte del 1° gennaio · dalle 23:30"}
+    {"data": "2027-01-05", "locale": "Opus Club", "titolo": "Opus Club · Tussy Show", "info": "La notte della Befana"},
+    {"data": "2027-01-05", "locale": "Villa Sublime", "titolo": "Villa Sublime · La Casita", "info": "La notte della Befana · dalle 23:30"},
+    {"data": "2027-01-06", "locale": "Teatro Centrale", "titolo": "Teatro Centrale · Bonita w/ Tony Flex", "info": "Dalle 23:30"}
   ],
   "locali": {
     "Opus Club": [
-      {"stato": "open", "etichetta": "Aperto sabato 26", "fino": "2026-12-28T06:00"},
+      {"stato": "open", "etichetta": "Aperto gio e sab", "fino": "2027-01-04T06:00"},
       {"stato": "open", "etichetta": "Aperto ven e sab"}
     ],
     "Art Café": [
-      {"stato": "ask", "etichetta": "Chiedi disponibilità", "fino": "2026-12-28T06:00"},
+      {"stato": "open", "etichetta": "Aperto gio e sab", "fino": "2027-01-04T06:00"},
       {"stato": "open", "etichetta": "Aperto ven e sab"}
     ],
     "Room 26": [
-      {"stato": "open", "etichetta": "Aperto ven, sab e dom", "fino": "2026-12-28T06:00"},
+      {"stato": "open", "etichetta": "Aperto giovedì 31", "fino": "2027-01-01T08:00"},
+      {"stato": "ask", "etichetta": "Chiedi disponibilità", "fino": "2027-01-04T06:00"},
       {"stato": "open", "etichetta": "Aperto da giovedì a domenica"}
     ],
     "Teatro Centrale": [
+      {"stato": "open", "etichetta": "Aperto da giovedì a domenica", "fino": "2027-01-04T06:00"},
       {"stato": "open", "etichetta": "Aperto ven, sab e dom"}
     ],
     "Villa Sublime": [
-      {"stato": "open", "etichetta": "Aperto sabato 26", "fino": "2026-12-28T06:00"},
+      {"stato": "open", "etichetta": "Aperto gio e sab", "fino": "2027-01-04T06:00"},
       {"stato": "open", "etichetta": "Aperto ven e sab"}
     ],
     "Gus": [
-      {"stato": "open", "etichetta": "Aperto ven e dom", "fino": "2026-12-28T06:00"},
+      {"stato": "open", "etichetta": "Aperto gio, sab e dom", "fino": "2027-01-04T06:00"},
       {"stato": "open", "etichetta": "Aperto da giovedì a domenica"}
     ],
     "Nice": [
